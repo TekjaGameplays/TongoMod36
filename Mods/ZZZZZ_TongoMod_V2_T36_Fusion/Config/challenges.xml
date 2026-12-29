@@ -2,7 +2,7 @@
 <raiz>
 
 	
-	<!-- change all (next) -->
+	<!-- cambiar todas las misiones del challenge de biomas -->
 	
 	
 	<!-- remove vanilla challenge zombies -->
@@ -20,6 +20,7 @@
 	<remove xpath="/challenges/challenge[@name='wastelandSurvivalKillZombie']"/>
 
 
+	
 	<!-- include new challenges -->
 
 	<append xpath="/challenges">

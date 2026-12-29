@@ -8,30 +8,37 @@
 	<set xpath="/recipes/recipe[@name='modTMHelmetLight']/@craft_area">MKDysmantle</set>
 	<setattribute xpath="/recipes/recipe[@name='modTMHelmetLight']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
 	<setattribute xpath="/recipes/recipe[@name='modTMHelmetLight']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='modTMHelmetLight']" name="craft_area">workingDysmantle</setattribute>
 
 	<set xpath="/recipes/recipe[@name='modTMVehicleOffRoadHeadlightsHD']/@craft_area">MKDysmantle</set>
 	<setattribute xpath="/recipes/recipe[@name='modTMVehicleOffRoadHeadlightsHD']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
 	<setattribute xpath="/recipes/recipe[@name='modTMVehicleOffRoadHeadlightsHD']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='modTMVehicleOffRoadHeadlightsHD']" name="craft_area">workingDysmantle</setattribute>
 
 	<set xpath="/recipes/recipe[@name='modTMGunMeleeNiCdBattery']/@craft_area">MKDysmantle</set>
 	<setattribute xpath="/recipes/recipe[@name='modTMGunMeleeNiCdBattery']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
 	<setattribute xpath="/recipes/recipe[@name='modTMGunMeleeNiCdBattery']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='modTMGunMeleeNiCdBattery']" name="craft_area">workingDysmantle</setattribute>
 
 	<set xpath="/recipes/recipe[@name='modTMBulletFire']/@craft_area">MKDysmantle</set>
 	<setattribute xpath="/recipes/recipe[@name='modTMBulletFire']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
 	<setattribute xpath="/recipes/recipe[@name='modTMBulletFire']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='modTMBulletFire']" name="craft_area">workingDysmantle</setattribute>
 
 	<set xpath="/recipes/recipe[@name='modTMArrowFire']/@craft_area">MKDysmantle</set>
 	<setattribute xpath="/recipes/recipe[@name='modTMArrowFire']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
 	<setattribute xpath="/recipes/recipe[@name='modTMArrowFire']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='modTMArrowFire']" name="craft_area">workingDysmantle</setattribute>
 
 	<set xpath="/recipes/recipe[@name='modTMArrowShock']/@craft_area">MKDysmantle</set>
 	<setattribute xpath="/recipes/recipe[@name='modTMArrowShock']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
 	<setattribute xpath="/recipes/recipe[@name='modTMArrowShock']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='modTMArrowShock']" name="craft_area">workingDysmantle</setattribute>
 
 	<set xpath="/recipes/recipe[@name='ModTMTurbo']/@craft_area">MKDysmantle</set>
 	<setattribute xpath="/recipes/recipe[@name='ModTMTurbo']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
 	<setattribute xpath="/recipes/recipe[@name='ModTMTurbo']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='ModTMTurbo']" name="craft_area">workingDysmantle</setattribute>
 	
 
 	<append xpath="/recipes">
@@ -40,31 +47,31 @@
 		
 		<!-- MODS -->
 
-		<recipe name="modTMHelmetLightSchematic" count="1" craft_time="25" craft_area="MKLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+		<recipe name="modTMHelmetLightSchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
 			<ingredient name="resourceBluePaper" count="1000"/>
 		</recipe>
 
-		<recipe name="modTMVehicleOffRoadHeadlightsHDSchematic" count="1" craft_time="25" craft_area="MKLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+		<recipe name="modTMVehicleOffRoadHeadlightsHDSchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
 			<ingredient name="resourceBluePaper" count="1000"/>
 		</recipe>
 
-		<recipe name="modTMGunMeleeNiCdBatterySchematic" count="1" craft_time="25" craft_area="MKLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+		<recipe name="modTMGunMeleeNiCdBatterySchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
 			<ingredient name="resourceBluePaper" count="8000"/>
 		</recipe>
 
-		<recipe name="modTMBulletFireSchematic" count="1" craft_time="25" craft_area="MKLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+		<recipe name="modTMBulletFireSchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
 			<ingredient name="resourceBluePaper" count="1000"/>
 		</recipe>
 
-		<recipe name="modTMArrowFireSchematic" count="1" craft_time="25" craft_area="MKLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+		<recipe name="modTMArrowFireSchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
 			<ingredient name="resourceBluePaper" count="1000"/>
 		</recipe>
 
-		<recipe name="modTMArrowShockSchematic" count="1" craft_time="25" craft_area="MKLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+		<recipe name="modTMArrowShockSchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
 			<ingredient name="resourceBluePaper" count="1000"/>
 		</recipe>
 
-		<recipe name="ModTMTurboSchematic" count="1" craft_time="25" craft_area="MKLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+		<recipe name="ModTMTurboSchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
 			<ingredient name="resourceBluePaper" count="1000"/>
 		</recipe>
 
@@ -84,6 +91,18 @@
 			<ingredient name="resourceYuccaFibers" count="1"/>
 		</recipe>
 	</append>
+
+
+	<!--<append xpath="/recipes">
+		<recipe name="workingElectricOvenSchematic" count="1" craft_time="25" craft_area="workingLibros" craft_tool="itemToolDonQuixote" tags="workingLibros">
+			<ingredient name="resourceBluePaper" count="1000"/>
+		</recipe>
+	</append>
+
+	<set xpath="/recipes/recipe[@name='workingElectricOven']/@craft_area">MKDysmantle</set>
+	<setattribute xpath="/recipes/recipe[@name='workingElectricOven']" name="craft_tool">itemToolSonicScrewdiver</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='workingElectricOven']" name="tags">learnable,workingDysmantle</setattribute>
+	<setattribute xpath="/recipes/recipe[@name='workingElectricOven']" name="craft_area">workingDysmantle</setattribute>-->
 	
 	
 </raiz>

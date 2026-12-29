@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<raiz>
+
+	
+	<!-- NOT USED THIS TIME -->
+
+	
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<append xpath="/blocks/block[@name='cntShippingBoxWorldTM']">
+		<!--<property name="Model" value="@:Entities/LootContainers/shippingCratePrefab.prefab"/>--> <!-- caja base de 7 days vanilla -->
+		<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMAbandoneBoxPrefab"/> <!-- caja del TM -->
+	</append>
+
+
+
+
+	<append xpath="/blocks">
+
+		
+
+		<!-- * GRAPHENE TIER 5 -->
+		<!--<block name="trapSpikesGrapheneBigT5TM">
+			<property name="CreativeMode" value="Player"/>
+			<property name="Class" value="TrunkTip"/>
+			<property name="Damage" value="50"/>
+			<property name="Damage_received" value="15"/>
+			<property name="MaxDamage" value="30000"/>
+			<property name="DescriptionKey" value="trapSpikesGroupDesc"/>
+			<property name="Material" value="Mgraphene_shapes" />
+			<property name="Shape" value="New"/>
+			<property name="Model" value="@:Shapes/cone1m.fbx"/>
+			<property name="Texture" value="191"/>
+			<property name="ImposterExclude" value="true"/>
+			<property name="LightOpacity" value="6"/>
+			<property name="WaterFlow" value="permitted"/>
+			<property name="Collide" value="movement,melee"/>
+			<property name="Path" value="solid"/>
+			<property name="IsTerrainDecoration" value="false"/>
+			<property name="EconomicValue" value="30"/>
+			<property name="EconomicBundleSize" value="20"/>
+			<property class="RepairItems">
+				<property name="resourceGrapheneTM" value="10"/>
+			</property>
+			<property name="UpgradeSound" value="place_block_metal"/>
+			<property name="DowngradeBlock" value="trapSpikesSteelBigT4TM" />
+			<drop event="Destroy" name="resourceGrapheneTM" count="2,8" prob="1" />
+			<drop event="Fall" count="0"/>
+			<property name="Group" value="Building,Tools/Traps"/>
+			<property name="BlockTag" value="Spike"/>
+			<property name="FilterTags" value="MC_building,SC_traps"/>
+		</block>-->
+
+		<block name="hardSpikeGrapheneTM">
+			<property name="Extends" value="trapSpikesGrapheneBigT5TM" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="trapSpikesScrapIronMaster" />
+			<property name="CustomIconTint" value="6441A5" />
+			<property name="IsTemporaryBlock" value="true" />
+			<property name="DamageType" value="Special" />
+			<dropextendsoff />
+			<drop event="Destroy" count="0" />
+		</block>
+
+
+	</append>
+	
+	
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<!--<append xpath="/blocks">
+
+		<block name="workingElectricOven">
+			<property name="UnlockedBy" value="workingElectricOvenSchematic"/>
+		</block>
+		
+	</append>-->
+	
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+	
+</raiz>

@@ -1,9 +1,14 @@
 <configs>
 	
+	<!--
 	<set xpath="/windows/window[@name='windowDewCollector']/rect[@name='content']/grid[@name='queue']/@cols">4</set>
+	-->
 	
-	<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/grid[@name='queue']/@cols">10</set>
+	<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/grid[@name='queue']/@cols">10</set>	
+	<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']//grid[@name='queue']/@rows">15</set>
+	<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']//grid[@name='queue']/@cols">15</set>
 	
+	<!--
 	<append xpath="/windows/window[@name='windowLooting']//rect[@controller='ContainerStandardControls']">
 		
 		<button depth="3" name="btnBroadcast"
@@ -18,5 +23,6 @@
 				controller="TMWiFiButton, TM"/>
 	
 	</append>
+	-->
 	
 </configs>

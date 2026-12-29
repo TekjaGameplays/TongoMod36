@@ -83,10 +83,10 @@
 	<set xpath="items/item[@name='vehicleBicyclePlaceable']/effect_group[@name='vehicleBicyclePlaceable']/passive_effect[@name='ModSlots']/@value">4</set>
 	
 	
-	<set xpath="items/item[@name='vehicleMotorcyclePlaceable']/effect_group[@name='vehicleMotorcyclePlaceable']/passive_effect[@name='ModSlots']/@value">5</set>
 	<set xpath="items/item[@name='vehicleMinibikePlaceable']/effect_group[@name='vehicleMinibikePlaceable']/passive_effect[@name='ModSlots']/@value">4</set>
+	<set xpath="items/item[@name='vehicleMotorcyclePlaceable']/effect_group[@name='vehicleMotorcyclePlaceable']/passive_effect[@name='ModSlots']/@value">6</set>
 	<set xpath="items/item[@name='vehicleTruck4x4Placeable']/effect_group[@name='main']/passive_effect[@name='ModSlots']/@value">6</set>
-	<set xpath="items/item[@name='vehicleGyrocopterPlaceable']/effect_group[@name='vehicleGyrocopterPlaceable']/passive_effect[@name='ModSlots']/@value">5</set>
+	<set xpath="items/item[@name='vehicleGyrocopterPlaceable']/effect_group[@name='vehicleGyrocopterPlaceable']/passive_effect[@name='ModSlots']/@value">6</set>
 	
 	<set xpath="items/item[@name='questRewardBundleMaster']/property[@name='Stacknumber']/@value">1000</set>
 	
@@ -186,14 +186,14 @@
 			<property class="Action0">
 				<property name="Delay" value=".7"/>
 				<!-- obsolete if rounds per minute exists -->
-				<property name="DamageEntity" value="8"/>
+				<property name="DamageEntity" value="10"/>
 				<property name="DamageBlock" value="250"/>
 				<property name="Buff" value="buffInjuryBleedingZombie,buffInfectionCatch"/>
 			</property>
 			<property class="Action1">
 				<property name="Class" value="Vomit"/>
 				<!--property name="Hitmask_override" value="Arrow"/-->
-				<property name="Delay" value=".5"/>
+				<property name="Delay" value=".1"/>
 				<property name="Infinite_ammo" value="true"/>
 				<property name="Magazine_items" value="ammoAnimalZombieVultureElite"/>
 				<property name="Sound_warning" value=""/>
@@ -209,7 +209,7 @@
 				<passive_effect name="ModSlots" operation="base_set" value="0"/>
 				<!--<passive_effect name="AttacksPerMinute" operation="base_set" value="55"/>  A16 .7,  50=1.2 -->
 				<passive_effect name="MagazineSize" operation="base_set" value="1"/>
-				<passive_effect name="BurstRoundCount" operation="base_set" value="4"/>
+				<passive_effect name="BurstRoundCount" operation="base_set" value="6"/>
 				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="6"/>
 				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="15"/>
 				<passive_effect name="SpreadMultiplierIdle" operation="base_set" value="1"/>
@@ -480,7 +480,7 @@
 				<passive_effect name="DamageFalloffRange" operation="base_set" value="50"/>
 				<passive_effect name="MaxRange" operation="base_set" value="10"/>
 				<passive_effect name="MagazineSize" operation="base_set" value="8"/>
-				<passive_effect name="BurstRoundCount" operation="base_set" value="6"/>
+				<passive_effect name="BurstRoundCount" operation="base_set" value="8"/>
 				<passive_effect name="RoundsPerMinute" operation="base_set" value="90"/>
 				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="30"/>
 				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="30"/>
@@ -519,7 +519,8 @@
 		
 		
 		<item name="ammoAnimalZombieVultureElite">
-			<property name="Meshfile" value="particleeffects/p_electric_shock_small"/>
+			<!--<property name="Meshfile" value="particleeffects/p_electric_shock_small"/>-->
+			<property name="Meshfile" value="@:Other/Items/Weapons/Ranged/Vomit/vomitRadPrefab.prefab"/>
 			<property name="Material" value="Morganic"/>
 			<property name="CreativeMode" value="None"/>
 			<property class="Action1">
@@ -534,6 +535,9 @@
 					<property name="BlockDamage" value="750"/>
 				</property>
 				<property class="DamageBonus">
+					<!--<property name="stone" value="300"/>
+					<property name="metal" value="300"/>
+					<property name="wood" value="300"/>-->
 					<property name="earth" value="300"/>
 					<property name="water" value="300"/>
 				</property>
@@ -563,18 +567,21 @@
 				<property name="DamageEntity" value="50"/>
 				<property name="DamageBlock" value="250"/>
 				<property class="Explosion">
-					<property name="ParticleIndex" value="36"/>
-					<property name="RadiusBlocks" value="2.5"/>
-					<property name="RadiusEntities" value="3.9"/>
-					<property name="EntityDamage" value="80"/>
-					<property name="BlockDamage" value="750"/>
-				</property>
-				<property class="DamageBonus">
+					<!--<property name="stone" value="300"/>
+					<property name="metal" value="300"/>
+					<property name="wood" value="300"/>-->
 					<property name="earth" value="300"/>
 					<property name="water" value="300"/>
 				</property>
-				<property name="FlyTime" value="-5"/><!-- -value calculates ballistic velocity to target over this +duration -->
-				<property name="Velocity" value="50"/><!-- ballistic max distance for duration -->
+				<property class="DamageBonus">
+					<!--<property name="stone" value="300"/>
+					<property name="metal" value="300"/>
+					<property name="wood" value="300"/>-->
+					<property name="earth" value="300"/>
+					<property name="water" value="300"/>
+				</property>
+				<property name="FlyTime" value="-5"/>
+				<property name="Velocity" value="50"/>
 				<property name="Gravity" value="-8"/>
 				<property name="LifeTime" value="7"/>
 				<property name="CollisionRadius" value=".22"/>
@@ -609,11 +616,11 @@
 			<property name="CreativeMode" value="None"/>
 			<property class="Action1">
 				<property name="Class" value="Projectile"/>
-				<property name="DamageEntity" value="45"/>
-				<property name="DamageBlock" value="250"/>
+				<property name="DamageEntity" value="55"/>
+				<property name="DamageBlock" value="350"/>
 				<property class="Explosion">
 					<property name="ParticleIndex" value="7"/>
-					<property name="Buff" value="buffTwitchShockedTM"/> <!-- index 7 has ExplosionDamageArea script -->
+					<property name="Buff" value="buffRadiationPool"/> <!-- index 7 has ExplosionDamageArea script -->
 				</property>
 				<property name="Gravity" value="-9"/>
 				<property name="Velocity" value="10.5"/>
@@ -621,10 +628,13 @@
 				<property name="LifeTime" value="4"/>
 				<property name="CollisionRadius" value=".2"/>
 				<property class="DamageBonus">
+					<!--<property name="stone" value="300"/>
+					<property name="metal" value="300"/>
+					<property name="wood" value="300"/>-->
 					<property name="earth" value="300"/>
 					<property name="water" value="300"/>
 				</property>
-				<property name="Buff" value="buffShocked"/>
+				<property name="Buff" value="buffTwitchShockedTM"/>
 			</property>
 		</item>
 		
@@ -634,7 +644,7 @@
 			<property name="HoldType" value="21"/>
 			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
 			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
-			<property name="Material" value="Mpaper"/>
+			<property name="Material" value="MresourceBluePaper"/>
 			<property name="CustomIcon" value="questMaster"/>
 			<property name="Stacknumber" value="50"/> <!-- STK book -->
 			<property name="EconomicValue" value="1600"/>
@@ -647,7 +657,7 @@
 				<property name="Delay" value="0.5"/>
 				<property name="UseAnimation" value="false"/>
 			</property>
-			<property name="Weight" value="2"/>
+			<property name="Weight" value="4"/>
 			<property name="ScrapTimeOverride" value="10.0"/>
 		</item>
 		
@@ -679,7 +689,7 @@
 			</property>
 		</item>
 		
-		<item name="questsuicidesuperkiker">
+		<item name="questsuicidesuperbiker">
 			<property name="Extends" value="questSuicide"/>
 			<property class="Action0">
 				<property name="QuestGiven" value="quest_suicide_super_biker"/>

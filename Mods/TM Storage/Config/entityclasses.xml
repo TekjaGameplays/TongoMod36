@@ -32,14 +32,23 @@
 		<property name="NavObject" value="navBagAlertRed" />
 	</append>
 	
+	<append xpath="/entity_classes/entity_class[@name='EntityLootContainerPlague']">
+		<property name="NavObject" value="navBagAlertGold" />
+	</append>
+	
 	<append xpath="/entity_classes/entity_class[@name='DroppedLootContainerTwitch']">
 		<property name="NavObject" value="navBagAlertRed" />
 	</append>
 	
+	<append xpath="/entity_classes/entity_class[@name='DroppedLootContainer']">
+		<property name="NavObject" value="navBagAlertGrey" />
+	</append>
+	
 	<append xpath="/entity_classes/replace_properties">
-		<property name="AIFSense" value="300"/>
-		<property name="AINSeekDist" value="300"/>
-		<property name="AIPCostScale" value="325,.65"/>
+		<property name="AIFSense" value="60"/>
+		<property name="AINSeekDist" value="60"/>
+		<property name="AIPCostScale" value=".325, .80"/>
+		<property name="JumpDistance" value="3, 5"/>
 	</append>
 	
 	<append xpath="/entity_classes">
@@ -55,6 +64,7 @@
 			<property name="TimeStayAfterDeath" value="3600"/>
 			<property name="LootList" value="zTongo"/>
 			<property name="Faction" value="none"/>
+			<property name="NavObject" value="navBagAlertGold" />
 		</entity_class>
 	
 		<!-- NEW ZOMBIES -->
@@ -73,7 +83,7 @@
 			<property name="LootDropProb" value=".5"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieShortFeralTM"/>
 			
@@ -100,7 +110,7 @@
 			<property name="LootDropProb" value=".5"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieShortFeralTM"/>
 			
@@ -127,7 +137,7 @@
 			<property name="LootDropProb" value=".5"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieShortFeralTM"/>
 			
@@ -155,7 +165,7 @@
 			<property name="LootDropProb" value=".06"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieShortFeralTM"/>
 			
@@ -178,7 +188,7 @@
 			<property name="LootDropProb" value=".06"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieShortFeralTM"/>
 			
@@ -201,7 +211,7 @@
 			<property name="LootDropProb" value=".06"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieShortFeralTM"/>
 			
@@ -218,7 +228,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZBurntRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -246,7 +256,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZBurntRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -274,7 +284,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZBurntRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -304,7 +314,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZMutatedRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -333,7 +343,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZMutatedRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -362,7 +372,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZMutatedRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -393,7 +403,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZWightRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -421,7 +431,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZWightRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -449,7 +459,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZWightRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -479,7 +489,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZLumberjackRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -507,7 +517,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZLumberjackRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -535,7 +545,7 @@
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			<property name="ParticleOnSpawn" value="@:Entities/Zombies/Prefabs/ZLumberjackRadiated.prefab" param1="SetShapeToMesh0"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -564,7 +574,39 @@
 		<entity_class name="animalZombieVultureElite" extends="animalZombieVultureRadiated">
 			<property name="Tags" value="entity,animal,zombie,hostile,vulture,Elite"/>
 			<property name="HandItem" value="meleeAnimalZombieVultureElite"/>
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
+			<property name="TimeStayAfterDeath" value="6"/>
+			<property name="DeadBodyHitPoints" value="100"/>
+
+			<property name="SizeScale" value="1.4"/>
+			<property name="ExperienceGain" value="5000"/>
+			<property name="LootDropEntityClass" value="EntityLootContainerBoss"/>
+			<property name="LootDropProb" value=".10"/>
+			<property name="MoveSpeedAggro" value=".8, 1.8"/>	
+
+			<property name="AIFeralSense" value="^AIFSense"/>
+			<property name="AINoiseSeekDist" value="^AINSeekDist"/>
+			<property name="AIPathCostScale" value="^AIPCostScale"/>
+			
+			<drop event="Harvest" name="foodRottingFlesh" tag="butcherHarvest" count="100"/> <!-- animalDireWolf -->
+			<drop event="Harvest" name="resourceLeather" tag="butcherHarvest" count="12"/>
+			<drop event="Harvest" name="resourceAnimalFat" tag="butcherHarvest" count="3"/>
+			<drop event="Harvest" name="resourceBone" tag="butcherHarvest" count="15"/>
+			<drop event="Harvest" name="resourceBone" tag="allToolsHarvest" count="5"/>
+			
+			<effect_group name="Base Effects">
+				<passive_effect name="HealthMax" operation="base_set" value="7000"/>
+				<passive_effect name="BuffResistance" operation="base_set" value="5" tags="buffRadiationPool"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value=".4"/> <!-- Feral damage -->
+				<triggered_effect trigger="onOtherDamagedSelf" action="ModifyCVar" target="self" cvar="RadiatedRegenAmount" operation="set" value="60"/>
+				<triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="self" buff="buffRadiatedRegen"/>
+			</effect_group>
+		</entity_class>
+		
+		<entity_class name="animalZombieVultureEliteW" extends="animalZombieVultureRadiated">
+			<property name="Tags" value="entity,animal,zombie,hostile,vulture,Elite"/>
+			<property name="HandItem" value="meleeAnimalZombieVultureElite"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 
@@ -599,7 +641,7 @@
 			<property name="SizeScale" value="2.2"/>
 
 			<property name="MoveSpeedAggro" value="1.2, 2.2"/>
-			<property name="JumpMaxDistance" value="8, 9"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 
 			<property name="ExperienceGain" value="5000"/><!-- XP strong -->
@@ -632,7 +674,7 @@
 			<property name="SizeScale" value="2.2"/>
 
 			<property name="MoveSpeedAggro" value="1.2, 2.2"/>
-			<property name="JumpMaxDistance" value="8, 9"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 
 			<property name="ExperienceGain" value="5000"/><!-- XP strong -->
@@ -665,7 +707,7 @@
 			<property name="SizeScale" value="2.2"/>
 
 			<property name="MoveSpeedAggro" value="1.2, 2.2"/>
-			<property name="JumpMaxDistance" value="8, 9"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 
 			<property name="ExperienceGain" value="5000"/><!-- XP strong -->
@@ -705,7 +747,7 @@
 				<property name="RadiusEntities" value="16"/>
 				<property name="BlockDamage" value="15000"/>
 				<property class="DamageBonus">
-					<property name="earth" value="200"/>
+					<property name="earth" value="400"/>
 				</property>
 			</property>
 			
@@ -714,7 +756,7 @@
 			<property name="LootDropProb" value="0"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="HandItem" value="meleeHandZombieDemolitionTM"/>
 			<property name="ExplodeDelay" value="1"/>
 			
@@ -742,7 +784,7 @@
 				<property name="RadiusEntities" value="16"/>
 				<property name="BlockDamage" value="15000"/>
 				<property class="DamageBonus">
-					<property name="earth" value="200"/>
+					<property name="earth" value="400"/>
 				</property>
 			</property>
 			
@@ -751,7 +793,7 @@
 			<property name="LootDropProb" value="0"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="HandItem" value="meleeHandZombieDemolitionTM"/>
 			<property name="ExplodeDelay" value="1"/>
 			
@@ -779,7 +821,7 @@
 				<property name="RadiusEntities" value="16"/>
 				<property name="BlockDamage" value="15000"/>
 				<property class="DamageBonus">
-					<property name="earth" value="200"/>
+					<property name="earth" value="400"/>
 				</property>
 			</property>
 			
@@ -788,7 +830,7 @@
 			<property name="LootDropProb" value="0"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="HandItem" value="meleeHandZombieDemolitionTM"/>
 			<property name="ExplodeDelay" value="1"/>
 			
@@ -827,7 +869,7 @@
 			<property name="LootDropProb" value="0"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="HandItem" value="meleeHandZombieDemolitionTM"/>
 			<property name="ExplodeDelay" value="1"/>
 			
@@ -860,7 +902,7 @@
 			<property name="LootDropProb" value="0"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="HandItem" value="meleeHandZombieDemolitionTM"/>
 			<property name="ExplodeDelay" value="1"/>
 			
@@ -893,7 +935,7 @@
 			<property name="LootDropProb" value="0"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="HandItem" value="meleeHandZombieDemolitionTM"/>
 			<property name="ExplodeDelay" value="1"/>
 			
@@ -960,7 +1002,7 @@
 		<entity_class name="zombieRancherIrradiation" extends="zombieRancher">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -988,7 +1030,7 @@
 		<entity_class name="zombieRancherElectric" extends="zombieRancher">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -1017,7 +1059,7 @@
 		<entity_class name="zombieRancherFire" extends="zombieRancher">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -1048,7 +1090,7 @@
 		<entity_class name="zombieRancherIrradiationO" extends="zombieRancher">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -1072,7 +1114,7 @@
 		<entity_class name="zombieRancherElectricO" extends="zombieRancher">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -1097,7 +1139,7 @@
 		<entity_class name="zombieRancherFireO" extends="zombieRancher">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -1124,7 +1166,7 @@
 		<entity_class name="zombieChuckIrradiation" extends="zombieChuckRadiated">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -1152,7 +1194,7 @@
 		<entity_class name="zombieChuckElectric" extends="zombieChuckCharged">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -1180,7 +1222,7 @@
 		<entity_class name="zombieChuckFire" extends="zombieChuckInfernal">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -1210,7 +1252,7 @@
 		<entity_class name="zombieChuckIrradiationO" extends="zombieChuckRadiated">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -1234,7 +1276,7 @@
 		<entity_class name="zombieChuckElectricO" extends="zombieChuckCharged">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -1258,7 +1300,7 @@
 		<entity_class name="zombieChuckFireO" extends="zombieChuckInfernal">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -1284,7 +1326,7 @@
 		<entity_class name="zombieSuperCopIrradiation" extends="zombieFatCop">
 			<property name="Tags" value="entity,zombie,superzombie,supercop,radiated"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -1320,7 +1362,7 @@
 		<entity_class name="zombieSuperCopElectric" extends="zombieFatCop">
 			<property name="Tags" value="entity,zombie,superzombie,supercop,radiated"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -1356,7 +1398,7 @@
 		<entity_class name="zombieSuperCopFire" extends="zombieFatCop">
 			<property name="Tags" value="entity,zombie,superzombie,supercop,radiated"/>
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -1487,7 +1529,7 @@
 			<property name="LootDropProb" value=".10"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1514,7 +1556,7 @@
 			<property name="LootDropProb" value=".15"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1541,7 +1583,7 @@
 			<property name="LootDropProb" value=".10"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1570,7 +1612,7 @@
 			<property name="LootDropProb" value=".10"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1599,7 +1641,7 @@
 			<property name="LootDropProb" value=".15"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1628,7 +1670,7 @@
 			<property name="LootDropProb" value=".10"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1659,7 +1701,7 @@
 			<property name="LootDropProb" value=".10"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1686,7 +1728,7 @@
 			<property name="LootDropProb" value=".15"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1713,7 +1755,7 @@
 			<property name="LootDropProb" value=".10"/>
 			
 			<property name="MoveSpeedAggro" value="0.7, 1.5"/> <!-- slim, feral -->
-			<property name="JumpMaxDistance" value="4.6, 5"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			
 			<property name="HandItem" value="meleeHandZombieCharged"/>
 			
@@ -1732,7 +1774,7 @@
 		<entity_class name="zombieSpiderInfernalIrradiation" extends="zombieSpider">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite,infernal"/>			
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="radiated"/>
@@ -1759,7 +1801,7 @@
 		<entity_class name="zombieSpiderInfernalElectric" extends="zombieSpider">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite,infernal"/>			
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="charged"/>
@@ -1786,7 +1828,7 @@
 		<entity_class name="zombieSpiderInfernalFire" extends="zombieSpider">
 			<property name="Tags" value="entity,zombie,walker,feral,radiated,Elite,infernal"/>			
 			
-			<property name="JumpMaxDistance" value="8.8, 10"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 			<property name="DeadBodyHitPoints" value="100"/>
 			<property name="MatColor" value="infernal"/>
@@ -1816,7 +1858,7 @@
 			<property name="SizeScale" value="0.8"/>
 
 			<property name="MoveSpeedAggro" value="1.2, 2.2"/>
-			<property name="JumpMaxDistance" value="8, 9"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 
 			<property name="ExperienceGain" value="5000"/><!-- XP strong -->
@@ -1848,7 +1890,7 @@
 			<property name="SizeScale" value="0.8"/>
 
 			<property name="MoveSpeedAggro" value="1.2, 2.2"/>
-			<property name="JumpMaxDistance" value="8, 9"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 
 			<property name="ExperienceGain" value="5000"/><!-- XP strong -->
@@ -1880,7 +1922,7 @@
 			<property name="SizeScale" value="0.8"/>
 
 			<property name="MoveSpeedAggro" value="1.2, 2.2"/>
-			<property name="JumpMaxDistance" value="8, 9"/>
+			<property name="JumpMaxDistance" value="^JumpDistance"/>
 			<property name="TimeStayAfterDeath" value="6"/>
 
 			<property name="ExperienceGain" value="5000"/><!-- XP strong -->

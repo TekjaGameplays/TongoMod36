@@ -239,8 +239,7 @@
 	<attribute name="attBooks" name_key="attBooks" desc_key="attBooks" icon="ui_game_symbol_book" min_level="0" max_level="0" base_skill_point_cost="0"/>
 
 	<attribute name="attProgressionSkills" name_key="attProgressionSkillsName" desc_key="attProgressionSkillsDesc" icon="ui_game_symbol_weapon_smithing"
-           min_level="0" max_level="0" base_skill_point_cost="0"
-		   display_type="Skill"/>
+           min_level="0" max_level="0" base_skill_point_cost="0" display_type="Skill"/>
 
 	<attribute name="attCrafting" name_key="attCrafting" desc_key="attCrafting" icon="" min_level="0" max_level="0" base_skill_point_cost="0"/>
 
@@ -508,7 +507,7 @@
                 icon="ui_game_symbol_mining">
 
 			<display_entry icon="itemIconMinerTM" name_key="perkPRMinerToolsKey" has_quality="false" unlock_level="1" >
-				<unlock_entry item="meleeToolRepairT0StoneAxe,meleeToolShovelT0StoneShovel,meleeToolAxeT1IronFireaxe,meleeToolPickT1IronPickaxe,meleeToolShovelT1IronShovel,meleeToolAxeT2SteelAxe,meleeToolPickT2SteelPickaxe,meleeToolShovelT2SteelShovel" unlock_tier="1" />
+				<unlock_entry item="meleeToolRepairT0StoneAxe,meleeToolShovelT0StoneShovel,meleeToolAxeT1IronFireaxe,meleeToolPickT1IronPickaxe,meleeToolShovelT1IronShovel,meleeToolAxeT2SteelAxe,meleeToolPickT2SteelPickaxe,meleeToolShovelT2SteelShovel,meleeToolAxeT3Chainsaw,meleeToolPickT3Auger,meleeToolMegaChainsawTM,meleeToolMegaAugerTM" unlock_tier="1" />
 			</display_entry>
 
 			<effect_group name="PR MinerTools Lvl Increase">
@@ -539,7 +538,7 @@
                 icon="ui_game_symbol_wrench">
 
 			<display_entry icon="itemIconDisassembleTM" name_key="perkPRDisassembleToolsKey" has_quality="false" unlock_level="1">
-				<unlock_entry item="meleeToolSalvageT1Wrench,meleeToolSalvageT2Ratchet,meleeToolSalvageT3ImpactDriver" unlock_tier="1" />
+				<unlock_entry item="meleeToolSalvageT1Wrench,meleeToolSalvageT2Ratchet,meleeToolSalvageT3ImpactDriver,meleeToolSalvageMegaImpactDriverTM" unlock_tier="1" />
 			</display_entry>
 
 			<effect_group name="PR DisassembleTools Lvl Increase">
@@ -1893,6 +1892,8 @@
 		<effect_group>
 			<passive_effect name="BlockDamage" operation="perc_add" level="1,5" value=".2,1" tags="perkJavelinMaster"/>
 			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".1,.5" tags="perkJavelinMaster"/>
+			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".5,.9" tags="perkTiolavara"/>
+
 
 			<!-- Increase the chance to find spears with each perk rank -->
 			<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="spearSkill"/>
@@ -2052,6 +2053,8 @@
 		<effect_group>
 			<passive_effect name="BlockDamage" operation="perc_add" level="1,5" value=".2,1" tags="perkPummelPete"/>
 			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".1,.5" tags="perkPummelPete"/>
+			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".5,.9" tags="perkTiolavara"/>
+
 
 			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value="0.4,2" tags="perkPummelPete">
 				<requirement name="CVarCompare" cvar="_stunned" operation="Equals" value="1" target="other"/>
@@ -2166,6 +2169,7 @@
 		<effect_group>
 			<passive_effect name="BlockDamage" operation="perc_add" level="1,5" value=".2,1" tags="perkSkullCrusher"/>
 			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".1,.5" tags="perkSkullCrusher"/>
+			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".5,.9" tags="perkTiolavara"/>
 
 			<!-- Increase the chance to find sledgehammers with each perk rank -->
 			<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="sledgeSkill"/>
@@ -2357,6 +2361,8 @@
 		<effect_group>
 			<passive_effect name="BlockDamage" operation="perc_add" level="1,5" value=".2,1" tags="perkBrawler"/>
 			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".1,.5" tags="perkBrawler"/>
+			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".5,.9" tags="perkTiolavara"/>
+
 
 			<!-- Increase the chance to find knuckles with each perk rank -->
 			<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="knuckleSkill"/>
@@ -2455,6 +2461,8 @@
 		<effect_group>
 			<passive_effect name="BlockDamage" operation="perc_add" level="1,5" value=".2,1" tags="perkDeepCuts"/>
 			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".1,.5" tags="perkDeepCuts"/>
+			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".5,.9" tags="perkTiolavara"/>
+			
 
 			<!-- Increase the chance to find blades with each perk rank -->
 			<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="bladeSkill"/>
@@ -2649,6 +2657,8 @@
 		<effect_group>
 			<passive_effect name="BlockDamage" operation="perc_add" level="1,5" value=".2,1" tags="perkElectrocutioner"/>
 			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".1,.5" tags="perkElectrocutioner"/>
+			<passive_effect name="EntityDamage" operation="perc_add" level="1,5" value=".5,.9" tags="perkTiolavara"/>
+
 
 			<!-- Increase the chance to find batons and turrets with each perk rank -->
 			<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="roboticsSkill"/>
@@ -4321,21 +4331,18 @@
 			<triggered_effect trigger="onSelfKilledOther" action="RemoveBuff" buff="buffInjuryBleeding">
 				<requirement name="ProgressionLevel" progression_name="perkPathOfWarrior" operation="GTE" value="3"/>
 			</triggered_effect>
-			<!--<triggered_effect trigger="onSelfKilledOther" action="RemoveBuff" buff="buffLaceration">
+			<triggered_effect trigger="onSelfKilledOther" action="RemoveBuff" buff="buffScratchTM">
 				<requirement name="ProgressionLevel" progression_name="perkPathOfWarrior" operation="GTE" value="3"/>
-			</triggered_effect>-->
-
+			</triggered_effect>
 			<triggered_effect trigger="onSelfKilledOther" action="RemoveBuff" buff="buffInjuryAbrasion">
 				<requirement name="ProgressionLevel" progression_name="perkPathOfWarrior" operation="GTE" value="3"/>
 			</triggered_effect>
-
 			<triggered_effect trigger="onSelfKilledOther" action="RemoveBuff" buff="buffArmSprained">
 				<requirement name="ProgressionLevel" progression_name="perkPathOfWarrior" operation="GTE" value="3"/>
 			</triggered_effect>
 			<triggered_effect trigger="onSelfKilledOther" action="RemoveBuff" buff="buffLegSprained">
 				<requirement name="ProgressionLevel" progression_name="perkPathOfWarrior" operation="GTE" value="3"/>
 			</triggered_effect>
-
 		</effect_group>
 		
 		 <!-- level 4 (add permanently 100 to max health and max stamina) --> 

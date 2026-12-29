@@ -7,14 +7,6 @@
 		<e n="zombieArleneFireComand" />
 	</append>
 	
-	<!--
-	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'scoutHorde')]/e[contains(@n, 'zombieScreamer')]">
-		<e n="zombieScreamerIrradiation" />
-		<e n="zombieScreamerElectric" />
-		<e n="zombieScreamerFire" />
-	</append>
-	-->
-	
 	<!-- FERAL -->
 	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStage')]">
 		<e n="zombieMiniArleneIrradiationComand" />
@@ -22,23 +14,35 @@
 		<e n="zombieMiniArleneFireComand" />
 	</append>
 	
-	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[contains(@n, 'zombieDemolition')]">
-		<e n="zombieDemolitionIrradiationGeneralO" p="0.15" />
-		<e n="zombieDemolitionElectricGeneralO" p="0.15" />
-		<e n="zombieDemolitionFireGeneralO" p="0.15" />
+	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[starts-with(@n, 'zombieDemolition')]">
+		<e n="zombieDemolitionIrradiationGeneralO" p="1.0" />
+		<e n="zombieDemolitionElectricGeneralO" p="1.0" />
+		<e n="zombieDemolitionFireGeneralO" p="1.0" />
 	</append>
 	
-	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[contains(@n, 'zombieRancher')]">
-		<e n="zombieRancherIrradiationO" p="0.05" />
-		<e n="zombieRancherElectricO" p="0.05" />
-		<e n="zombieRancherFireO" p="0.05" />
+	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[starts-with(@n, 'zombieRancher')]">
+		<e n="zombieRancherIrradiationO" p="1.0" />
+		<e n="zombieRancherElectricO" p="1.0" />
+		<e n="zombieRancherFireO" p="1.0" />
 	</append>
 	
-	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[contains(@n, 'zombieChuck')]">
-		<e n="zombieChuckIrradiationO" p="0.05" />
-		<e n="zombieChuckElectricO" p="0.05" />
-		<e n="zombieChuckFireO" p="0.05" />
+	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[starts-with(@n, 'zombieChuck')]">
+		<e n="zombieChuckIrradiationO" p="1.0" />
+		<e n="zombieChuckElectricO" p="1.0" />
+		<e n="zombieChuckFireO" p="1.0" />
 	</append>
+	
+	<!--
+	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[@n='animalZombieVultureRadiated']">
+		<e n="animalZombieVultureElite" p="0.20" />
+	</append>
+	
+	<append xpath="/entitygroups/entitygroup[starts-with(@name, 'feralHordeStageGS')]/e[@n='zombieFatCopInfernal']">
+		<e n="zombieSuperCopIrradiation" p="0.30" />
+		<e n="zombieSuperCopElectric" p="0.30" />
+		<e n="zombieSuperCopFire" p="0.30" />
+	</append>
+	-->
 	
 	<!-- WANDERIN -->
 	<!--
@@ -56,9 +60,9 @@
 	-->
 	
 	<append xpath="/entitygroups/entitygroup[@name='ZombiesNight']" >
-		<e n="zombieArleneIrradiationComand" />
-		<e n="zombieArleneElectricComand" />
-		<e n="zombieArleneFireComand" />
+		<e n="zombieArleneIrradiationComand"/>
+		<e n="zombieArleneElectricComand"/>
+		<e n="zombieArleneFireComand"/>
 	</append>
 	
 	<append xpath="/entitygroups/entitygroup[@name='ZombiesForestDowntown']" >
@@ -86,28 +90,43 @@
 		<e n="zombieArleneIrradiationComand" />
 		<e n="zombieArleneElectricComand" />
 		<e n="zombieArleneFireComand" />
+		<e n="zombieMutatedIrradiationElite" p="0.05" />
+		<e n="zombieMutatedElectricElite" p="0.05" />
+		<e n="zombieMutatedFireElite" p="0.05" />
+		<e n="zombieWightIrradiationElite" p="0.05" />
+		<e n="zombieWightElectricElite" p="0.05" />
+		<e n="zombieWightFireElite" p="0.05" />
+		<e n="zombieDemolitionIrradiationGeneral" p="0.05" />
+		<e n="zombieDemolitionElectricGeneral" p="0.05" />
+		<e n="zombieDemolitionFireGeneral" p="0.05" />
+		<e n="zombieSuperCopIrradiation" p="0.05" />
+		<e n="zombieSuperCopElectric" p="0.05" />
+		<e n="zombieSuperCopFire" p="0.05" />
+		<e n="zombieSuperBikerIrradiation" p="0.05" />
+		<e n="zombieSuperBikerElectric" p="0.05" />
+		<e n="zombieSuperBikerFire" p="0.05" />
 	</append>
 	
 
 	<append xpath="/entitygroups/entitygroup[@name='ZombiesWastelandNight']" >
-		<e n="zombieArleneIrradiationComand" p="80" />
-		<e n="zombieArleneElectricComand" p="80" />
-		<e n="zombieArleneFireComand" p="80" />
-		<e n="zombieMutatedIrradiationElite" p="80" />
-		<e n="zombieMutatedElectricElite" p="80" />
-		<e n="zombieMutatedFireElite" p="80" />
-		<e n="zombieWightIrradiationElite" p="80" />
-		<e n="zombieWightElectricElite" p="80" />
-		<e n="zombieWightFireElite" p="80" />
-		<e n="zombieDemolitionIrradiationGeneral" p="20" />
-		<e n="zombieDemolitionElectricGeneral" p="20" />
-		<e n="zombieDemolitionFireGeneral" p="20" />
-		<e n="zombieSuperCopIrradiation" p="20" />
-		<e n="zombieSuperCopElectric" p="20" />
-		<e n="zombieSuperCopFire" p="20" />
-		<e n="zombieSuperBikerIrradiation" p="20" />
-		<e n="zombieSuperBikerElectric" p="20" />
-		<e n="zombieSuperBikerFire" p="20" />
+		<e n="zombieArleneIrradiationComand" p="100" />
+		<e n="zombieArleneElectricComand" p="100" />
+		<e n="zombieArleneFireComand" p="100" />
+		<e n="zombieMutatedIrradiationElite" p="100" />
+		<e n="zombieMutatedElectricElite" p="100" />
+		<e n="zombieMutatedFireElite" p="100" />
+		<e n="zombieWightIrradiationElite" p="100" />
+		<e n="zombieWightElectricElite" p="100" />
+		<e n="zombieWightFireElite" p="100" />
+		<e n="zombieDemolitionIrradiationGeneral" p="60" />
+		<e n="zombieDemolitionElectricGeneral" p="60" />
+		<e n="zombieDemolitionFireGeneral" p="60" />
+		<e n="zombieSuperCopIrradiation" p="60" />
+		<e n="zombieSuperCopElectric" p="60" />
+		<e n="zombieSuperCopFire" p="60" />
+		<e n="zombieSuperBikerIrradiation" p="60" />
+		<e n="zombieSuperBikerElectric" p="60" />
+		<e n="zombieSuperBikerFire" p="60" />
 	</append>
 	
 	<!-- FIN REVISAR -->
@@ -288,7 +307,11 @@
 		
 		<entitygroup name="animalZombieVultureElite">
 			<e n="animalZombieVultureElite" />
-		</entitygroup>	
+		</entitygroup>
+
+		<entitygroup name="animalZombieVultureEliteW">
+			<e n="animalZombieVultureEliteW" />
+		</entitygroup>		
 		
 		<entitygroup name="animalDireWolfIrradiationElite">
 			<e n="animalDireWolfIrradiationElite" />
@@ -468,7 +491,7 @@
 			<e n="zombieSuperBikerElectric" />
 			<e n="zombieTomClar6kElectric" />
 			<e n="zombieSpiderInfernalElectric" />
-			<e n="animalZombieVultureElite" />
+			<e n="animalZombieVultureEliteW" />
 			<e n="zombieBurntFireElite" />
 			<e n="zombieWightFireElite" />
 			<e n="zombieLumberjackFireElite" />

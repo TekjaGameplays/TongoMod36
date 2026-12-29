@@ -227,7 +227,7 @@
 			<reward type="Item" id="questRewardT5BookBundle" value="1"/>
 			<reward type="Item" id="modTMBulletFireSchematic" value="1"/>
 			<reward type="Item" id="modTMArrowFireSchematic" value="1"/>
-			<reward type="Item" id="modTMArrowShockSchematic" value="1"/>
+			<reward type="Item" id="modTMArrowShockSchematic" value="1"/>s
 			<reward type="SkillPoints" value="3"/>
 		</quest>
 	

@@ -260,7 +260,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property name="Class" value="PlantGrowing" >
 				<property name="Next" value="TMCar03SedanDamage2vRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -281,7 +281,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntSedan01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -302,7 +302,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMBurntSedan01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -323,7 +323,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedSUV01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -344,7 +344,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedSUV01DoorsRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -365,7 +365,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedPickupTruck01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -386,7 +386,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedPickupTruck01DoorRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -407,7 +407,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntSedan3Wide01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -428,7 +428,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMBurntSedan3Wide01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -449,7 +449,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedSUV3Wide01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -470,7 +470,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedSUV3Wide01DoorsRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -491,7 +491,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedPickupTruck3Wide01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -512,7 +512,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="abandonedPickupTruck3Wide01DoorRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -533,7 +533,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntFrontCrumpledSedan01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -554,7 +554,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntMinivan01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -575,7 +575,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntMinivan3Wide01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -596,7 +596,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntSUV01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -617,7 +617,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntSUV3Wide01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -638,7 +638,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntPickupTruck01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -659,7 +659,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntPickupTruck3Wide01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -680,7 +680,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntSemiTruck01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -701,7 +701,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntSemiTruck01ModularFrontRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -722,7 +722,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntPoliceCar01"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -743,7 +743,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntPoliceCar01PickedLockBonus"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -764,7 +764,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntPoliceCar01AlarmLocked"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -785,7 +785,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntPoliceCar01AlarmUnlocked"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -806,7 +806,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntFireTruck01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -827,7 +827,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="crushedCars01RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -848,7 +848,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="crushedCars02RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -869,7 +869,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntBusSchool"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -890,7 +890,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntBusSchoolShort"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -911,7 +911,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntBusShuttle"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -932,7 +932,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntBusCity"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -953,7 +953,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntAmbulanceTruck01"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -974,7 +974,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntServiceTruckMoPower"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -995,7 +995,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntServiceTruckWorkingStiffTools"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1016,7 +1016,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntServiceTruckRandomLootHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1037,7 +1037,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntBoxTruckRandomLootHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1058,7 +1058,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntArmyTruckRandomLootHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1079,7 +1079,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="cntFarmTruckRandomLootHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1100,7 +1100,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMTractorRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1121,7 +1121,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMExcavatorRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1142,7 +1142,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMExcavatorClawRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1163,7 +1163,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMBackhoeRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1184,7 +1184,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMForkliftRandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1205,7 +1205,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="TMForklift2RandomHelper"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1226,7 +1226,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedBack"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1247,7 +1247,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedBackTraderOnly"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1268,7 +1268,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedMiddleWheels"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1289,7 +1289,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedMiddleWheelsTraderOnly"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1310,7 +1310,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedMiddle"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1331,7 +1331,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedMiddle45"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1352,7 +1352,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedMiddleTraderOnly"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1373,7 +1373,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedFront"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1394,7 +1394,7 @@
 			<property name="IsTerrainDecoration" value="true"/>
 			<property class="PlantGrowing">
 				<property name="Next" value="semiFlatbedFrontTraderOnly"/>
-				<property name="GrowthRate" value="1"/>
+				<property name="GrowthRate" value="34560"/>
 				<property name="FertileLevel" value="0"/>
 				<property name="IsRandom" value="false"/>
 			</property>
@@ -1403,16 +1403,28 @@
 		<!-- -->
 
     </insertAfter>
-
+	
 	<!--
 	<append xpath="/blocks/block[starts-with(@name, 'cntCar03SedanDamage2v') and not (contains(@name,'RandomHelper'))]">
 		<property name="DowngradeBlock" value="TMCar03SedanDamage2vGrowing"/>
-	</append>	
+	</append>
+	
+	<append xpath="/blocks/block[starts-with(@name, 'cntCar03Sedan3WideDamage2v') and not (contains(@name,'RandomHelper'))]">
+		<property name="DowngradeBlock" value="TMCar03SedanDamage2vGrowing"/>
+	</append>		
 	
 	<append xpath="/blocks/block[@name='cntCar03SedanDamage2Master']"> 
 		<property name="DowngradeBlock" value="TMCar03SedanDamage2vGrowing"/>
 	</append>
 	-->
+	
+	<append xpath="/blocks/block[@name='cntCar03SedanDamage2v01']"> 
+		<property name="DowngradeBlock" value="TMCar03SedanDamage2vGrowing"/>
+	</append>
+	
+	<append xpath="/blocks/block[@name='cntCar03Sedan3WideDamage1v01']"> 
+		<property name="DowngradeBlock" value="TMCar03SedanDamage2vGrowing"/>
+	</append>
 	
 	
 	
@@ -1506,20 +1518,24 @@
 		<property name="DowngradeBlock" value="TMSemiTruck01ModularFrontGrowing"/>
 	</append>
 	
+	<!--
 	<append xpath="/blocks/block[@name='cntPoliceCar01']"> 
 		<property name="DowngradeBlock" value="TMPoliceCar01Growing"/>
+	</append>
+	-->
+	
+	<!--
+	<append xpath="/blocks/block[@name='cntPoliceCar01AlarmLocked']"> 
+		<property name="DowngradeBlock" value="TMPoliceCar01AlarmLockedGrowing"/>
+	</append>
+	-->
+	
+	<append xpath="/blocks/block[@name='cntPoliceCar01AlarmUnlocked']"> 
+		<property name="DowngradeBlock" value="TMPoliceCar01AlarmUnlockedGrowing"/>
 	</append>
 	
 	<append xpath="/blocks/block[@name='cntPoliceCar01PickedLockBonus']"> 
 		<property name="DowngradeBlock" value="TMPoliceCar01PickedLockBonusGrowing"/>
-	</append>
-	
-	<append xpath="/blocks/block[@name='cntPoliceCar01AlarmLocked']"> 
-		<property name="DowngradeBlock" value="TMPoliceCar01AlarmLockedGrowing"/>
-	</append>
-	
-	<append xpath="/blocks/block[@name='cntPoliceCar01AlarmUnlocked']"> 
-		<property name="DowngradeBlock" value="TMPoliceCar01AlarmUnlockedGrowing"/>
 	</append>
 	
 	<append xpath="/blocks/block[starts-with(@name, 'cntFireTruck01') and not (contains(@name,'RandomHelper'))]">
@@ -1574,7 +1590,7 @@
 		<property name="DowngradeBlock" value="TMArmyTruckGrowing"/>
 	</append>
 	
-	<append xpath="/blocks/block[starts-with(@name, 'FarmTruck') and not (contains(@name,'RandomHelper'))]">
+	<append xpath="/blocks/block[starts-with(@name, 'cntFarmTruc') and not (contains(@name,'RandomHelper'))]">
 		<property name="DowngradeBlock" value="TMFarmTruckGrowing"/>
 	</append>
 	

@@ -12,6 +12,7 @@
   <property name="PrefabSize" value="13, 15, 13" />
   <property name="RotationToFaceNorth" value="2" />
   <property name="Zoning" value="none" />
+  <property name="AllowDecorations" value="True" />
   <property class="IndexedBlockOffsets">
     <property class="challenge_polymers">
       <property name="0" value="4, 2, 3" />

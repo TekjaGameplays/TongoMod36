@@ -1897,11 +1897,10 @@
 
 			<reward type="Item" id="questRewardFarmerMagazineBundle" value="1"/>
 			<reward type="Item" id="plantedGraceCorn1Schematic" value="1"/>
-			<!--<reward type="Item" id="toolDewGathererSchematic" value="1"/>-->
 			<reward type="Item" id="casinoCoin" value="100"/>
 			<reward type="Exp" value="200"/>
 			<reward type="Quest" id="quest_Farmer47"/>
-			<reward type="Quest" id="quest_Farmer_Parallel11"/>
+			<!--<reward type="Quest" id="quest_Farmer_Parallel11"/>-->
 		</quest>
 
 		<quest id="quest_Farmer47">
@@ -1958,7 +1957,7 @@
 			<reward type="Item" id="casinoCoin" value="100"/>
 			<reward type="Exp" value="200"/>
 			<reward type="Quest" id="quest_Farmer50"/>
-			<reward type="Quest" id="quest_Farmer_Parallel12"/>
+			<!--<reward type="Quest" id="quest_Farmer_Parallel12"/>-->
 		</quest>
 
 		<quest id="quest_Farmer50">
@@ -3062,7 +3061,15 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalChicken" value="5"/>
+			<!--<objective type="EntityKill" id="animalChicken" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="chicken"/>
+				<property name="objective_name_key" value="chicken_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="50"/>
@@ -3080,7 +3087,15 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalRabbit" value="3"/>
+			<!--<objective type="EntityKill" id="animalRabbit" value="3"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="rabbit"/>
+				<property name="objective_name_key" value="rabbit_quest_TM" />
+				<property name="needed_count" value="3" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="bookHuntingJournalDeer" value="1"/>
@@ -3099,7 +3114,15 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalSnake" value="5"/>
+			<!--<objective type="EntityKill" id="animalSnake" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="snake"/>
+				<property name="objective_name_key" value="snake_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="100"/>
@@ -3173,7 +3196,15 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalStag,animalDoe" value="5"/>
+			<!--<objective type="EntityKill" id="animalStag,animalDoe" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="deer"/>
+				<property name="objective_name_key" value="deer_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="100"/>
@@ -3327,7 +3358,15 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalBoar" value="5"/>
+			<!--<objective type="EntityKill" id="animalBoar" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="boar"/>
+				<property name="objective_name_key" value="boar_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="200"/>
@@ -3409,7 +3448,15 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalCoyote" value="10"/>
+			<!--<objective type="EntityKill" id="animalCoyote" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="coyote"/>
+				<property name="objective_name_key" value="coyote_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="200"/>
@@ -3491,7 +3538,15 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalMountainLion" value="5"/>
+			<!--<objective type="EntityKill" id="animalMountainLion" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="mountainlion"/>
+				<property name="objective_name_key" value="mountainLion_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="bookHuntingJournalBears" value="1"/>
@@ -3510,7 +3565,15 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalWolf" value="5"/>
+			<!--<objective type="EntityKill" id="animalWolf" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="wolf"/>
+				<property name="objective_name_key" value="wolf_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardHunterMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="800"/>
@@ -3528,7 +3591,15 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalBear,animalBearSmall" value="10"/>
+			<!--<objective type="EntityKill" id="animalBear,animalBearSmall" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="bear"/>
+				<property name="objective_name_key" value="bear_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<!--<reward type="Item" id="classHunterVendingMachine" value="1"/>-->
 			<reward type="Item" id="classHunterVendingMachineSchematic" value="1"/>
@@ -4054,7 +4125,7 @@
 			<reward type="Item" id="casinoCoin" value="200"/>
 			<reward type="Exp" value="400"/>
 			<reward type="Quest" id="quest_Medic27"/>
-			<reward type="Quest" id="quest_Medic_Parallel3"/>
+			<reward type="Quest" id="quest_Medic_Parallel13"/>
 		</quest>
 
 		<quest id="quest_Medic27">
@@ -4717,6 +4788,45 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
+			<!--<property name="repeatable" value="true"/>-->
+			<!--<property name="difficulty_tier" value="1"/>-->
+			<!--<property name="offer_key" value="ZombieINC_challenge_tier1_KillBossCraven_offer"/>-->
+			<!--<property name="statement_key" value="ZombieINC_challenge_tier1_KillBossCraven_statement"/>-->
+			<!--<property name="response_key" value="ZombieINC_challenge_tier1_KillBossCraven_response"/>-->
+			<!--<property name="login_rally_reset" value="true"/>-->
+			<!--<property name="reward_choices_count" value="5" />-->
+			<!--<property name="extra_tags" value=""  />-->
+			
+			<!--<objective type="EntityKill" value="10">
+				<property name="target_tags" value="zombie"/>
+				<property name="entity_names" value="zombie,zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>			
+
+			<reward type="Item" id="bookPistolPeteDamage" value="1"/>
+			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
+			<reward type="Item" id="casinoCoin" value="100"/>
+			<reward type="Exp" value="200"/>
+			<reward type="Quest" id="quest_Soldier2"/>
+		</quest>
+
+		<!--<quest id="quest_Soldier1">
+			<property name="group_name_key" value="quest_Soldier"/>
+			<property name="name_key" value="quest_Soldier1"/>
+			<property name="subtitle_key" value="quest_Soldier1_subtitle"/>
+			<property name="description_key" value="quest_Soldier1_desc"/>
+			<property name="icon" value="ui_game_symbol_rifle"/>
+			<property name="category_key" value="quest"/>
+			<property name="difficulty" value="easy"/>
+			<property name="shareable" value="false"/>
+			
 			<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
 			</objective>
@@ -4726,7 +4836,7 @@
 			<reward type="Item" id="casinoCoin" value="100"/>
 			<reward type="Exp" value="200"/>
 			<reward type="Quest" id="quest_Soldier2"/>
-		</quest>
+		</quest>-->
 
 		<quest id="quest_Soldier2">
 			<property name="group_name_key" value="quest_Soldier"/>
@@ -4738,8 +4848,17 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="10">
+			<!--<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
+				<property name="entity_names" value="zombie,zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -4758,8 +4877,17 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="10">
+			<!--<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
+				<property name="entity_names" value="zombie,zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookShotgunMessiahDamage" value="1"/>
@@ -4779,8 +4907,17 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="10">
+			<!--<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
+				<property name="entity_names" value="zombie,zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="modGunAttachmentRadTMSchematic" value="1"/>
@@ -4800,7 +4937,22 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieBusinessMan,zombieBusinessManFeral,zombieBusinessManRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieBusinessMan,zombieBusinessManFeral,zombieBusinessManRadiated" value="5"/>-->
+
+			<!--<objective type="EntityKill" id="zombieBusinessMan,zombieBusinessManFeral,zombieBusinessManRadiated" value="5">
+				<property name="objective_name_key" value="zombi trajeado en cualquiera de sus estados" />
+				<property name="entity_names" value="zombie,zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieBusinessMan"/>
+				<property name="objective_name_key" value="zombie_BusinessMan_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
+				
+			
 
 			<reward type="Item" id="modSportBackpackTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -4819,8 +4971,16 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="10">
+			<!--<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -4839,8 +4999,16 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="10">
+			<!--<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookAutoWeaponsDamage" value="1"/>
@@ -4860,8 +5028,16 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="10">
+			<!--<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="modGunTriggerGroupOneTMSchematic" value="1"/>
@@ -4881,8 +5057,16 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="10">
+			<!--<objective type="EntityKill" value="10">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookSniperDamage" value="1"/>
@@ -4902,9 +5086,17 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieArlene,zombieArleneFeral,zombieArleneRadiated" value="2"/>
+			<!--<objective type="EntityKill" id="zombieArlene,zombieArleneFeral,zombieArleneRadiated" value="2"/>
 			<objective type="EntityKill" id="zombieDarlene,zombieDarleneFeral,zombieDarleneRadiated" value="2"/>
-			<objective type="EntityKill" id="zombieMarlene,zombieMarleneFeral,zombieMarleneRadiated" value="2"/>
+			<objective type="EntityKill" id="zombieMarlene,zombieMarleneFeral,zombieMarleneRadiated" value="2"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieArlene,zombieDarlene,zombieMarlene"/>
+				<property name="objective_name_key" value="zombie_ArDarMar_lene_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modPowerBurnForestTMSchematic" value="1"/>
 			<reward type="Item" id="modDefenseBurnForestTMSchematic" value="1"/>
@@ -4924,8 +5116,16 @@
 			<property name="difficulty" value="easy"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookEnforcerDamage" value="1"/>
@@ -4945,8 +5145,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -4965,8 +5173,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookUrbanCombatRoomClearing" value="1"/>
@@ -4986,8 +5202,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5006,7 +5230,15 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieTomClark,zombieTomClarkFeral,zombieTomClarkRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieTomClark,zombieTomClarkFeral,zombieTomClarkRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieTomClark,zombieTomClarkFeral,zombieTomClarkRadiated,zombieTomClarkCharged"/>
+				<property name="objective_name_key" value="zombie_TomClark_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="200"/>
@@ -5024,8 +5256,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5044,8 +5284,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookPistolPeteMaintenance" value="1"/>
@@ -5065,8 +5313,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5085,8 +5341,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="15">
+			<!--<objective type="EntityKill" value="15">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookShotgunMessiahMaintenance" value="1"/>
@@ -5106,9 +5370,17 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieBoe,zombieBoeFeral,zombieBoeRadiated" value="2"/>
+			<!--<objective type="EntityKill" id="zombieBoe,zombieBoeFeral,zombieBoeRadiated" value="2"/>
 			<objective type="EntityKill" id="zombieJoe,zombieJoeFeral,zombieJoeRadiated" value="2"/>
-			<objective type="EntityKill" id="zombieMoe,zombieMoeFeral,zombieMoeRadiated" value="2"/>
+			<objective type="EntityKill" id="zombieMoe,zombieMoeFeral,zombieMoeRadiated" value="2"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieBoe,zombieJoe,zombieMoe"/>
+				<property name="objective_name_key" value="zombie_BoeJoeMoe_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modPowerDesertTMSchematic" value="1"/>
 			<reward type="Item" id="modDefenseDesertTMSchematic" value="1"/>
@@ -5128,8 +5400,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookAutoWeaponsMaintenance" value="1"/>
@@ -5149,8 +5429,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5169,8 +5457,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookSniperControlledBreathing" value="1"/>
@@ -5190,8 +5486,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5210,9 +5514,17 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieYo,zombieYoFeral,zombieYoRadiated" value="2"/>
+			<!--<objective type="EntityKill" id="zombieYo,zombieYoFeral,zombieYoRadiated" value="2"/>
 			<objective type="EntityKill" id="zombieSteve,zombieSteveFeral,zombieSteveRadiated" value="2"/>
-			<objective type="EntityKill" id="zombieSkateboarder,zombieSkateboarderFeral,zombieSkateboarderRadiated" value="2"/>
+			<objective type="EntityKill" id="zombieSkateboarder,zombieSkateboarderFeral,zombieSkateboarderRadiated" value="2"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieYo,zombieSteve,zombieSkateboarder"/>
+				<property name="objective_name_key" value="zombie_guys_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="bookPistolPeteSteadyHand" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5231,8 +5543,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5251,8 +5571,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookEnforcerIntimidation" value="1"/>
@@ -5272,8 +5600,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5292,8 +5628,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="20">
+			<!--<objective type="EntityKill" value="20">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookUrbanCombatLanding" value="1"/>
@@ -5313,8 +5657,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieBiker,zombieBikerFeral,zombieBikerRadiated" value="2"/>
-			<objective type="EntityKill" id="zombieFatHawaiian,zombieFatHawaiianFeral,zombieFatHawaiianRadiated,zombieBowler,zombieBowlerFeral,zombieBowlerRadiated" value="2"/>
+			<!--<objective type="EntityKill" id="zombieBiker,zombieBikerFeral,zombieBikerRadiated" value="2"/>
+			<objective type="EntityKill" id="zombieFatHawaiian,zombieFatHawaiianFeral,zombieFatHawaiianRadiated,zombieBowler,zombieBowlerFeral,zombieBowlerRadiated" value="2"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieBiker,zombieFatHawaiian,zombieBowler"/>
+				<property name="objective_name_key" value="zombie_BadAss_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modPowerSnowTMSchematic" value="1"/>
 			<reward type="Item" id="modDefenseSnowTMSchematic" value="1"/>
@@ -5334,8 +5686,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5354,8 +5714,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookPistolPeteTakeAim" value="1"/>
@@ -5375,8 +5743,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5395,8 +5771,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookShotgunMessiahSlugs" value="1"/>
@@ -5416,7 +5800,15 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieSteveCrawler,zombieSteveCrawlerFeral" value="5"/>
+			<!--<objective type="EntityKill" id="zombieSteveCrawler,zombieSteveCrawlerFeral" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieSteveCrawler"/>
+				<property name="objective_name_key" value="zombie_Crawler_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modSilverBraceletTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5435,8 +5827,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookAutoWeaponsRecoil" value="1"/>
@@ -5456,8 +5856,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5476,8 +5884,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookSniperHeadShot" value="1"/>
@@ -5497,8 +5913,16 @@
 			<property name="difficulty" value="medium"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="25">
+			<!--<objective type="EntityKill" value="25">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="25" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5517,7 +5941,15 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieSpider,zombieSpiderFeral,zombieSpiderRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieSpider,zombieSpiderFeral,zombieSpiderRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieSpider"/>
+				<property name="objective_name_key" value="zombie_Spider_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modPowerWastelandTMSchematic" value="1"/>
 			<reward type="Item" id="modDefenseWastelandTMSchematic" value="1"/>
@@ -5537,8 +5969,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5557,8 +5997,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookUrbanCombatAdrenalineRush" value="1"/>
@@ -5578,8 +6026,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5598,8 +6054,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookEnforcerCriminalPursuit" value="1"/>
@@ -5619,7 +6083,15 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombiePartyGirl,zombiePartyGirlFeral,zombiePartyGirlRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombiePartyGirl,zombiePartyGirlFeral,zombiePartyGirlRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombiePartyGirl"/>
+				<property name="objective_name_key" value="zombie_PartyGirl_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="800"/>
@@ -5637,8 +6109,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookPistolPeteHPAmmo" value="1"/>
@@ -5658,8 +6138,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5678,8 +6166,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookShotgunMessiahPartyStarter" value="1"/>
@@ -5699,8 +6195,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="30">
+			<!--<objective type="EntityKill" value="30">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="30" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5719,7 +6223,15 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieLumberjack,zombieLumberjackFeral,zombieLumberjackRadiated" value="10"/>
+			<!--<objective type="EntityKill" id="zombieLumberjack,zombieLumberjackFeral,zombieLumberjackRadiated" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieLumberjack"/>
+				<property name="objective_name_key" value="zombie_Lumberjack_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modArmorPlatingGrapheneTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5738,8 +6250,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5758,8 +6278,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookAutoWeaponsMachineGuns" value="1"/>
@@ -5779,8 +6307,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5799,8 +6335,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookSniperHPAmmo" value="1"/>
@@ -5820,7 +6364,15 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieFemaleFat,zombieFemaleFatFeral,zombieFemaleFatRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieFemaleFat,zombieFemaleFatFeral,zombieFemaleFatRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieFemaleFat"/>
+				<property name="objective_name_key" value="zombie_FemaleFat_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="800"/>
@@ -5838,8 +6390,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookUrbanCombatSneaking" value="1"/>
@@ -5859,8 +6419,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5879,8 +6447,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookEnforcerPunks" value="1"/>
@@ -5900,8 +6476,16 @@
 			<property name="difficulty" value="hard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="35">
+			<!--<objective type="EntityKill" value="35">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="35" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5920,7 +6504,15 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieSoldier,zombieSoldierFeral,zombieSoldierRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieSoldier,zombieSoldierFeral,zombieSoldierRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieSoldier"/>
+				<property name="objective_name_key" value="zombie_zombieSoldier_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modMilitaryBackpackTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5939,8 +6531,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -5959,8 +6559,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookShotgunMessiahBreachingSlugs" value="1"/>
@@ -5980,8 +6588,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6000,8 +6616,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookAutoWeaponsRagdoll" value="1"/>
@@ -6021,7 +6645,15 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieUtilityWorker,zombieUtilityWorkerFeral,zombieUtilityWorkerRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieUtilityWorker,zombieUtilityWorkerFeral,zombieUtilityWorkerRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieUtilityWorker"/>
+				<property name="objective_name_key" value="zombie_UtilityWorker_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modGunGrapheneMagazineExtenderTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6040,8 +6672,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookUrbanCombatLandMines" value="1"/>
@@ -6060,8 +6700,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6080,8 +6728,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookSniperReload" value="1"/>
@@ -6101,8 +6757,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="40">
+			<!--<objective type="EntityKill" value="40">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="40" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookEnforcerHPAmmo" value="1"/>
@@ -6122,7 +6786,15 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieMaleHazmat,zombieMaleHazmatFeral,zombieMaleHazmatRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieMaleHazmat,zombieMaleHazmatFeral,zombieMaleHazmatRadiated" value="5"/>-->
+			
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieMaleHazmat"/>
+				<property name="objective_name_key" value="zombie_MaleHazmat_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modSonicShoesTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6141,8 +6813,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6161,8 +6841,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookPistolPeteSwissKnees" value="1"/>
@@ -6182,8 +6870,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6202,8 +6898,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookShotgunMessiahMagazine" value="1"/>
@@ -6223,7 +6927,15 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieNurse,zombieNurseFeral,zombieNurseRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieNurse,zombieNurseFeral,zombieNurseRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieNurse"/>
+				<property name="objective_name_key" value="zombie_Nurse_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="1000"/>
@@ -6241,8 +6953,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookAutoWeaponsUncontrolledBurst" value="1"/>
@@ -6262,8 +6982,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6282,8 +7010,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookSniperAPAmmo" value="1"/>
@@ -6303,8 +7039,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="45">
+			<!--<objective type="EntityKill" value="45">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="45" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookUrbanCombatJumping" value="1"/>
@@ -6324,8 +7068,16 @@
 			<property name="difficulty" value="veryhard"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieBiker,zombieBikerFeral,zombieBikerRadiated" value="2"/>
-			<objective type="EntityKill" id="zombiePartyGirl,zombiePartyGirlFeral,zombiePartyGirlRadiated" value="2"/>
+			<!--<objective type="EntityKill" id="zombieBiker,zombieBikerFeral,zombieBikerRadiated" value="2"/>
+			<objective type="EntityKill" id="zombiePartyGirl,zombiePartyGirlFeral,zombiePartyGirlRadiated" value="2"/>-->
+			
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieBiker,zombiePartyGirl"/>
+				<property name="objective_name_key" value="zombie_PartyBiker_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modGoldBraceletTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6344,8 +7096,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6364,8 +7124,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+			
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookEnforcerApparel" value="1"/>
@@ -6385,8 +7153,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6405,8 +7181,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookPistolPeteAPAmmo" value="1"/>
@@ -6426,7 +7210,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieLab,zombieLabFeral,zombieLabRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieLab,zombieLabFeral,zombieLabRadiated" value="5"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieLab"/>
+				<property name="objective_name_key" value="zombie_Lab_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="1200"/>
@@ -6444,8 +7236,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookShotgunMessiahLimbShot" value="1"/>
@@ -6465,8 +7265,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6485,8 +7293,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookAutoWeaponsDrumMag" value="1"/>
@@ -6506,8 +7322,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="50">
+			<!--<objective type="EntityKill" value="50">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="50" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookEnforcerAPAmmo" value="1"/>
@@ -6527,7 +7351,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieJanitor,zombieJanitorFeral,zombieJanitorRadiated" value="5"/>
+			<!--<objective type="EntityKill" id="zombieJanitor,zombieJanitorFeral,zombieJanitorRadiated" value="5"/>-->
+			
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieJanitor"/>
+				<property name="objective_name_key" value="zombie_Janitor_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modMilitaryTacticalBackpackTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6546,8 +7378,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="90">
+			<!--<objective type="EntityKill" value="90">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="90" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6566,7 +7406,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalZombieVulture,animalZombieVultureRadiated" value="10"/>
+			<!--<objective type="EntityKill" id="animalZombieVulture,animalZombieVultureRadiated" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="vulture"/>
+				<property name="objective_name_key" value="zombie_Vulture_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="bookSniperCripplingShot" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6585,7 +7433,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalZombieDog" value="10"/>
+			<!--<objective type="EntityKill" id="animalZombieDog" value="10"/>-->
+			
+			<objective type="EntityKill">
+				<property name="target_tags" value="dog"/>
+				<property name="objective_name_key" value="zombie_dog_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modObserverHatTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6604,8 +7460,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="100">
+			<!--<objective type="EntityKill" value="100">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="100" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="bookUrbanCombatCigar" value="1"/>
@@ -6625,7 +7489,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieMutated,zombieMutatedFeral,zombieMutatedRadiated" value="10"/>
+			<!--<objective type="EntityKill" id="zombieMutated,zombieMutatedFeral,zombieMutatedRadiated" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_Mutated_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="1200"/>
@@ -6643,8 +7515,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="120">
+			<!--<objective type="EntityKill" value="120">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="120" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6663,7 +7543,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieFatCop,zombieFatCopFeral,zombieFatCopRadiated" value="10"/>
+			<!--<objective type="EntityKill" id="zombieFatCop,zombieFatCopFeral,zombieFatCopRadiated" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieFatCop"/>
+				<property name="objective_name_key" value="zombie_FatCop_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
 			<reward type="Item" id="casinoCoin" value="1200"/>
@@ -6681,7 +7569,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="zombieWightFeral,zombieWightRadiated" value="10"/>
+			<!--<objective type="EntityKill" id="zombieWightFeral,zombieWightRadiated" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieWightFeral"/>
+				<property name="objective_name_key" value="zombie_Wight_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<reward type="Item" id="modRubyBraceletTMSchematic" value="1"/>
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6700,8 +7596,16 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" value="150">
+			<!--<objective type="EntityKill" value="150">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="120" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<reward type="Item" id="questRewardSoldierMagazineBundle" value="1"/>
@@ -6720,7 +7624,15 @@
 			<property name="difficulty" value="insane"/>
 			<property name="shareable" value="false"/>
 
-			<objective type="EntityKill" id="animalZombieBear" value="10"/>
+			<!--<objective type="EntityKill" id="animalZombieBear" value="10"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="animalZombieBear"/>
+				<property name="objective_name_key" value="zombie_ZombieBear_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<!--<reward type="Item" id="classSoldierVendingMachine" value="1"/>-->
 			<reward type="Item" id="classSoldierVendingMachineSchematic" value="1"/>
@@ -7176,7 +8088,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieBoe,zombieBoeFeral,zombieBoeRadiated" value="10" phase="1"/>
+			<!--<objective type="EntityKill" id="zombieBoe,zombieBoeFeral,zombieBoeRadiated" value="10" phase="1"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieBoe"/>
+				<property name="objective_name_key" value="zombie_Boe_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -7232,7 +8152,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieBusinessMan,zombieBusinessManFeral,zombieBusinessManRadiated" value="10" phase="1"/>
+			<!--<objective type="EntityKill" id="zombieBusinessMan,zombieBusinessManFeral,zombieBusinessManRadiated" value="10" phase="1"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieBusinessMan"/>
+				<property name="objective_name_key" value="zombie_BusinessMan_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -7288,7 +8216,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieNurse,zombieNurseFeral,zombieNurseRadiated" value="10" phase="1"/>
+			<!--<objective type="EntityKill" id="zombieNurse,zombieNurseFeral,zombieNurseRadiated" value="10" phase="1"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieNurse"/>
+				<property name="objective_name_key" value="zombie_Nurse_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -7344,7 +8280,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="animalStag,animalDoe" value="5" phase="1"/>
+			<!--<objective type="EntityKill" id="animalStag,animalDoe" value="5" phase="1"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="deer"/>
+				<property name="objective_name_key" value="deer_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -7400,7 +8344,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="animalRabbit" value="5" phase="1"/>
+			<!--<objective type="EntityKill" id="animalRabbit" value="5" phase="1"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="rabbit"/>
+				<property name="objective_name_key" value="rabbit_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -7456,7 +8408,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="animalChicken" value="5" phase="1"/>
+			<!--<objective type="EntityKill" id="animalChicken" value="5" phase="1"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="chicken"/>
+				<property name="objective_name_key" value="chicken_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -7512,8 +8472,16 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" value="10" phase="1">
+			<!--<objective type="EntityKill" value="10" phase="1">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<objective type="ReturnToNPC">
@@ -7570,8 +8538,16 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" value="15" phase="1">
+			<!--<objective type="EntityKill" value="15" phase="1">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="15" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<objective type="ReturnToNPC">
@@ -7628,8 +8604,16 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" value="20" phase="1">
+			<!--<objective type="EntityKill" value="20" phase="1">
 				<property name="target_tags" value="zombie"/>
+			</objective>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombie"/>
+				<property name="objective_name_key" value="zombie_any_quest_TM" />
+				<property name="needed_count" value="20" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
 			</objective>
 
 			<objective type="ReturnToNPC">
@@ -7686,7 +8670,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="animalSnake" value="5" phase="1"/>
+			<!--<objective type="EntityKill" id="animalSnake" value="5" phase="1"/>-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="snake"/>
+				<property name="objective_name_key" value="snake_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -8395,7 +9387,7 @@
 			<objective type="FetchKeep" id="foodCornMeal" value="5" phase="1"/>
 			<objective type="FetchKeep" id="foodCropMushrooms" value="5" phase="1"/>
 			<objective type="FetchKeep" id="resourceAnimalFat" value="5" phase="1"/>
-			<objective type="FetchKeep" id="foodHoney" value="1" phase="5"/>
+			<objective type="FetchKeep" id="foodHoney" value="5" phase="1"/>
 
 			<objective type="Craft" id="foodHoneyBrisket" value="5" phase="2"/>
 
@@ -8470,7 +9462,7 @@
 			<objective type="FetchKeep" id="domesticatedChicken" value="5" phase="1"/>
 			<objective type="FetchKeep" id="foodCropYuccaFruit" value="10" phase="1"/>
 			<objective type="FetchKeep" id="resourcePotassiumNitratePowder" value="5" phase="1"/>
-			<objective type="FetchKeep" id="drinkJarBeer" value="1" phase="5"/>
+			<objective type="FetchKeep" id="drinkJarBeer" value="5" phase="1"/>
 
 			<objective type="Craft" id="foodRoadrunnerChickenJerky" value="5" phase="2"/>
 
@@ -8964,7 +9956,7 @@
 			<objective type="FetchKeep" id="meleeToolPickT1IronPickaxe" value="5" phase="1"/>
 			<objective type="FetchKeep" id="meleeToolShovelT1IronShovel" value="5" phase="1"/>
 
-			<objective type="Craft" id="questBuilderVending1" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questBuilderVending1" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9034,7 +10026,7 @@
 			<objective type="FetchKeep" id="meleeToolPickT2SteelPickaxe" value="3" phase="1"/>
 			<objective type="FetchKeep" id="meleeToolShovelT2SteelShovel" value="3" phase="1"/>
 
-			<objective type="Craft" id="questBuilderVending2" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questBuilderVending2" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9100,7 +10092,7 @@
 			<objective type="FetchKeep" id="meleeToolAxeT3Chainsaw" value="3" phase="1"/>
 			<objective type="FetchKeep" id="meleeToolPickT3Auger" value="3" phase="1"/>
 
-			<objective type="Craft" id="questBuilderVending3" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questBuilderVending3" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9166,7 +10158,7 @@
 
 			<objective type="FetchKeep" id="plantPottedVariantHelper" value="300" phase="1"/>
 
-			<objective type="Craft" id="questFarmerVending1" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questFarmerVending1" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9234,7 +10226,7 @@
 
 			<objective type="FetchKeep" id="treeStumpTM" value="100" phase="1"/>
 
-			<objective type="Craft" id="questFarmerVending2" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questFarmerVending2" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9303,7 +10295,7 @@
 			<objective type="FetchKeep" id="treePlantedMountainPine1m" value="100" phase="1"/>
 			<objective type="FetchKeep" id="treePlantedOak1m" value="100" phase="1"/>
 
-			<objective type="Craft" id="questFarmerVending3" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questFarmerVending3" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9368,7 +10360,7 @@
 
 			<objective type="FetchKeep" id="foodEgg" value="100" phase="1"/>
 
-			<objective type="Craft" id="questChefVending1" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questChefVending1" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9433,7 +10425,7 @@
 
 			<objective type="FetchKeep" id="foodBaconAndEggs" value="50" phase="1"/>
 
-			<objective type="Craft" id="questChefVending2" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questChefVending2" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9498,7 +10490,7 @@
 
 			<objective type="FetchKeep" id="drinkRomulanBeerTM" value="50" phase="1"/>
 
-			<objective type="Craft" id="questChefVending3" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questChefVending3" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9563,7 +10555,7 @@
 
 			<objective type="FetchKeep" id="resourceLeather" value="500" phase="1"/>
 
-			<objective type="Craft" id="questHunterVending1" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questHunterVending1" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9628,7 +10620,7 @@
 
 			<objective type="FetchKeep" id="resourceAnimalFat" value="300" phase="1"/>
 
-			<objective type="Craft" id="questHunterVending2" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questHunterVending2" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9693,7 +10685,7 @@
 
 			<objective type="FetchKeep" id="officeChair01VariantHelper" value="100" phase="1"/>
 
-			<objective type="Craft" id="questHunterVending3" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questHunterVending3" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9762,7 +10754,7 @@
 			<objective type="FetchKeep" id="drugVitamins" value="100" phase="1"/>
 			<objective type="FetchKeep" id="drugHerbalAntibiotics" value="100" phase="1"/>
 
-			<objective type="Craft" id="questMedicVending1" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questMedicVending1" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9827,7 +10819,7 @@
 
 			<objective type="FetchKeep" id="resourceAcid" value="50" phase="1"/>
 
-			<objective type="Craft" id="questMedicVending2" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questMedicVending2" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9892,7 +10884,7 @@
 
 			<objective type="FetchKeep" id="resourceTestosteroneExtract" value="50" phase="1"/>
 
-			<objective type="Craft" id="questMedicVending3" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questMedicVending3" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -9958,7 +10950,7 @@
 			<objective type="FetchKeep" id="meleeToolRepairT1ClawHammer" value="6" phase="1"/>
 			<objective type="FetchKeep" id="meleeToolSalvageT1Wrench" value="6" phase="1"/>
 
-			<objective type="Craft" id="questMechanicVending1" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questMechanicVending1" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -10026,7 +11018,7 @@
 
 			<objective type="FetchKeep" id="meleeToolSalvageT2Ratchet" value="6" phase="1"/>
 
-			<objective type="Craft" id="questMechanicVending2" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questMechanicVending2" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -10095,7 +11087,7 @@
 			<objective type="FetchKeep" id="meleeToolRepairT3Nailgun" value="3" phase="1"/>
 			<objective type="FetchKeep" id="meleeToolSalvageT3ImpactDriver" value="3" phase="1"/>
 
-			<objective type="Craft" id="questMechanicVending3" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questMechanicVending3" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -10163,7 +11155,7 @@
 
 			<objective type="FetchKeep" id="gunMGT1AK47" value="50" phase="1"/>
 
-			<objective type="Craft" id="questSoldierVending1" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questSoldierVending1" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -10228,7 +11220,7 @@
 
 			<objective type="FetchKeep" id="gunMGT3M60" value="10" phase="1"/>
 
-			<objective type="Craft" id="questSoldierVending2" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questSoldierVending2" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>
@@ -10293,7 +11285,7 @@
 
 			<objective type="FetchKeep" id="gunRifleT3SniperRifle" value="10" phase="1"/>
 
-			<objective type="Craft" id="questSoldierVending3" value="1" phase="2"/>
+			<objective type="FetchKeep" id="questSoldierVending3" value="1" phase="2"/>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="3"/>

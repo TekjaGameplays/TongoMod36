@@ -12,6 +12,7 @@
   <property name="RotationToFaceNorth" value="2" />
   <property name="YOffset" value="-10" />
   <property name="Zoning" value="none" />
+  <property name="AllowDecorations" value="True" />
   <property class="IndexedBlockOffsets">
     <property class="TraderOnOff">
       <property name="0" value="8, 1, 9" />
@@ -24,14 +25,17 @@
     <property class="challenge_sinks">
       <property name="0" value="3, 1, 15" />
     </property>
+    <property class="POILight">
+      <property name="0" value="5, 2, 15" />
+    </property>
   </property>
   <property class="Stats">
     <property name="LightsVolume" value="6499.432" />
-    <property name="TotalVertices" value="91134" />
-    <property name="TotalTriangles" value="36936" />
+    <property name="TotalVertices" value="90296" />
+    <property name="TotalTriangles" value="36696" />
     <property class="BlockEntities">
-      <property name="Vertices" value="84842" />
-      <property name="Triangles" value="32720" />
+      <property name="Vertices" value="84004" />
+      <property name="Triangles" value="32480" />
     </property>
     <property class="ChunkMeshes0">
       <property name="Vertices" value="5678" />

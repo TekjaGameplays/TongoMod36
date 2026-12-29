@@ -33,7 +33,19 @@
 	<append xpath="/items/item[starts-with(@name,'ModTM')]"> <property name="Group" value="SchematicsOnly,TCReading,Tongo"/> </append>
 
 
-	<!-- downgrade super biker for TongoMod normal mode -->
+	<!-- test (no use) -->
+
+	<append xpath="/items/item[@name='meleeHandZombieShortFeralTM']/effect_group">
+		<triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" fireOneBuff="true" buff="buffHardDamageTM">
+
+			<!-- El zombi debe estar en Hard Mode -->
+			<requirement name="HasBuff" target="self" buff="buffHardZombieTM"/>
+
+			<!-- La víctima debe ser un jugador -->
+			<requirement name="EntityTagCompare" target="other" tags="player"/>
+
+		</triggered_effect>
+	</append>
 
 	<append xpath="/items/item[@name='meleeHandZombieSuperBikerTM']">
 		<property class="Action0">
@@ -258,7 +270,7 @@
 
 		<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
 		
-		<!-- easy mode -->
+		<!-- modo facil -->
 		<item name="itemEasyModeTM">
 			<property name="CustomIcon" value="itemEasyModeTM"/>
 			<property name="CustomIconTint" value="f4fb2f"/>
@@ -287,7 +299,7 @@
 			</effect_group>
 		</item>
 
-		<!-- hard mode -->
+		<!-- modo dificil -->
 		<item name="itemHardModeTM">
 			<property name="CustomIcon" value="itemHardModeTM"/>
 			<property name="CustomIconTint" value="ff0000"/>
@@ -316,7 +328,7 @@
 			</effect_group>
 		</item>
 
-		<!-- normal mode -->
+		<!-- modo normal -->
 		<item name="itemNormalModeTM">
 			<property name="CustomIcon" value="itemNormalModeTM"/>
 			<property name="CustomIconTint" value="157b01"/>
@@ -343,6 +355,19 @@
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffHardModeTM"></triggered_effect>
 			</effect_group>
 		</item>
+		
+		<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+		<!--<item name="workingElectricOvenSchematic">
+			<property name="Extends" value="schematicMaster"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Unlocks" value="workingElectricOven"/>
+			<property name="CustomIcon" value="workingElectricOven"/>
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="workingElectricOvenSchematic" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="GiveExp" exp="50"/>
+			</effect_group>
+		</item>-->
 		
 		<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
 

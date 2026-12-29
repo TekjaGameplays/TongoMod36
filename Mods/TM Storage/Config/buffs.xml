@@ -2,7 +2,7 @@
 	<append xpath="/buffs">
 	
 		<buff name="twitch_enemyradTM">
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="100"/>
 
 			<effect_group>
@@ -35,7 +35,7 @@
 		
 		<buff name="buffTwitchRadiationTM" name_key="buffRadiation03Name" description_key="buffRadiation03Desc" icon="ui_game_symbol_radiation" icon_color="255,0,0" icon_blink="true">
 			<damage_type value="radiation"/>
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="10"/>
 			<update_rate value="1"/>
 
@@ -58,7 +58,7 @@
 		</buff>
 		
 		<buff name="twitch_enemyshockTM">
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="100"/>
 
 			<effect_group>
@@ -91,7 +91,7 @@
 		
 		<buff name="buffTwitchShockedTM" description_key="buffShockedDesc" tooltip_key="buffShockedTooltip" icon="ui_game_symbol_electric_power" name_key="buffShockedName" icon_color="255,0,0">
 			<damage_type value="electrical"/>
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="15"/>
 			<update_rate value="1"/>
 
@@ -130,7 +130,7 @@
 		</buff>
 		
 		<buff name="twitch_enemyburnTM">
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="100"/>
 
 			<effect_group>
@@ -163,7 +163,7 @@
 		
 		<buff name="buffTwitchBurnTM" name_key="buffIsOnFireName" description_key="buffIsOnFireDesc" tooltip_key="buffIsOnFireTooltip" icon="ui_game_symbol_fire" icon_color="255,0,0" icon_blink="true">
 			<damage_type value="Heat"/>
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="15"/>
 			<update_rate value="1"/>
 
@@ -206,7 +206,7 @@
 		</buff>
 				
 		<buff name="buffTMScreamerS" hidden="true">
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="2"/>
 			<effect_group>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyScreenEffect" intensity="2" fade="1" effect_name="Blur"/>
@@ -228,7 +228,7 @@
 		</buff>
 		
 		<buff name="twitch_enemyradTM6K">
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="100"/>
 
 			<effect_group>
@@ -261,7 +261,7 @@
 		
 		<buff name="buffTwitchRadiationTM6k" name_key="buffRadiation03Name" description_key="buffRadiation03Desc" icon="ui_game_symbol_radiation" icon_color="255,0,0" icon_blink="true">
 			<damage_type value="radiation"/>
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="10"/>
 			<update_rate value="1"/>
 
@@ -285,7 +285,7 @@
 		</buff>
 		
 		<buff name="twitch_enemyshockTM6K">
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="100"/>
 
 			<effect_group>
@@ -318,7 +318,7 @@
 		
 		<buff name="buffTwitchShockedTM6K" description_key="buffShockedDesc" tooltip_key="buffShockedTooltip" icon="ui_game_symbol_electric_power" name_key="buffShockedName" icon_color="255,0,0">
 			<damage_type value="electrical"/>
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="15"/>
 			<update_rate value="1"/>
 
@@ -358,7 +358,7 @@
 		</buff>
 		
 		<buff name="twitch_enemyburnTM6K">
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="100"/>
 
 			<effect_group>
@@ -391,7 +391,7 @@
 		
 		<buff name="buffTwitchBurnTM6K" name_key="buffIsOnFireName" description_key="buffIsOnFireDesc" tooltip_key="buffIsOnFireTooltip" icon="ui_game_symbol_fire" icon_color="255,0,0" icon_blink="true">
 			<damage_type value="Heat"/>
-			<stack_type value="replace"/>
+			<stack_type value="effect"/>
 			<duration value="15"/>
 			<update_rate value="1"/>
 

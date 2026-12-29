@@ -8,6 +8,12 @@
 			<variable name="alertsound" value="zombiefemalealert" />
 		</action_sequence>
 		
+		<!-- SPWAN SPIDER -->
+		<action_sequence name="spawn_TM_Spider" template="spawn_single">
+			<variable name="zombiename" value="zombieSpiderInfernalIrradiation,zombieSpiderInfernalElectric,zombieSpiderInfernalFire" />
+			<variable name="alertsound" value="zombiefemalealert" />
+		</action_sequence>
+		
 		<!-- SPWAN BURN -->
 		<action_sequence name="spawn_TM_Burn" template="spawn_single">
 			<variable name="zombiename" value="zombieBurntIrradiationElite,zombieBurntElectricElite,zombieBurntFireElite" />
@@ -107,6 +113,16 @@
 			<property name="action_type" value="Game"/>
 			<property name="allow_while_dead" value="false"/>
 			
+			<action class="PlaySound">
+				<property name="sound" value="horde_spawn_warning"/>
+				<property name="phase" value="0"/>
+			</action>
+			
+			<action class="BeltTooltip">
+				<property name="text_key" value="ScoutHordeE" />
+				<property name="phase" value="0"/>
+			</action>
+			
 			<action class="SpawnEntity">
 				<property name="entity_names" value="zombieArleneIrradiationComand,zombieScreamerIrradiation,zombieSpiderInfernalIrradiation,zombieArleneElectricComand,zombieScreamerElectric,zombieSpiderInfernalElectric,zombieArleneFireComand,zombieScreamerFire,zombieSpiderInfernalFire" param1="entity"/>
 				<property name="spawn_count" value="4" param1="count"/>
@@ -118,15 +134,6 @@
 				<property name="spawn_type" value="WanderingHorde" />
 			</action>			
 			
-			<action class="PlaySound">
-				<property name="sound" value="horde_spawn_warning"/>
-				<property name="phase" value="0"/>
-			</action>
-			
-			<action class="BeltTooltip">
-				<property name="text_key" value="ScoutHordeE" />
-				<property name="phase" value="0"/>
-			</action>
 		</action_sequence>
 		
 		<action_sequence name="tm_horde_gs1" template="tm_horde_template">
@@ -155,7 +162,7 @@
 		</action_sequence>
 		
 		<action_sequence name="tm_horde_gs300" template="tm_horde_template">
-			<variable name="entity" value="zombieScreamerIrradiation,zombieBurntIrradiationElite,zombieMutatedIrradiationElite,zombieWightIrradiationElite,zombieLumberjackIrradiationElite,animalDireWolfIrradiationElite,zombieDemolitionIrradiationGeneral,zombieRancherIrradiation,zombieChuckIrradiation,zombieSuperCopIrradiation,zombieSuperBikerIrradiation,zombieTomClar6kIrradiation,zombieScreamerElectric,zombieBurntElectricElite,zombieMutatedElectricElite,zombieWightElectricElite,zombieLumberjackElectricElite,animalDireWolfElectricElite,zombieDemolitionElectricGeneral,zombieRancherElectric,zombieChuckElectric,zombieSuperCopElectric,zombieSuperBikerElectric,zombieTomClar6kElectric,animalZombieVultureElite,zombieScreamerFire,zombieBurntFireElite,zombieWightFireElite,zombieLumberjackFireElite,animalDireWolfFireElite,zombieDemolitionFireGeneral,zombieRancherFire,zombieChuckFire,zombieSuperCopFire,zombieSuperBikerFire,zombieTomClar6kFire" />
+			<variable name="entity" value="zombieScreamerIrradiation,zombieBurntIrradiationElite,zombieMutatedIrradiationElite,zombieWightIrradiationElite,zombieLumberjackIrradiationElite,animalDireWolfIrradiationElite,zombieDemolitionIrradiationGeneral,zombieRancherIrradiation,zombieChuckIrradiation,zombieSuperCopIrradiation,zombieSuperBikerIrradiation,zombieTomClar6kIrradiation,zombieScreamerElectric,zombieBurntElectricElite,zombieMutatedElectricElite,zombieWightElectricElite,zombieLumberjackElectricElite,animalDireWolfElectricElite,zombieDemolitionElectricGeneral,zombieRancherElectric,zombieChuckElectric,zombieSuperCopElectric,zombieSuperBikerElectric,zombieTomClar6kElectric,animalZombieVultureEliteW,zombieScreamerFire,zombieBurntFireElite,zombieWightFireElite,zombieLumberjackFireElite,animalDireWolfFireElite,zombieDemolitionFireGeneral,zombieRancherFire,zombieChuckFire,zombieSuperCopFire,zombieSuperBikerFire,zombieTomClar6kFire" />
 			<variable name="count" value="10" />
 		</action_sequence>		
 		

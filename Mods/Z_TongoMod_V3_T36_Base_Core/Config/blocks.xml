@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <raiz>
 
-	<!-- * CHANGED UNLOCKED FOR M60 TURRET -->
-	<set xpath="blocks/block[@name='m60Turret']/property[@name='UnlockedBy']/@value">m60TurretSchematic</set>
+	
 	
 
 	<!-- * ADD BEESWAX TO ANY TREE -->
@@ -61,6 +60,9 @@
 	<set xpath="blocks/block[@name='dartTrap']/property[@name='UnlockedBy']/@value">dartTrapSchematic</set>
 	<set xpath="blocks/block[@name='electricfencepost']/property[@name='UnlockedBy']/@value">electricfencepostSchematic</set>
 	<set xpath="blocks/block[@name='autoTurret']/property[@name='UnlockedBy']/@value">autoTurretSchematic</set>
+	<set xpath="blocks/block[@name='shotgunTurret']/property[@name='UnlockedBy']/@value">shotgunTurretSchematic</set>
+	<!--<append xpath="blocks/block[@name='shotgunTurret']/property[@name='UnlockedBy']/@value">shotgunTurretSchematic</append>-->
+	<set xpath="blocks/block[@name='m60Turret']/property[@name='UnlockedBy']/@value">m60TurretSchematic</set>
 	
 
 	<!-- * CHANGED UNLOCKED FOR SEEDS -->
@@ -176,22 +178,45 @@
 	<!--<remove xpath="/blocks/block[@name='shotgunTurret']"/>
 	<append xpath="/blocks">
 		<block name="shotgunTurret">
-			<property name="Extends" value="autoTurret"/>
-			<property name="CreativeMode" value="Player"/>
-			<property name="AmmoItem" value="ammoShotgunShell"/>
+			<property name="Extends" value="autoTurret" />
+			<property name="CreativeMode" value="Player" />
+			<property name="AmmoItem" value="ammoShotgunShell+tags(ammoShells)" />
 			<property name="UnlockedBy" value="shotgunTurretSchematic"/>
-			<property name="MaxDistance" value="15"/>
-			<property name="EntityDamage" value="9"/>
-			<property name="RaySpread" value="5.2"/>
-			<property name="RayCount" value="8"/>
-			<property name="BurstRoundCount" value="4"/>
-			<property name="BurstFireRate" value="0.61"/>
-			<property name="OvershootTime" value="0.8"/>
-			<property name="ParticlesMuzzleFire" value="nozzleflash_shotgun"/>
-			<property name="FireSound" value="pump_shotgun_fire"/>
-			<property name="Model" value="Entities/Traps/AutoTurret/autoTurretShotgunPrefab"/>
-			<property name="EconomicValue" value="2500"/>
-			<property name="SortOrder2" value="0023"/>
+			<property name="MaxDistance" value="15" />
+			<property name="EntityDamage" value="9" />
+			<property name="RaySpread" value="5.2" />
+			<property name="RayCount" value="8" />
+			<property name="BurstRoundCount" value="4" />
+			<property name="BurstFireRate" value="0.61" />
+			<property name="OvershootTime" value="0.8" />
+			<property name="ParticlesMuzzleFire" value="nozzleflash_shotgun" />
+			<property name="FireSound" value="pump_shotgun_fire" />
+			<property name="Model" value="@:Entities/Traps/AutoTurret/autoTurretShotgunPrefab.prefab" />
+			<property name="TintColor" value="80, 80, 80" />
+			<property name="EconomicValue" value="2500" />
+			<property name="SortOrder2" value="0023" />
+		</block>
+	</append>-->
+
+	<!--<remove xpath="/blocks/block[@name='m60Turret']"/>
+	<append xpath="/blocks">
+		<block name="m60Turret">
+			<property name="Extends" value="autoTurret" />
+			<property name="CreativeMode" value="Player" />
+			<property name="AmmoItem" value="ammo762mmBulletBall+tags(ammo762mm)" />
+			<property name="UnlockedBy" value="m60TurrettSchematic"/>
+			<property name="MaxDistance" value="40" />
+			<property name="EntityDamage" value="50" />
+			<property name="RaySpread" value="2.6" />
+			<property name="BurstRoundCount" value="60" />
+			<property name="BurstFireRate" value="0.1" />
+			<property name="OvershootTime" value="0.4" />
+			<property name="ParticlesMuzzleFire" value="gunfire_MG_M60" />
+			<property name="FireSound" value="m60_fire" />
+			<property name="Model" value="@:Entities/Traps/AutoTurret/autoTurretM60Prefab.prefab" />
+			<property name="TintColor" value="71, 84, 59" />
+			<property name="EconomicValue" value="2500" />
+			<property name="SortOrder2" value="0024" />
 		</block>
 	</append>-->
 
@@ -527,19 +552,24 @@
 
 			<property class="Workstation">
 				<property name="Modules" value="output"/>
-				<property name="CraftingAreaRecipes" value="makina"/>
+				<property name="CraftingAreaRecipes" value="workingMakina"/>
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 			</property>
 
 			<!--<property name="WorkstationIcon" value="ui_game_symbol_perk"/>-->
-			<property name="WorkstationIcon" value="ui_game_symbol_shield"/>
-			<property name="CraftActionName" value="lblContextActionMakina"/>
-			<property name="CraftIcon" value="ui_game_symbol_perk"/>
+			<!--<property name="WorkstationIcon" value="ui_game_symbol_shield"/>-->
+			<!--<property name="CraftActionName" value="lblContextActionMakina"/>-->
+			<!--<property name="CraftIcon" value="ui_game_symbol_perk"/>-->
 			<property name="OpenSound" value="open_workbench"/>
 			<property name="CloseSound" value="close_workbench"/>
 			<property name="CraftSound" value="forge_smelt_click"/>
-			<property name="CraftCompleteSound" value="forge_item_complete"/>
+			<!--<property name="CraftCompleteSound" value="forge_item_complete"/>-->
 			<property name="PickupJournalEntry" value="workingMakinaTip"/>
+
+			<property name="WorkstationIcon" value="ui_game_symbol_st_pilarTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_pilarTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 
 			<property class="RepairItems">
 				<property name="resourceScrapIron" value="5"/>
@@ -589,21 +619,26 @@
 
 			<property class="Workstation"> <!-- *** -->
 				<property name="Modules" value="output"/> <!-- *** -->
-				<property name="CraftingAreaRecipes" value="MKLibros"/> <!-- *** -->
+				<property name="CraftingAreaRecipes" value="workingLibros"/> <!-- *** -->
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 				<!--<property name="ToolNames" value="1"/>-->
 			</property>
 
 			<!--<property name="WorkstationIcon" value="ui_game_symbol_book"/>-->
-			<property name="WorkstationIcon" value="ui_game_symbol_shield"/> <!-- *** -->
-			<property name="CraftActionName" value="lblContextActionLibros"/> <!-- *** -->
+			<!--<property name="WorkstationIcon" value="ui_game_symbol_shield"/>--> 
+			<!--<property name="CraftActionName" value="lblContextActionLibros"/>--> 
 			<!--<property name="CraftIcon" value="ui_game_symbol_book"/>-->
-			<property name="CraftIcon" value="ui_game_symbol_shield"/> <!-- *** -->
+			<!--<property name="CraftIcon" value="ui_game_symbol_shield"/>--> 
 			<property name="OpenSound" value="open_workbench"/> <!-- *** -->
 			<property name="CloseSound" value="close_workbench"/> <!-- *** -->
 			<property name="CraftSound" value="forge_smelt_click"/> <!-- *** --> 
-			<property name="CraftCompleteSound" value="forge_item_complete"/> <!-- *** -->
-			<property name="PickupJournalEntry" value="workingLibrosTip"/> 
+			<!--<property name="CraftCompleteSound" value="forge_item_complete"/>--> 
+			<property name="PickupJournalEntry" value="workingLibrosTip"/>
+
+			<property name="WorkstationIcon" value="ui_game_symbol_st_booksTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_booksTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 
 			<property class="RepairItems">
 				<property name="resourceWood" value="5"/>
@@ -652,18 +687,23 @@
 
 			<property class="Workstation">
 				<property name="Modules" value="tools,output,input"/>
-				<property name="CraftingAreaRecipes" value="MKAutoMinerT0"/>
+				<property name="CraftingAreaRecipes" value="workingAutominerT0"/>
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 			</property>
 
-			<property name="WorkstationIcon" value="ui_game_symbol_wind" />
-			<property name="CraftActionName" value="lblContextActionAutominerT0"/>
-			<property name="CraftIcon" value="ui_game_symbol_wind" />
+			<!--<property name="WorkstationIcon" value="ui_game_symbol_wind" />-->
+			<!--<property name="CraftActionName" value="lblContextActionAutominerT0"/>-->
+			<!--<property name="CraftIcon" value="ui_game_symbol_wind" />-->
 			<property name="OpenSound" value="open_workbench" />
 			<property name="CloseSound" value="close_workbench" />
 			<property name="CraftSound" value="forge_smelt_click"/>
-			<property name="CraftCompleteSound" value="forge_item_complete"/>
+			<!--<property name="CraftCompleteSound" value="forge_item_complete"/>-->
 			<property name="PickupJournalEntry" value="autoMinerT0Tip" />
+
+			<property name="WorkstationIcon" value="ui_game_symbol_st_autominer_bscTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_autominer_bscTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 
 			<property class="RepairItems">
 				<property name="resourceWood" value="1"/>
@@ -720,19 +760,24 @@
 
 			<property class="Workstation">
 				<property name="Modules" value="tools,output,fuel,input"/>
-				<property name="CraftingAreaRecipes" value="MKOven"/>
+				<property name="CraftingAreaRecipes" value="workingOven"/>
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 			</property>
 
-			<property name="WorkstationIcon" value="ui_game_symbol_cookware"/>
-			<property name="CraftActionName" value="lblContextActionOven"/>
-			<property name="CraftIcon" value="ui_game_symbol_cookware"/>
+			<!--<property name="WorkstationIcon" value="ui_game_symbol_cookware"/>-->
+			<!--<property name="CraftActionName" value="lblContextActionOven"/>-->
+			<!--<property name="CraftIcon" value="ui_game_symbol_cookware"/>-->
 			<property name="OpenSound" value="campfire_open"/>
 			<property name="CloseSound" value="campfire_close"/>
 			<property name="CraftSound" value="campfire_cook_click"/>
-			<property name="CraftCompleteSound" value="campfire_complete_item"/>
+			<!--<property name="CraftCompleteSound" value="campfire_complete_item"/>-->
 			<property name="WorkstationJournalTip" value="heatMapTip"/>
 			<property name="PickupJournalEntry" value="workingOvenTip"/>
+
+			<property name="WorkstationIcon" value="ui_game_symbol_st_ovenTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_ovenTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 
 			<property class="RepairItems">
 				<property name="resourceForgedIron" value="1"/>
@@ -782,19 +827,24 @@
 
 			<property class="Workstation">
 				<property name="Modules" value="tools,output,input"/>
-				<property name="CraftingAreaRecipes" value="MKOchemi"/>
+				<property name="CraftingAreaRecipes" value="workingOchemi"/>
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 			</property>
 
-			<property name="WorkstationIcon" value="ui_game_symbol_chemistry"/>
-			<property name="CraftActionName" value="lblContextActionOchemi"/>
-			<property name="CraftIcon" value="ui_game_symbol_chemistry"/>
+			<!--<property name="WorkstationIcon" value="ui_game_symbol_chemistry"/>-->
+			<!--<property name="CraftActionName" value="lblContextActionOchemi"/>-->
+			<!--<property name="CraftIcon" value="ui_game_symbol_chemistry"/>-->
 			<property name="OpenSound" value="chem_station_open"/>
 			<property name="CloseSound" value="chem_station_close"/>
 			<property name="CraftSound" value="chem_station_mix_click"/>
-			<property name="CraftCompleteSound" value="chem_station_complete_item"/>
+			<!--<property name="CraftCompleteSound" value="chem_station_complete_item"/>-->
 			<property name="WorkstationJournalTip" value="heatMapTip"/>
 			<property name="PickupJournalEntry" value="workingOchemiTip"/>
+
+			<property name="WorkstationIcon" value="ui_game_symbol_st_scienceTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_scienceTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 
 			<property class="RepairItems">
 				<property name="resourceRepairKit" value="1"/>
@@ -825,7 +875,7 @@
 			
 			
 			<!-- VANILLA MODEL -->
-			<property name="CustomIcon" value="controlPanelBase04"/>
+			<!--<property name="CustomIcon" value="controlPanelBase04"/>-->
 			<!--<property name="Model" value="@:Entities/Industrial/controlPanelBase_04Prefab.prefab"/>-->
 
 			<!-- NEW MODEL -->
@@ -842,18 +892,23 @@
 
 			<property class="Workstation">
 				<property name="Modules" value="tools,output,input"/>
-				<property name="CraftingAreaRecipes" value="MKAutoMinerADV"/>
+				<property name="CraftingAreaRecipes" value="workingAutominerADV"/>
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 			</property>
 
-			<property name="WorkstationIcon" value="ui_game_symbol_mining" />
-			<property name="CraftActionName" value="lblContextActionAutominerADV"/>
-			<property name="CraftIcon" value="ui_game_symbol_mining" />
+			<!--<property name="WorkstationIcon" value="ui_game_symbol_mining" />-->
+			<!--<property name="CraftActionName" value="lblContextActionAutominerADV"/>-->
+			<!--<property name="CraftIcon" value="ui_game_symbol_mining" />-->
 			<property name="OpenSound" value="open_workbench" />
 			<property name="CloseSound" value="close_workbench" />
 			<property name="CraftSound" value="forge_smelt_click"/>
-			<property name="CraftCompleteSound" value="forge_item_complete"/>
+			<!--<property name="CraftCompleteSound" value="forge_item_complete"/>-->
 			<property name="PickupJournalEntry" value="autoMinerADVTip" />
+
+			<property name="WorkstationIcon" value="ui_game_symbol_st_autominer_advTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_autominer_advTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 
 			<property class="RepairItems">
 				<property name="resourceMechanicalParts" value="10"/>
@@ -911,17 +966,20 @@
 
 			<property class="Workstation">
 				<property name="Modules" value="output"/>
-				<property name="CraftingAreaRecipes" value="MKDysmantle"/>
+				<property name="CraftingAreaRecipes" value="workingDysmantle"/>
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 			</property>
 
-			<property name="WorkstationIcon" value="ui_game_symbol_misc_crafting"/>
-			<property name="CraftActionName" value="lblContextActionDysmantle"/>
-			<property name="CraftIcon" value="ui_game_symbol_misc_crafting"/>
+			<property name="WorkstationIcon" value="ui_game_symbol_st_dysmantleTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_dysmantleTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
+
+
 			<property name="OpenSound" value="open_workbench"/>
 			<property name="CloseSound" value="close_workbench"/>
 			<property name="CraftSound" value="forge_smelt_click"/>
-			<property name="CraftCompleteSound" value="forge_item_complete"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 			<property name="PickupJournalEntry" value="workingDysmantleTip"/>
 
 			<property class="RepairItems">
@@ -974,18 +1032,23 @@
 
 			<property class="Workstation">
 				<property name="Modules" value="output"/>
-				<property name="CraftingAreaRecipes" value="MKSemillas"/>
+				<property name="CraftingAreaRecipes" value="workingSemillas"/>
 				<property name="Collide" value="melee,bullet,arrow,rocket"/>
 			</property>
 
-			<property name="WorkstationIcon" value="ui_game_symbol_tree"/>
-			<property name="CraftActionName" value="lblContextActionSeeds"/>
-			<property name="CraftIcon" value="ui_game_symbol_tree"/>
+			<!--<property name="WorkstationIcon" value="ui_game_symbol_tree"/>-->
+			<!--<property name="CraftActionName" value="lblContextActionSeeds"/>-->
+			<!--<property name="CraftIcon" value="ui_game_symbol_tree"/>-->
 			<property name="OpenSound" value="open_workbench"/>
 			<property name="CloseSound" value="close_workbench"/>
 			<property name="CraftSound" value="forge_smelt_click"/>
-			<property name="CraftCompleteSound" value="forge_item_complete"/>
+			<!--<property name="CraftCompleteSound" value="forge_item_complete"/>-->
 			<property name="PickupJournalEntry" value="workingSemillasTip"/>
+
+			<property name="WorkstationIcon" value="ui_game_symbol_st_seedTM"/>
+			<property name="CraftIcon" value="ui_game_symbol_st_seedTM"/>
+			<property name="CraftActionName" value="lblContextActionCreate"/>
+			<property name="CraftCompleteSound" value="craft_complete_item"/>
 
 			<property class="RepairItems">
 				<property name="resourceScrapPolymers" value="1"/>
@@ -2102,6 +2165,15 @@
 		<property class="CompositeFeatures">
 			<property class="TEFeatureStorage">
 				<property name="LootList" value="palletBagFertilizerBaseFull" />
+			</property>
+		</property>
+	</append>
+
+	<append xpath="/blocks/block[@name='tankPropaneWhite']">
+		<property name="Class" value="CompositeTileEntity" />
+		<property class="CompositeFeatures">
+			<property class="TEFeatureStorage">
+				<property name="LootList" value="tankPropane" />
 			</property>
 		</property>
 	</append>

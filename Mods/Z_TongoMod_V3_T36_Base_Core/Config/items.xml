@@ -4,6 +4,184 @@
 	
 	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
 	
+	<!-- bellows, anvil, cooking pot & grill reduced for lv vanilla 3.3 -->
+	<remove xpath="/items/item[@name='toolBellows']"/>
+	<append xpath="/items">
+		<item name="toolBellows">
+			<property name="Tags" value="workstationSkill"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
+			<property name="HoldType" value="45"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="MtoolBellows"/>
+			<property name="Stacknumber" value="1"/><!-- STK resource -->
+			<property name="Weight" value="0"/>
+			<property name="EconomicValue" value="1000"/>
+			<property name="TraderStageTemplate" value="qualityItems"/><!-- toolBellows -->
+			<property name="TraderQualityMod" value="1,20"/>
+			<property name="Group" value="Tools/Traps"/>
+			<property name="DisplayType" value="toolBellows"/>
+			<property name="ItemTypeIcon" value="forge"/>
+			<property name="ShowQuality" value="true"/>
+			<property name="QualityMin" value="1"/><!-- Converts legacy items to that quality level. -->
+			<property name="SoundPickup" value="bellows_grab"/>
+			<property name="SoundPlace" value="bellows_place"/>
+
+			<effect_group>
+				<passive_effect name="ModSlots" operation="base_set" value="0"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="10,60" tier="1,6"/>
+			</effect_group>
+
+			<effect_group>
+				<passive_effect name="CraftingSmeltTime" operation="perc_add" value="-.1,-.12,-.14,-.16,-.18,-.2" tier="1,2,3,4,5,6"/>
+				<display_value name="dCraftingSmeltTime" value="-.1,-.12,-.14,-.16,-.18,-.2" tier="1,2,3,4,5,6"/>
+			</effect_group>
+		</item>
+	</append>
+	
+	<remove xpath="/items/item[@name='toolAnvil']"/>
+	<append xpath="/items">
+		<item name="toolAnvil">
+			<property name="Tags" value="toolAnvil,workstationSkill,scrap100"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
+			<property name="HoldType" value="45"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="Msteel"/>
+			<property name="Weight" value="1250"/>
+			<property name="Stacknumber" value="1"/><!-- STK loot -->
+			<property name="EconomicValue" value="500"/>
+			<property name="TraderStageTemplate" value="qualityItems"/><!-- toolAnvil -->
+			<property name="TraderQualityMod" value="1,20"/>
+			<property name="Group" value="Tools/Traps"/>
+			<property name="DisplayType" value="toolAnvil"/>
+			<property name="ItemTypeIcon" value="forge"/>
+			<property name="ShowQuality" value="true"/>
+			<property name="QualityMin" value="1"/><!-- Converts legacy items to that quality level. -->
+			<property name="SoundPickup" value="anvil_grab"/>
+			<property name="SoundPlace" value="anvil_place"/>
+
+			<effect_group>
+				<passive_effect name="ModSlots" operation="base_set" value="0"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="10,60" tier="1,6"/>
+			</effect_group>
+
+			<effect_group>
+				<requirement name="ItemHasTags" tags="toolAnvil"/>
+				<requirement name="!IsHeldItem"/>
+				<!-- This requirement only works here in items.xml -->
+				<passive_effect name="CraftingTime" operation="perc_add" value="-.1,-.12,-.14,-.16,-.18,-.2" tier="1,2,3,4,5,6"/>
+				<display_value name="dCraftingTime" value="-.1,-.12,-.14,-.16,-.18,-.2" tier="1,2,3,4,5,6"/>
+			</effect_group>
+		</item>
+	</append>
+
+	<remove xpath="/items/item[@name='toolCookingPot']"/>
+	<append xpath="/items">
+		<item name="toolCookingPot">
+			<property name="CreativeMode" value="Player"/>
+			<property name="Tags" value="toolCookingPot,scrap100"/>
+			<property name="HoldType" value="45"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="Miron"/>
+			<property name="Stacknumber" value="1"/>
+			<property name="EconomicValue" value="200"/>
+			<property name="EconomicSellScale" value=".5"/>
+			<property name="TraderStageTemplate" value="qualityItems"/><!-- toolCookingPot -->
+			<property name="TraderQualityMod" value="1,20"/>
+			<property name="Group" value="Tools/Traps,Food/Cooking"/>
+			<property name="DisplayType" value="toolCookingPot"/>
+			<property name="ItemTypeIcon" value="campfire"/>
+			<property name="ShowQuality" value="true"/>
+			<property name="QualityMin" value="1"/><!-- Converts legacy items to that quality level. -->
+			<property name="SoundPickup" value="cookingpot_grab"/>
+			<property name="SoundPlace" value="cookingpot_place"/>
+
+			<effect_group>
+				<passive_effect name="ModSlots" operation="base_set" value="0"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="10,60" tier="1,6"/>
+			</effect_group>
+
+			<effect_group>
+				<requirement name="ItemHasTags" tags="toolCookingPot"/>
+				<requirement name="!IsHeldItem"/><!-- This requirement only works here in items.xml -->
+				<!-- Perk Master Chef Level 0 increases CraftingTime by 400%. This will adjust the cooking pot accordingly. -->
+				<passive_effect name="CraftingTime" operation="perc_add" value="-1.5,-2,-2.5,-3,-3.5,-4" tier="1,2,3,4,5,6" tags="cookingPotFood">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="0"/>
+				</passive_effect>
+				<!-- Perk Master Chef Level 1 increases CraftingTime by 200%. This will adjust the cooking pot accordingly. -->
+				<passive_effect name="CraftingTime" operation="perc_add" value="-0.9,-1.2,-1.5,-1.8,-2.1,-2.4" tier="1,2,3,4,5,6" tags="cookingPotFood">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="1"/>
+				</passive_effect>
+				<!-- Perk Master Chef Level 2 increases CraftingTime by 100%. This will adjust the cooking pot accordingly. -->
+				<passive_effect name="CraftingTime" operation="perc_add" value="-0.6,-0.8,-1,-1.2,-1.4,-1.6" tier="1,2,3,4,5,6" tags="cookingPotFood">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="2"/>
+				</passive_effect>
+				<!-- Perk Master Chef Level 3 increases CraftingTime by 0%. No longer needs to be adjusted -->
+				<passive_effect name="CraftingTime" operation="perc_add" value="-.3,-.4,-.5,-.6,-.7,-.8" tier="1,2,3,4,5,6" tags="cookingPotFood">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="3"/>
+				</passive_effect>
+
+				<!-- Perk Advanced Engineering Level 0. This tag will adjust the cooking pot accordingly for chem items. -->
+				<passive_effect name="CraftingTime" operation="perc_add" value="-.1,-.12,-.14,-.16,-.18,-.2" tier="1,2,3,4,5,6" tags="cookingPotChem"/>
+
+				<display_value name="dCraftingTime" value="-.1,-.12,-.14,-.16,-.18,-.2" tier="1,2,3,4,5,6"/>
+			</effect_group>
+		</item>
+	</append>
+
+	<!--<remove xpath="/items/item[@name='toolCookingGrill']"/>
+	<append xpath="/items">
+		<item name="toolCookingGrill">
+			<property name="Tags" value="toolCookingGrill,scrap100"/>
+			<property name="HoldType" value="45"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="Miron"/>
+			<property name="Stacknumber" value="1"/>
+			<property name="EconomicValue" value="200"/>
+			<property name="EconomicSellScale" value=".5"/>
+			<property name="TraderStageTemplate" value="qualityItems"/>--><!-- toolCookingPot --><!--
+			<property name="TraderQualityMod" value="1,20"/>
+			<property name="Group" value="Tools/Traps,Food/Cooking"/>
+			<property name="DisplayType" value="toolCookingPot"/>
+			<property name="ItemTypeIcon" value="campfire"/>
+			<property name="ShowQuality" value="true"/>
+			<property name="QualityMin" value="1"/>--><!-- Converts legacy items to that quality level. --><!--
+			<property name="SoundPickup" value="grillgrate_grab"/>
+			<property name="SoundPlace" value="grillgrate_place"/>
+
+			<effect_group>
+				<passive_effect name="ModSlots" operation="base_set" value="0"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="10,60" tier="1,6"/>
+			</effect_group>
+
+			<effect_group>
+				<requirement name="ItemHasTags" tags="toolCookingGrill"/>
+				<requirement name="!IsHeldItem"/>--><!-- This requirement only works here in items.xml --><!--
+				--><!-- Perk Master Chef Level 0 increases CraftingTime by 400%. This will adjust the cooking pot accordingly. --><!--
+				<passive_effect name="CraftingTime" operation="perc_add" value="-1.5,-2,-2.5,-3,-3.5,-4" tier="1,2,3,4,5,6" tags="grill">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="0"/>
+				</passive_effect>
+				--><!-- Perk Master Chef Level 1 increases CraftingTime by 200%. This will adjust the cooking pot accordingly. --><!--
+				<passive_effect name="CraftingTime" operation="perc_add" value="-0.9,-1.2,-1.5,-1.8,-2.1,-2.4" tier="1,2,3,4,5,6" tags="grill">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="1"/>
+				</passive_effect>
+				--><!-- Perk Master Chef Level 2 increases CraftingTime by 100%. This will adjust the cooking pot accordingly. --><!--
+				<passive_effect name="CraftingTime" operation="perc_add" value="-0.6,-0.8,-1,-1.2,-1.4,-1.6" tier="1,2,3,4,5,6" tags="grill">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="2"/>
+				</passive_effect>
+				--><!-- Perk Master Chef Level 3 increases CraftingTime by 0%. No longer needs to be adjusted --><!--
+				<passive_effect name="CraftingTime" operation="perc_add" value="-.3,-.4,-.5,-.6,-.7,-.8" tier="1,2,3,4,5,6" tags="grill">
+					<requirement name="ProgressionLevel" progression_name="perkMasterChef" operation="EQ" value="3"/>
+				</passive_effect>
+
+				<display_value name="dCraftingTime" value=".1,.12,.14,.16,.18,.2" tier="1,2,3,4,5,6"/>
+			</effect_group>
+		</item>
+	</append>-->
+
 	<!-- remove condition for use bandage continuous -->
 	<remove xpath="/items/item[@name='medicalBandage']/property[@class='Action0']/requirement[@cvar='lacerationBleedingStatus']"/>
 
@@ -104,9 +282,15 @@
 	<append xpath="/items/item[@name='meleeToolRepairT0StoneAxe']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+			
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
 			</triggered_effect>
 		</effect_group>
@@ -115,7 +299,7 @@
 	<append xpath="/items/item[@name='meleeToolShovelT0StoneShovel']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="5">
@@ -123,6 +307,19 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
+			<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1">
+				<requirement name="IsLookingAtBlock"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				<requirement name="IsLookingAtBlock"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -130,7 +327,7 @@
 	<append xpath="/items/item[@name='meleeToolAxeT1IronFireaxe']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
@@ -138,6 +335,19 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+			<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2">
+				<requirement name="IsLookingAtBlock"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				<requirement name="IsLookingAtBlock"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -145,7 +355,7 @@
 	<append xpath="/items/item[@name='meleeToolPickT1IronPickaxe']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
@@ -153,6 +363,19 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+			<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2">
+				<requirement name="IsLookingAtBlock"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				<requirement name="IsLookingAtBlock"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -160,7 +383,7 @@
 	<append xpath="/items/item[@name='meleeToolShovelT1IronShovel']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
@@ -168,6 +391,19 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+			<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2">
+				<requirement name="IsLookingAtBlock"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				<requirement name="IsLookingAtBlock"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -175,7 +411,7 @@
 	<append xpath="/items/item[@name='meleeToolAxeT2SteelAxe']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
@@ -183,6 +419,19 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
+			<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4">
+				<requirement name="IsLookingAtBlock"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				<requirement name="IsLookingAtBlock"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -190,7 +439,7 @@
 	<append xpath="/items/item[@name='meleeToolPickT2SteelPickaxe']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
@@ -198,6 +447,19 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
+			<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4">
+				<requirement name="IsLookingAtBlock"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				<requirement name="IsLookingAtBlock"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -205,7 +467,7 @@
 	<append xpath="/items/item[@name='meleeToolShovelT2SteelShovel']">
 		<!-- gain PR_MinerTools_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
@@ -213,9 +475,44 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4"/>
+			<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
+				<requirement name="IsLookingAtBlock"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				<requirement name="IsLookingAtBlock"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
+
+	<append xpath="/items/item[@name='meleeToolAxeT3Chainsaw']">
+		<!-- gain PR_MinerTools_XP xp for use -->
+		<effect_group name="Action Skills">
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+		</effect_group>
+	</append>
+
+	<append xpath="/items/item[@name='meleeToolPickT3Auger']">
+		<!-- gain PR_MinerTools_XP xp for use -->
+		<effect_group name="Action Skills">
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="1"/>
+
+			<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2">
+				<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+			</triggered_effect>
+		</effect_group>
+	</append>	
 
 	<append xpath="/items/item[@name='meleeToolSalvageT1Wrench']">
 		<!-- gain PR_DisassembleTools_XP xp for use -->
@@ -265,7 +562,7 @@
 	<append xpath="/items/item[@name='meleeWpnClubT0WoodenClub']">
 		<!-- gain PR_ClubMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="5">
@@ -273,14 +570,31 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
 		</effect_group>
 	</append>
 
 	<append xpath="/items/item[@name='meleeWpnClubT1BaseballBat']">
 		<!-- gain PR_ClubMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="3"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="3"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="3"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="7">
@@ -288,6 +602,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -295,7 +625,7 @@
 	<append xpath="/items/item[@name='meleeWpnClubT3SteelClub']">
 		<!-- gain PR_ClubMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="10">
@@ -303,6 +633,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffClubBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -310,7 +656,7 @@
 	<append xpath="/items/item[@name='meleeWpnSledgeT0StoneSledgehammer']">
 		<!-- gain PR_SledgehammerMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="5">
@@ -318,6 +664,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -325,7 +687,7 @@
 	<append xpath="/items/item[@name='meleeWpnSledgeT1IronSledgehammer']">
 		<!-- gain PR_SledgehammerMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="7">
@@ -333,6 +695,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -340,7 +718,7 @@
 	<append xpath="/items/item[@name='meleeWpnSledgeT3SteelSledgehammer']">
 		<!-- gain PR_SledgehammerMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="10">
@@ -348,6 +726,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -355,7 +749,7 @@
 	<append xpath="/items/item[@name='meleeWpnBladeT0BoneKnife']">
 		<!-- gain PR_KnifeMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="5">
@@ -363,6 +757,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -370,7 +780,7 @@
 	<append xpath="/items/item[@name='meleeWpnBladeT1HuntingKnife']">
 		<!-- gain PR_KnifeMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="3"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="3"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="3"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="7">
@@ -378,6 +788,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -385,7 +811,7 @@
 	<append xpath="/items/item[@name='meleeWpnBladeT3Machete']">
 		<!-- gain PR_KnifeMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="10">
@@ -393,6 +819,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -400,7 +842,7 @@
 	<append xpath="/items/item[@name='meleeWpnSpearT0StoneSpear']">
 		<!-- gain PR_SpearMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="5">
@@ -408,6 +850,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -415,7 +873,7 @@
 	<append xpath="/items/item[@name='meleeWpnSpearT1IronSpear']">
 		<!-- gain PR_SpearMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="3"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="3"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="3"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="7">
@@ -423,6 +881,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -430,7 +904,7 @@
 	<append xpath="/items/item[@name='meleeWpnSpearT3SteelSpear']">
 		<!-- gain PR_SpearMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="10">
@@ -438,6 +912,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -445,7 +935,7 @@
 	<append xpath="/items/item[@name='meleeWpnKnucklesT0LeatherKnuckles']">
 		<!-- gain PR_PunchMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="5">
@@ -453,6 +943,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -460,7 +966,7 @@
 	<append xpath="/items/item[@name='meleeWpnKnucklesT1IronKnuckles']">
 		<!-- gain PR_PunchMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="3"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="3"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="3"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="7">
@@ -468,6 +974,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="7">
 				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="7">
+				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -475,7 +997,7 @@
 	<append xpath="/items/item[@name='meleeWpnKnucklesT3SteelKnuckles']">
 		<!-- gain PR_PunchMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="10">
@@ -483,6 +1005,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -490,7 +1028,7 @@
 	<append xpath="/items/item[@name='meleeWpnBatonT0PipeBaton']">
 		<!-- gain PR_StunMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="2"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="2"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="2"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="5">
@@ -498,6 +1036,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="5">
 				<requirement name="HasBuff" buff="buffStunBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffStunBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="5">
+				<requirement name="HasBuff" buff="buffStunBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -505,7 +1059,7 @@
 	<append xpath="/items/item[@name='meleeWpnBatonT2StunBaton']">
 		<!-- gain PR_StunMelee_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="4"/>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="4"/>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="4"/>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="10">
@@ -513,6 +1067,22 @@
 			</triggered_effect>
 			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="10">
 				<requirement name="HasBuff" buff="buffStunBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffStunBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_StunMelee_XP" operation="add" value="10">
+				<requirement name="HasBuff" buff="buffStunBoostTM"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -646,11 +1216,23 @@
 	<append xpath="/items/item[@name='gunHandgunT3SMG5']">
 		<!-- gain PR_PistolRanged_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PistolRanged_XP" operation="add" value="2">
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_PistolRanged_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PistolRanged_XP" operation="add" value="2">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PistolRanged_XP" operation="add" value="10">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				<requirement name="HasBuff" buff="buffPistolBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_PistolRanged_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_PistolRanged_XP" operation="add" value="10">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				<requirement name="HasBuff" buff="buffPistolBoostTM"/>
 			</triggered_effect>
@@ -702,13 +1284,22 @@
 	<append xpath="/items/item[@name='gunShotgunT3AutoShotgun']">
 		<!-- gain PR_ShotgunRanged_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ShotgunRanged_XP" operation="add" value="4">
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ShotgunRanged_XP" operation="add" value="4">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ShotgunRanged_XP" operation="add" value="15">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				<requirement name="HasBuff" buff="buffShotgunBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_ShotgunRanged_XP" operation="add" value="4">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_ShotgunRanged_XP" operation="add" value="15">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				<requirement name="HasBuff" buff="buffPistolBoostTM"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -716,13 +1307,22 @@
 	<append xpath="/items/item[@name='gunMGT0PipeMachineGun']">
 		<!-- gain PR_GatlingRanged_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="1">
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="1">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="3">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				<requirement name="HasBuff" buff="buffGatlingBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="1">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				<requirement name="HasBuff" buff="buffPistolBoostTM"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -730,13 +1330,22 @@
 	<append xpath="/items/item[@name='gunMGT1AK47']">
 		<!-- gain PR_GatlingRanged_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="2">
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="2">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="5">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				<requirement name="HasBuff" buff="buffGatlingBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="2">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="5">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				<requirement name="HasBuff" buff="buffPistolBoostTM"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -744,13 +1353,22 @@
 	<append xpath="/items/item[@name='gunMGT2TacticalAR']">
 		<!-- gain PR_GatlingRanged_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="3">
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="3">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="7">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				<requirement name="HasBuff" buff="buffGatlingBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="3">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="7">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				<requirement name="HasBuff" buff="buffPistolBoostTM"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -758,13 +1376,22 @@
 	<append xpath="/items/item[@name='gunMGT3M60']">
 		<!-- gain PR_GatlingRanged_XP xp for use -->
 		<effect_group name="Action Skills">
-			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="5">
+			<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="5">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 			</triggered_effect>
 
 			<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="15">
 				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				<requirement name="HasBuff" buff="buffGatlingBoostTM"/>
+			</triggered_effect>-->
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="5">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+			</triggered_effect>
+
+			<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="15">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				<requirement name="HasBuff" buff="buffPistolBoostTM"/>
 			</triggered_effect>
 		</effect_group>
 	</append>
@@ -945,37 +1572,43 @@
 
 	<append xpath="/items/item[@name='ammoArrowStone']">
 		<effect_group name="ammoArrowStone" tiered="false">
-			<passive_effect name="EntityDamage" operation="base_set" value="60" tags="perkArchery"/>
+			<passive_effect name="EntityDamage" operation="base_set" value="68" tags="perkArchery"/>
+			<passive_effect name="ProjectileVelocity" operation="base_set" value="68" tags="perkArchery"/>
 		</effect_group>
 	</append>
 
 	<append xpath="/items/item[@name='ammoArrowIron']">
 		<effect_group name="ammoArrowIron" tiered="false">
-			<passive_effect name="EntityDamage" operation="base_set" value="75" tags="perkArchery"/>
+			<passive_effect name="EntityDamage" operation="base_set" value="82" tags="perkArchery"/>
+			<passive_effect name="ProjectileVelocity" operation="base_set" value="82" tags="perkArchery"/>
 		</effect_group>
 	</append>
 
 	<append xpath="/items/item[@name='ammoArrowSteelAP']">
 		<effect_group name="ammoArrowSteelAP" tiered="false">
-			<passive_effect name="EntityDamage" operation="base_set" value="100" tags="perkArchery"/>
+			<passive_effect name="EntityDamage" operation="base_set" value="125" tags="perkArchery"/>
+			<passive_effect name="ProjectileVelocity" operation="base_set" value="125" tags="perkArchery"/>
 		</effect_group>
 	</append>
 
 	<append xpath="/items/item[@name='ammoCrossbowBoltStone']">
 		<effect_group name="ammoCrossbowBoltStone" tiered="false">
-			<passive_effect name="EntityDamage" operation="base_set" value="60" tags="perkArchery"/>
+			<passive_effect name="EntityDamage" operation="base_set" value="68" tags="perkArchery"/>
+			<passive_effect name="ProjectileVelocity" operation="base_set" value="68" tags="perkArchery"/>
 		</effect_group>
 	</append>
 
 	<append xpath="/items/item[@name='ammoCrossbowBoltIron']">
 		<effect_group name="ammoCrossbowBoltIron" tiered="false">
-			<passive_effect name="EntityDamage" operation="base_set" value="75" tags="perkArchery"/>
+			<passive_effect name="EntityDamage" operation="base_set" value="82" tags="perkArchery"/>
+			<passive_effect name="ProjectileVelocity" operation="base_set" value="82" tags="perkArchery"/>
 		</effect_group>
 	</append>
 
 	<append xpath="/items/item[@name='ammoCrossbowBoltSteelAP']">
 		<effect_group name="ammoCrossbowBoltSteelAP" tiered="false">
-			<passive_effect name="EntityDamage" operation="base_set" value="100" tags="perkArchery"/>
+			<passive_effect name="EntityDamage" operation="base_set" value="125" tags="perkArchery"/>
+			<passive_effect name="ProjectileVelocity" operation="base_set" value="125" tags="perkArchery"/>
 		</effect_group>
 	</append>
 		
@@ -1686,6 +2319,13 @@
 			<property name="Extends" value="schematicMasterTM"/>
 			<property name="Tags" value="vehiclesCSM,csm"/>
 			<property name="CustomIcon" value="bookVehicleAdventures"/>
+			<property name="DescriptionKey" value="genericToolsSkillMagazineDesc"/>
+		</item>
+
+		<item name="backpackSkillMagazine">
+			<property name="Extends" value="schematicMasterTM"/>
+			<property name="Tags" value="backpackCSM,csm"/>
+			<property name="CustomIcon" value="bookPackRat"/>
 			<property name="DescriptionKey" value="genericToolsSkillMagazineDesc"/>
 		</item>
 
@@ -2933,7 +3573,7 @@
 			<property name="Material" value="Mglass"/>
 			<property name="EconomicValue" value="200"/>
 			<property name="UnlockedBy" value="drinkRomulanBeerTMSchematic"/>
-			<property name="DisplayType" value="waterBeer"/>
+			<property name="DisplayType" value="drinkRomulanBeerTM"/>
 			<property name="Group" value="Food/Cooking,CFDrink/Cooking,Medical,Oaqua"/>
 			<property class="Action0">
 				<property name="Class" value="Eat"/>
@@ -2946,11 +3586,13 @@
 				<requirement name="NotHasBuff" buff="buffIsOnFire"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="40"/>
 				<display_value name="dStaminaRegen" value=".99"/>
+				<display_value name="dRunSpeed" value=".15"/>
+				<display_value name="dDuration" value="360"/>
 				<display_value name="dStunResist" value="1"/>
-				<display_value name="dDuration" value="180"/>
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$buffBeerDuration" operation="add" value="180"/>
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$buffBeerDuration" operation="set" value="363">
-					<requirement name="CVarCompare" cvar="$buffBeerDuration" operation="GT" value="363"/>
+				
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$buffBeerDuration" operation="add" value="363"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$buffBeerDuration" operation="set" value="1083">
+					<requirement name="CVarCompare" cvar="$buffBeerDuration" operation="GT" value="1083"/>
 				</triggered_effect>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffRomulanBeerTM"/>
 			</effect_group>
@@ -5499,6 +6141,58 @@
 				
 			</property>
 
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="RoundsPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="MagazineSize" 			value="0,0,1,0,.1"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="1,0,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="2,10,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="3,11,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="4,12,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,1"/>
+				<stat name="RoundsPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="5,14,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,1"/>
+				<stat name="RoundsPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="6,16,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.1,1"/>
+				<stat name="RoundsPerMinute" 		value="6,20,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="6,20,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.1,.5"/>
+			</stats>
+			
 			<effect_group name="meleeToolMegaAugerTM">
 				<passive_effect name="EntityDamage" operation="base_set" value="4.2" tags="perkMasterTool,perkMiner69r"/>
 				<passive_effect name="BlockDamage" operation="base_set" value="49.9" tags="perkMasterTool,perkMiner69r,miningTool"/>
@@ -5546,6 +6240,20 @@
 				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1" tags="perkMasterTool"/>
 				<passive_effect name="WeaponHandling" operation="base_set" value="5" tags="perkMasterTool"/>
 			</effect_group>
+
+			<!-- gain PR_MinerTools_XP xp for use -->
+			<effect_group name="Action Skills">
+				<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+
+				<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4">
+					<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				</triggered_effect>
+			</effect_group>
+
+			
+				
+		
+			
 		</item>
 
 		<!-- * TOOL MEGA CHAINSAW -->
@@ -5593,11 +6301,63 @@
 
 			</property>
 
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="RoundsPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="MagazineSize" 			value="0,0,1,0,.1"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="1,0,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="2,10,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="3,11,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="4,12,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,1"/>
+				<stat name="RoundsPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="5,14,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,1"/>
+				<stat name="RoundsPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="6,16,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.1,1"/>
+				<stat name="RoundsPerMinute" 		value="6,20,.3,.02,.1"/>
+				<stat name="MagazineSize" 			value="6,20,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.1,.5"/>
+			</stats>
+
 			<effect_group name="meleeToolMegaChainsawTM">
 				<passive_effect name="EntityDamage" operation="base_set" value="6" tags="perkMasterTool,perkMiner69r"/>
 				<passive_effect name="BlockDamage" operation="base_set" value="49.9" tags="perkMasterTool,perkMiner69r"/>
 				<passive_effect name="RoundsPerMinute" operation="base_set" value="380" tags="perkMasterTool,perkMiner69r"/>
-				<passive_effect name="DegradationMax" operation="base_set" value="2300,6500" tier="1,6" tags="perkMasterTool"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="2300,6500" tier="1,6" tags="perkMasterTool,perkMiner69r"/>
 				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkMasterTool,perkMiner69r"/>
 				<passive_effect name="MaxRange" operation="base_set" value="2.35" tags="perkMasterTool"/>
 				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkMasterTool"/>
@@ -5639,6 +6399,15 @@
 
 				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1" tags="perkMasterTool"/>
 				<passive_effect name="WeaponHandling" operation="base_set" value="5" tags="perkMasterTool"/>
+			</effect_group>
+			
+			<!-- gain PR_MinerTools_XP xp for use -->
+			<effect_group name="Action Skills">
+				<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="2"/>
+
+				<triggered_effect trigger="onSelfDamagedBlock" action="ModifyCVar" cvar="PR_MinerTools_XP" operation="add" value="4">
+					<requirement name="HasBuff" buff="buffMinerBoostTM"/>
+				</triggered_effect>
 			</effect_group>
 		</item>
 
@@ -5695,7 +6464,7 @@
 				<passive_effect name="DamageFalloffRange" operation="base_set" value="3" tags="perkMiner69r"/>
 				<passive_effect name="DamageFalloffRange" operation="perc_add" value="0,.2" tags="perkMiner69r"/>
 
-				<passive_effect name="MaxRange" operation="base_set" value="10" tags="perkMiner69r"/>
+				<passive_effect name="MaxRange" operation="base_set" value="15" tags="perkMiner69r"/>
 
 				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="1.3"/>
 				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="1.3"/>
@@ -5725,7 +6494,7 @@
 
 		<!-- * TOOL MEGA IMPACT DRIVER -->
 		<item name="meleeToolSalvageMegaImpactDriverTM">
-			<property name="Tags" value="blunt,melee,grunting,light,tool,attTongo,perkMasterTool,canHaveCosmetic"/>
+			<property name="Tags" value="blunt,melee,grunting,light,tool,attTongo,perkMasterTool,canHaveCosmetic,salvageTool,salvagingSkill,perkPRDisassembleTools"/>
 			<property name="DisplayType" value="meleeTM"/>
 			<property name="HoldType" value="74"/>
 			<property name="Meshfile" value="@:Other/Items/Tools/impactDriverPrefab.prefab"/>
@@ -5749,7 +6518,7 @@
 				<property name="ToolCategory.Disassemble" value="1" param1="1"/>-->
 
 				<property class="ToolCategory">
-					<property name="harvestingTools" value=".5" param1="1"/>
+					<property name="harvestingTools" value=".8" param1="1"/>
 					<property name="Disassemble" value="1" param1="1"/>
 				</property>
 				
@@ -5768,11 +6537,63 @@
 				<!--<property name="ToolCategory.harvestingTools" value=".5" param1="1"/>-->
 
 				<property class="ToolCategory">
-					<property name="harvestingTools" value=".5" param1="1"/>
+					<property name="harvestingTools" value=".8" param1="1"/>
 					<property name="Disassemble" value="1" param1="1"/>
 				</property>
 				
 			</property>
+			
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,1"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,1"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.1,1"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.04,.05"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.5,-.4"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.1,.5"/>
+			</stats>
 
 			<effect_group name="meleeToolSalvageMegaImpactDriverTM">
 				<passive_effect name="EntityDamage" operation="base_set" value="18.5" tags="perkMasterTool,perkSalvageOperations"/>
@@ -5789,8 +6610,8 @@
 				<passive_effect name="ModPowerBonus" operation="perc_add" value=".12" tags="EntityDamage,BlockDamage"/>
 				<passive_effect name="ModPowerBonus" operation="base_add" value="400" tags="EconomicValue"/>
 
-				<passive_effect name="EntityDamage" operation="perc_add" value="-.02,.15" tags="perkMasterTool"/> <!-- random EntityDmg -->
-				<passive_effect name="EntityDamage" operation="perc_add" value=".2,.6" tier="2,6" tags="perkMasterTool"/> <!-- tier bonus -->
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.01,.35" tags="perkMasterTool"/> <!-- random EntityDmg -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".31,.85" tier="2,6" tags="perkMasterTool"/> <!-- tier bonus -->
 				<passive_effect name="BlockDamage" operation="perc_add" value="-.02,.15" tags="perkMasterTool"/> <!-- random BlockDmg -->
 				<passive_effect name="BlockDamage" operation="perc_add" value=".2,.6" tier="2,6" tags="perkMasterTool"/> <!-- tier bonus -->
 
@@ -5808,6 +6629,19 @@
 			</effect_group>
 			<property name="Group" value="Tools/Traps,Herramientas"/>
 			<property name="RepairExpMultiplier" value="5.5"/>
+
+			<!-- gain PR_DisassembleTools_XP xp for use -->
+			<effect_group name="Action Skills">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_DisassembleTools_XP" operation="add" value="6"/>
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_DisassembleTools_XP" operation="add" value="8"/>
+
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_DisassembleTools_XP" operation="add" value="15">
+					<requirement name="HasBuff" buff="buffDisassembleBoostTM"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_DisassembleTools_XP" operation="add" value="20">
+					<requirement name="HasBuff" buff="buffDisassembleBoostTM"/>
+				</triggered_effect>
+			</effect_group>
 		</item>
 
 		<!-- * TOOL MEGA CUTTER -->
@@ -6309,7 +7143,7 @@
 
 		<!-- * SPIKED CLUB (LUCERO DEL ALBA) -->
 		<item name="meleeWpnSpikedClub">
-			<property name="Tags" value="blunt,club,melee,grunting,light,longShaft,weapon,meleeWeapon,attTongo,perkTiolavara,perkFlurryGlobal,canHaveCosmetic,spikeClubBonus,perkPRClubMelee"/>
+			<property name="Tags" value="blunt,club,melee,grunting,light,longShaft,weapon,meleeWeapon,attTongo,perkTiolavara,perkFlurryGlobal,canHaveCosmetic,spikeClubBonus,perkPRClubMelee,perkPummelPete,clubSkill"/>
 			<property name="DisplayType" value="meleeLightTM"/>
 			<property name="Group" value="Ammo/Weapons,Melee Weapons,Armas"/>
 
@@ -6396,6 +7230,58 @@
 				</property>
 			</property>
 
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+
 			<effect_group name="meleeWpnSpikedClub">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="76" tags="perkTiolavara,perkFlurryGlobal"/>
 				<passive_effect name="StaminaLoss" operation="base_set" value="10.5" tags="primary"/>
@@ -6408,13 +7294,18 @@
 				<passive_effect name="ModPowerBonus" operation="base_add" value="3000" tags="EconomicValue"/>
 
 
-				<passive_effect name="EntityDamage" operation="base_set" value="35.8" tags="perkTiolavara"/> <!-- meleeWpnSpikedClub -->
-				<passive_effect name="EntityDamage" operation="perc_add" value="-.05,.15" tags="perkTiolavara"/> <!-- random EntityDmg -->
-				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara"/> <!-- tier bonus -->
+				<passive_effect name="EntityDamage" operation="base_set" value="55.8" tags="perkTiolavara"/>
+				<!-- meleeWpnSpikedClub -->
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.03,.45" tags="perkTiolavara"/>
+				<!-- random EntityDmg -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.9" tier="2,6" tags="perkTiolavara"/>
+				<!-- tier bonus -->
 
 				<passive_effect name="BlockDamage" operation="base_set" value="32" tags="perkTiolavara"/>
-				<passive_effect name="BlockDamage" operation="perc_add" value="-.05,.15" tags="perkTiolavara"/> <!-- random BlockDmg -->
-				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara"/> <!-- tier bonus -->
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.05,.15" tags="perkTiolavara"/>
+				<!-- random BlockDmg -->
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara"/>
+				<!-- tier bonus -->
 
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="earth"/>
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="stone"/>
@@ -6432,13 +7323,18 @@
 
 			<!-- gain PR_ClubMelee_XP xp for use -->
 			<effect_group name="Action Skills">
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="4"/>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="4"/>
-
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="10">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="6">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="8">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="15">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 					<requirement name="HasBuff" buff="buffClubBoostTM"/>
 				</triggered_effect>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="10">
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_ClubMelee_XP" operation="add" value="20">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 					<requirement name="HasBuff" buff="buffClubBoostTM"/>
 				</triggered_effect>
 			</effect_group>
@@ -6527,6 +7423,59 @@
 					<property name="Override0" value="organic" param1="metalgrazeorganic"/>
 				</property>
 			</property>
+
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+			
 			<effect_group name="meleeWpnGrapheneSledgehammerTM">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="45" tags="perkTiolavara,perkFlurryGlobal"/>
 				<passive_effect name="StaminaLoss" operation="base_set" value="50.5" tags="primary"/>
@@ -6538,9 +7487,9 @@
 				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,5,5,6" tier="1,2,3,4,5,6"/>
 				<passive_effect name="ModPowerBonus" operation="perc_add" value=".25" tags="EntityDamage,BlockDamage"/>
 				<passive_effect name="ModPowerBonus" operation="base_add" value="3000" tags="EconomicValue"/>
-				<passive_effect name="EntityDamage" operation="base_set" value="64" tags="perkTiolavara"/> <!-- meleeWpnGrapheneSledgehammerTM -->
-				<passive_effect name="EntityDamage" operation="perc_add" value="-.03,.12" tags="perkTiolavara"/> <!-- random EntityDmg -->
-				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara"/> <!-- tier bonus -->
+				<passive_effect name="EntityDamage" operation="base_set" value="84" tags="perkTiolavara"/> <!-- meleeWpnGrapheneSledgehammerTM -->
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.02,.42" tags="perkTiolavara"/> <!-- random EntityDmg -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.9" tier="2,6" tags="perkTiolavara"/> <!-- tier bonus -->
 				<passive_effect name="BlockDamage" operation="base_set" value="99" tags="perkTiolavara"/>
 				<passive_effect name="BlockDamage" operation="perc_add" value="-.03,.12" tags="perkTiolavara"/> <!-- random BlockDmg -->
 				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara"/> <!-- tier bonus -->
@@ -6557,14 +7506,20 @@
 
 			<!-- gain PR_SledgehammerMelee_XP xp for use -->
 			<effect_group name="Action Skills">
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6"/>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6"/>
-
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="10">
-					<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="6">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="10">
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="8">
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="15">
 					<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SledgehammerMelee_XP" operation="add" value="20">
+					<requirement name="HasBuff" buff="buffSledgehammerBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
 			</effect_group>
 			
@@ -6634,8 +7589,61 @@
 				<property name="zoomTriggerEffectPullDualsense" value="PistolZoom"/>
 				<property name="zoomTriggerEffectPullXb" value="PistolZoom"/>
 			</property>
+
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="MagazineSize" 			value="0,0,1,0,.1"/>
+				<stat name="RoundsPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="DamageFalloffRange" 	value="0,0,1,0,.1"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="1,0,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="1,0,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="2,10,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="2,10,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="3,11,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="3,11,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="4,12,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="4,12,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="5,14,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="5,14,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="6,16,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="6,16,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="MagazineSize" 			value="6,20,.3,.5,1"/>
+				<stat name="RoundsPerMinute" 		value="6,20,.3,.1,.3"/>
+				<stat name="DamageFalloffRange" 	value="6,20,.3,.5,.7"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+			
 			<effect_group name="gunBowRepeatCrossbowTM">
-				<passive_effect name="MaxRange" operation="base_set" value="65" tags="perkRangedWeapons"/>
+				<passive_effect name="MaxRange" operation="base_set" value="75" tags="perkRangedWeapons"/>
 				<passive_effect name="DamageFalloffRange" operation="base_set" value="30" tags="perkRangedWeapons"/>
 				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.2,.2" tier="1,6" tags="perkRangedWeapons"/> <!-- random effective rng -->
 				<passive_effect name="RoundsPerMinute" operation="base_set" value="350" tags="perkRangedWeapons"/>
@@ -6653,9 +7661,9 @@
 				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkRangedWeapons"/> <!-- random WeaponHandling -->
 
 				<!-- test -->
-				<passive_effect name="EntityDamage" operation="perc_add" value="-.02,.08" tags="perkArchery"/> <!-- random EntityDmg -->
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.01,.09" tags="perkArchery"/> <!-- random EntityDmg -->
 		        <!--<passive_effect name="EntityDamage" operation="perc_add" value=".08,.45" tier="1,6" tags="perkArchery"/> --><!-- tier bonus -->
-		        <passive_effect name="EntityDamage" operation="perc_add" value=".5,2" tier="1,6" tags="perkArchery"/> <!-- tier bonus -->
+		        <passive_effect name="EntityDamage" operation="perc_add" value=".7,3.1" tier="1,6" tags="perkArchery"/> <!-- tier bonus -->
 				<!-- xxx -->
 
 				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="1.35" tags="perkRangedWeapons"/>
@@ -6675,17 +7683,26 @@
 				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1.6" tags="perkRangedWeapons"/>
 				<passive_effect name="WeaponHandling" operation="base_set" value=".8" tags="perkRangedWeapons"/>
 
-				<passive_effect name="DegradationMax" operation="base_set" value="500,700" tier="1,6" tags="perkRangedWeapons"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="700,1200" tier="1,6" tags="perkRangedWeapons"/>
 				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkRangedWeapons"/>
 			</effect_group>
 
 			<!-- gain PR_ArcheryRanged_XP xp for use -->
 			<effect_group name="Action Skills">
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ArcheryRanged_XP" operation="add" value="6">
+				<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ArcheryRanged_XP" operation="add" value="6">
 					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
 
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_ArcheryRanged_XP" operation="add" value="20">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+					<requirement name="HasBuff" buff="buffArcheryBoostTM"/>
+				</triggered_effect>-->
+				
+					<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_ArcheryRanged_XP" operation="add" value="6">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+
+				<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_ArcheryRanged_XP" operation="add" value="20">
 					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 					<requirement name="HasBuff" buff="buffArcheryBoostTM"/>
 				</triggered_effect>
@@ -6745,6 +7762,59 @@
 				<property name="triggerEffectShootDualsense" value="PistolShoot"/>
 				<property name="triggerEffectShootXbox" value="PistolShoot"/>
 			</property>
+
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="MagazineSize" 			value="0,0,1,0,.1"/>
+				<stat name="RoundsPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="DamageFalloffRange" 	value="0,0,1,0,.1"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="1,0,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="1,0,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="2,10,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="2,10,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="3,11,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="3,11,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="4,12,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="4,12,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="5,14,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="5,14,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="MagazineSize" 			value="6,16,.3,.1,.5"/>
+				<stat name="RoundsPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="DamageFalloffRange" 	value="6,16,.3,.1,.5"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="MagazineSize" 			value="6,20,.3,.5,1"/>
+				<stat name="RoundsPerMinute" 		value="6,20,.3,.1,.3"/>
+				<stat name="DamageFalloffRange" 	value="6,20,.3,.5,.7"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+
 			<property class="Action1">
 				<property name="Class" value="Zoom"/>
 				<property name="Zoom_max_out" value="55"/>
@@ -6794,11 +7864,20 @@
 
 			<!-- gain PR_GatlingRanged_XP xp for use -->
 			<effect_group name="Action Skills">
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="6">
+				<!--<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="6">
 					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
 
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="20">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+					<requirement name="HasBuff" buff="buffGatlingBoostTM"/>
+				</triggered_effect>-->
+
+				<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="6">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+
+				<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" cvar="PR_GatlingRanged_XP" operation="add" value="20">
 					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 					<requirement name="HasBuff" buff="buffGatlingBoostTM"/>
 				</triggered_effect>
@@ -6813,7 +7892,7 @@
 			<property name="Tags" value="melee,grunting,medium,weapon,meleeWeapon,longShaft,attTongo,perkTiolavara,perkFlurryGlobal,canHaveCosmetic,spearSkill,perkPRSpearMelee"/>
 
 			<!--<property name="DisplayType" value="meleeSpear"/>-->
-			<property name="DisplayType" value="meleeLightTM"/>
+			<property name="DisplayType" value="meleeSpearTM"/>
 
 			<property name="HoldType" value="59"/>
 
@@ -6855,7 +7934,7 @@
 
 			<property class="Action0">
 				<property name="Class" value="DynamicMelee"/>
-				<property name="Range" value="2.6"/>
+				<property name="Range" value="3.6"/>
 				<property name="Hitmask_override" value="Melee"/>
 				<property name="Sphere" value=".05"/> <!-- limit to 0.15, else the sphere cast can overlap the target already -->
 				<property name="Sound_start" value="spear_fire"/>
@@ -6894,23 +7973,77 @@
 				<property name="UsePowerAttackAnimation" value="true"/>
 			</property>
 
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+
 			<effect_group name="meleeWpnGrapheneSpearTM">
-				<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkTiolavara"/>
-				<display_value name="dTargetArmor" value="-.5"/>
-				<passive_effect name="AttacksPerMinute" operation="base_set" value="65" tags="perkTiolavara,perkFlurryGlobal"/>
+				<!--<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkJavelinMaster"/>
+				<display_value name="dTargetArmor" value="-.5"/>-->
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.85" tags="perkTiolavara,perkJavelinMaster"/>
+				<display_value name="dTargetArmor" value="-.85"/>
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="85" tags="perkTiolavara,perkFlurryGlobal"/>
 				<passive_effect name="StaminaLoss" operation="base_set" value="15.2" tags="primary"/>
-				<passive_effect name="DegradationMax" operation="base_set" value="1000,1500" tier="1,6" tags="perkTiolavara"/>
-				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkTiolavara"/>
-				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkTiolavara"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="1500,2000" tier="1,6" tags="perkTiolavara,perkJavelinMaster"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkTiolavara,perkJavelinMaster"/>
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkTiolavara,perkJavelinMaster"/>
 				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,5,5,6" tier="1,2,3,4,5,6"/>
 				<passive_effect name="ModPowerBonus" operation="perc_add" value=".25" tags="EntityDamage,BlockDamage"/>
 				<passive_effect name="ModPowerBonus" operation="base_add" value="3000" tags="EconomicValue"/>
-				<passive_effect name="EntityDamage" operation="base_set" value="35" tags="perkTiolavara"/><!-- meleeWpnSpearT3SteelSpear -->
-				<passive_effect name="EntityDamage" operation="perc_add" value="-.05,.15" tags="perkTiolavara"/><!-- random EntityDmg -->
-				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara"/><!-- tier bonus -->
-				<passive_effect name="BlockDamage" operation="base_set" value="17" tags="perkTiolavara"/>
-				<passive_effect name="BlockDamage" operation="perc_add" value="-.05,.15" tags="perkTiolavara"/><!-- random BlockDmg -->
-				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara"/><!-- tier bonus -->
+				<passive_effect name="EntityDamage" operation="base_set" value="35" tags="perkTiolavara,perkJavelinMaster"/><!-- meleeWpnSpearT3SteelSpear -->
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.05,.15" tags="perkTiolavara,perkJavelinMaster"/><!-- random EntityDmg -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara,perkJavelinMaster"/><!-- tier bonus -->
+				<passive_effect name="BlockDamage" operation="base_set" value="17" tags="perkTiolavara,perkJavelinMaster"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.05,.15" tags="perkTiolavara,perkJavelinMaster"/><!-- random BlockDmg -->
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.8" tier="2,6" tags="perkTiolavara,perkJavelinMaster"/><!-- tier bonus -->
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="wood"/>
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone"/>
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal"/>
@@ -6936,14 +8069,20 @@
 
 			<!-- gain PR_SpearMelee_XP xp for use -->
 			<effect_group name="Action Skills">
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="4"/>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="4"/>
-
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="10">
-					<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="6">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="10">
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="8">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="15">
 					<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_SpearMelee_XP" operation="add" value="20">
+					<requirement name="HasBuff" buff="buffSpearBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
 			</effect_group>
 			
@@ -6954,7 +8093,7 @@
 		<item name="meleeWpnGrapheneMacheteTM">
 			<property name="Tags" value="machete,melee,grunting,light,longShaft,weapon,meleeWeapon,attTongo,perkTiolavara,perkFlurryGlobal,perkTheHuntsman,canHaveCosmetic,bladeSkill,corpseRemoval,perkPRKnifeMelee"/>
 			<!--<property name="DisplayType" value="meleeKnife"/>-->
-			<property name="DisplayType" value="meleeLightTM"/>
+			<property name="DisplayType" value="meleeMacheteTM"/>
 
 			<property name="HoldType" value="47"/>
 			<!--<property name="Meshfile" value="@:Other/Items/Weapons/Melee/Knives/machetePrefab.prefab"/>-->
@@ -7041,6 +8180,59 @@
 				</property>
 				<property name="HarvestLength" value="1.6"/>
 			</property>
+
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+			
 			<effect_group name="meleeWpnGrapheneMacheteTM">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="85" tags="perkTiolavara,perkFlurryGlobal"/>
 				<passive_effect name="StaminaLoss" operation="base_set" value="10" tags="primary"/>
@@ -7065,28 +8257,34 @@
 				<passive_effect name="DismemberChance" operation="base_add" value="1"/>
 			</effect_group>
 			<effect_group name="Power Attack">
-				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary"/>
-				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary"/>
-				<passive_effect name="StaminaLoss" operation="base_set" value="32.7" tags="secondary"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value="2.2" tags="secondary"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="1.9" tags="secondary"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="22.3" tags="secondary"/>
 			</effect_group>
 			<effect_group name="sneak damage bonus">
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
 				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other"/>
-				<passive_effect name="DamageBonus" operation="base_add" value="4"/>
-				<passive_effect name="EntityDamage" operation="perc_add" value="4" tags="perkTiolavara"/>
-				<display_value name="dEntityDamageSneak" value="4"/>
+				<passive_effect name="DamageBonus" operation="base_add" value="6"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value="6" tags="perkTiolavara,perkDeepCuts"/>
+				<display_value name="dEntityDamageSneak" value="6"/>
 			</effect_group>
 
 			<!-- gain PR_KnifeMelee_XP xp for use -->
 			<effect_group name="Action Skills">
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="4"/>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="4"/>
-
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="10">
-					<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="6">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="10">
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="8">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="15">
 					<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_KnifeMelee_XP" operation="add" value="20">
+					<requirement name="HasBuff" buff="buffKnifeBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
 			</effect_group>
 			
@@ -7119,7 +8317,7 @@
 			<property name="SoundJammed" value="ItemNeedsRepair"/>
 			<property name="SoundDestroy" value="wooddestroy1"/>
 			<!--<property name="DisplayType" value="melee"/>-->
-			<property name="DisplayType" value="meleeLightTM"/>
+			<property name="DisplayType" value="meleeKnucklesTM"/>
 
 
 			<property name="Canhold" value="true"/>
@@ -7188,12 +8386,64 @@
 				</property>
 			</property>
 
+			<!-- quality (0 rolls as base value, >0 rolls as the added value), lootstage, random chance, min, max (.005 precision, limit +-163) -->
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+
 			<effect_group name="meleeWpnGrapheneKnucklesTM">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="130" tags="perkTiolavara,perkFlurryGlobal"/>
 				<passive_effect name="StaminaLoss" operation="base_set" value="6.1" tags="primary"/>
 				<passive_effect name="DegradationMax" operation="base_set" value="1500,2000" tier="1,6" tags="perkTiolavara"/>
 				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkTiolavara"/>
-				<passive_effect name="MaxRange" operation="base_set" value="2.5" tags="perkTiolavara"/>
+				<passive_effect name="MaxRange" operation="base_set" value="2.9" tags="perkTiolavara"/>
 				<passive_effect name="BlockRange" operation="base_set" value="3" tags="perkTiolavara"/>
 				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,5,5,6" tier="1,2,3,4,5,6"/>
 				<passive_effect name="ModPowerBonus" operation="perc_add" value=".25" tags="EntityDamage,BlockDamage"/>
@@ -7223,14 +8473,20 @@
 
 			<!-- gain PR_PunchMelee_XP xp for use -->
 			<effect_group name="Action Skills">
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="4"/>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="4"/>
-
-				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="10">
-					<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="6">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
-				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="10">
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="8">
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="15">
 					<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar="PR_PunchMelee_XP" operation="add" value="20">
+					<requirement name="HasBuff" buff="buffPunchBoostTM"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombie,animal"/>
 				</triggered_effect>
 			</effect_group>
 			
@@ -7458,6 +8714,9 @@
 			<property name="EquipSlot" value="Head"/>
 			<property name="SoundPickup" value="headwear_cloth_grab"/>
 			<property name="SoundPlace" value="headwear_cloth_place"/>
+
+			<property name="TraderStageTemplate" value="baseTier3"/>
+			
 			<effect_group name="ClothHatGraphene">
 				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,5,5,6" tier="1,2,3,4,5,6"/>
 				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
@@ -7516,6 +8775,9 @@
 			<property name="EquipSlot" value="Chest"/>
 			<property name="SoundPickup" value="outfit_cloth_grab"/>
 			<property name="SoundPlace" value="outfit_cloth_place"/>
+
+			<property name="TraderStageTemplate" value="baseTier3"/>
+			
 			<effect_group name="ClothJacketGraphene">
 				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,5,5,6" tier="1,2,3,4,5,6"/>
 				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
@@ -7571,6 +8833,9 @@
 			<property name="EquipSlot" value="Hands"/>
 			<property name="SoundPickup" value="gloves_leather_grab"/>
 			<property name="SoundPlace" value="gloves_leather_place"/>
+
+			<property name="TraderStageTemplate" value="baseTier3"/>
+			
 			<effect_group name="ClothGlovesGraphene">
 				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,5,5,6" tier="1,2,3,4,5,6"/>
 				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
@@ -7631,6 +8896,9 @@
 			<property name="EquipSlot" value="Feet"/>
 			<property name="SoundPickup" value="footwear_regular_grab"/>
 			<property name="SoundPlace" value="footwear_regular_place"/>
+
+			<property name="TraderStageTemplate" value="baseTier3"/>
+			
 			<effect_group name="ClothBootsGraphene">
 				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,5,5,6" tier="1,2,3,4,5,6"/>
 				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
@@ -13394,7 +14662,7 @@
 			<property name="Tags" value="food"/>
 			<property name="HoldType" value="16"/>
 			<property name="Meshfile" value="@:Other/Items/Health/pillBottlePrefab.prefab"/>
-			<property name="DisplayType" value="medicalPainkillers"/>
+			<property name="DisplayType" value="medicalRepellentBeeTM"/>
 			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
 			<property name="Material" value="Morganic"/>
 			<property name="EconomicValue" value="50"/>
@@ -13409,6 +14677,7 @@
 
 			<effect_group tiered="false" name="Food Tier 0">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffRepelentBeeTM"/>
+				<display_value name="dDuration" value="300"/>
 			</effect_group>
 		</item>
 
@@ -13437,7 +14706,7 @@
 			<property name="Tags" value="food"/>
 			<property name="HoldType" value="16"/>
 			<property name="Meshfile" value="@:Other/Items/Health/pillBottlePrefab.prefab"/>
-			<property name="DisplayType" value="medicalPainkillers"/>
+			<property name="DisplayType" value="medicalRepellentVultureTM"/>
 			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
 			<property name="Material" value="Morganic"/>
 			<property name="EconomicValue" value="50"/>
@@ -13452,6 +14721,7 @@
 
 			<effect_group tiered="false" name="Food Tier 0">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffRepelentVultureTM"/>
+				<display_value name="dDuration" value="300"/>
 			</effect_group>
 		</item>
 

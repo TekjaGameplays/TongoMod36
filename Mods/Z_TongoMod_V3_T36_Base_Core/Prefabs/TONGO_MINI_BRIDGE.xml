@@ -14,7 +14,9 @@
   <property name="PrefabSize" value="13, 20, 11" />
   <property name="Tags" value="navonly, hideui" />
   <property name="YOffset" value="-2" />
+  <property name="AllowDecorations" value="True" />
   <property class="Stats">
+    <property name="LightsVolume" value="0" />
     <property name="TotalVertices" value="158547" />
     <property name="TotalTriangles" value="68376" />
     <property class="BlockEntities">

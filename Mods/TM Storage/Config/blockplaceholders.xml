@@ -9,6 +9,13 @@
 			<block name="cntCar03Sedan3WideDamage0v04" prob="1"/>
 			<block name="cntCar03Sedan3WideDamage0v05" prob="1"/>
 			<block name="cntCar03Sedan3WideDamage0v06" prob="1"/>
+			<block name="cntCar03SedanDamage0v01" prob="1"/>
+			<block name="cntCar03SedanDamage0v02" prob="1"/>
+			<block name="cntCar03SedanDamage0v03" prob="1"/>
+			<block name="cntCar03SedanDamage0v04" prob="1"/>
+			<block name="cntCar03SedanDamage0v05" prob="1"/>
+			<block name="cntCar03SedanDamage0v06" prob="1"/>
+			<block name="cntCar03SedanDamage0v07" prob="1"/>
 		</placeholder>
 		
 		<placeholder name="TMBurntSedan01RandomHelper">

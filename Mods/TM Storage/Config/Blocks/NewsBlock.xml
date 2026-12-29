@@ -9,6 +9,7 @@
 					<property name="LootList" value="TMStorageXL" />
 				</property>
 			</property>
+			<property class="TEFeatureLockable" />
 			<property name="CustomIcon" value="TMAbandoneBox"/>
 			<property name="DescriptionKey" value="TMAbandonedBoxDesc"/>
 			<property name="DisplayInfo" value="Name"/>
@@ -31,6 +32,7 @@
 					<property name="LootList" value="TMStorageDBXL" />
 				</property>
 			</property>
+			<property class="TEFeatureLockable" />
 			<property name="CustomIcon" value="TMDropBox"/>
 			<property name="DescriptionKey" value="TMDropBoxDesc"/>
 			<property name="Shape" value="ModelEntity"/>
@@ -66,8 +68,9 @@
 					<property name="LootList" value="TMStorageXL" />
 				</property>
 			</property>
+			<property class="TEFeatureLockable" />
 			<property name="TakeDelay" value="2"/>			
-			<property name="CustomIcon" value="TMStorageBox"/>
+			<property name="CustomIcon" value="TMStorageBoxIcon"/>
 			<property name="DescriptionKey" value="TMStorageBoxDesc"/>
 			<property name="Material" value="Mmetal_hard"/>
 			<property name="Shape" value="ModelEntity"/>
@@ -87,11 +90,12 @@
 			<property name="Texture" value="572"/>			
 			<property name="Group" value="Building"/>
 			<property name="FilterTags" value="MC_playerBlocks,SC_decor"/>
-			<property name="PlaceAltBlockValue" value="TMAmmoBox,TMArmorBox,TMBox,TMCementBox,TMChemistryBox,TMConstructionBox,TMCropBox,TMDrinkBox,TMElectricityBox,TMFoodBox,TMFoodDrinkBox,TMForgeBox,TMMagazineBox,TMMedicalBox,TMModBox,TMOtherBox,TMPartBox,TMResourceBox,TMStorageBox,TMToolBox,TMTrapBox,TMVehicleBox,TMVendorBox,TMWeaponBox"/>
+			<property name="PlaceAltBlockValue" value="TMStorageBox,TMAmmoBox,TMArmorBox,TMBox,TMCementBox,TMChemistryBox,TMConstructionBox,TMCropBox,TMDrinkBox,TMElectricityBox,TMFoodBox,TMFoodDrinkBox,TMForgeBox,TMMagazineBox,TMMedicalBox,TMModBox,TMOtherBox,TMPartBox,TMResourceBox,TMToolBox,TMTrapBox,TMVehicleBox,TMVendorBox,TMWeaponBox"/>
 			<property name="ItemTypeIcon" value="all_blocks"/>
 			<property name="SelectAlternates" value="true"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0000"/>
+			<property name="RemoteCrafting" value="false" />
 		</block>
 		
 		<block name="TMAmmoBox">
@@ -102,6 +106,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMAmmoBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0001"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMArmorBox">
@@ -112,6 +117,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMArmorBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0002"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMBox">
@@ -122,6 +128,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0003"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMCementBox">
@@ -132,6 +139,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMCementBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0004"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMChemistryBox">
@@ -142,6 +150,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMChemistryBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0005"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMConstructionBox">
@@ -152,6 +161,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMConstructionBox"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0006"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMCropBox">
@@ -162,6 +172,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMCropBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0007"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMDrinkBox">
@@ -172,6 +183,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMDrinkBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0008"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMElectricityBox">
@@ -182,6 +194,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMElectricityBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0008"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMFoodBox">
@@ -192,6 +205,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMFoodBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0009"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMFoodDrinkBox">
@@ -202,6 +216,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMFoodDrinkBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0009"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMForgeBox">
@@ -212,6 +227,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMForgeBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0010"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMMagazineBox">
@@ -222,6 +238,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMMagazineBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0011"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMMedicalBox">
@@ -232,6 +249,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMMedicalBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0012"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMModBox">
@@ -242,6 +260,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMModBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0013"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMOtherBox">
@@ -252,6 +271,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMOtherBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0014"/>
+			<property name="RemoteCrafting" value="false" />
 		</block>
 		
 		<block name="TMPartBox">
@@ -262,6 +282,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMPartBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0015"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMResourceBox">
@@ -272,6 +293,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMResourceBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0016"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMToolBox">
@@ -282,6 +304,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMToolBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0017"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMTrapBox">
@@ -292,6 +315,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMTrapBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0018"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMVehicleBox">
@@ -302,6 +326,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMVehicleBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0019"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMVendorBox">
@@ -312,6 +337,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMVendorBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0020"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>
 		
 		<block name="TMWeaponBox">
@@ -322,6 +348,7 @@
 			<property name="Model" value="#@modfolder:Resources/TMStorage.unity3d?TMWeaponBoxPrefab"/>
 			<property name="SortOrder1" value="B966"/>
 			<property name="SortOrder2" value="0021"/>
+			<property name="RemoteCrafting" value="true" />
 		</block>		
 		
 		<block name="TMbarbedWireSpindle1m">

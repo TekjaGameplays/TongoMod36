@@ -2,7 +2,7 @@
 <raiz>
 
 	
-	<!-- new buffs  -->
+	<!-- NOT USED THIS TIME -->
 
 	
 	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
@@ -16,6 +16,19 @@
 	</append>
 
 	<append xpath="/buffs">
+
+
+			<!--<buff name="buffRemoveZombieTM" name_key="buffRemoveZombieTMName" description_key="buffRemoveZombieTMDesc" tooltip_key="buffRemoveZombieTMDesc" icon="ui_game_symbol_fire" icon_color="255,0,0" icon_blink="true">
+			<damage_type value="heat"/>
+			<stack_type value="ignore"/>
+			<duration value="2"/>
+			<update_rate value="1.2"/>
+
+			<effect_group>
+				<passive_effect name="HealthChangeOT" operation="base_subtract" duration="2" value="99999"/>
+			</effect_group>
+			
+		</buff>-->
 
 
 		<!-- call event to remove zombie (llama al evento que elimina al zombi) -->
@@ -39,11 +52,31 @@
 			<effect_group>
 				<!-- added effect activate buff only on the specified zombies within range. -->
 				<!-- se añade activa el bufo solo en los zombis indicados dentro del rango -->
-				<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" target="selfAOE" range="30" buff="buffRemoveZombieTM">
+				<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" target="selfAOE" range="60" buff="buffRemoveZombieTM">
 					<requirement name="!EntityTagCompare" target="other" tags="npc,vehicle,player,turret,drone"/>
 					<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>
+
+					<!-- requisito no estar activo -->
+					<!--<requirement name="HasBuff" buff="buffEasyModeTM" invert="true"/>-->
+					<!-- requisito no estar en Modo Dios -->
+					<!--<requirement name="HasBuff" buff="god" invert="true"/>-->
 				</triggered_effect>
 			</effect_group>
+
+			<!-- esta parte no funciona (borar) -->
+			<!--<effect_group>
+				<property name="ExperienceGain" value="0"/>
+				<property name="LootDropProb" value="0"/>
+				<property name="MoveSpeedAggro" value="0.1, 0.1"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>
+			</effect_group>-->
+
+			<!-- esta parte no funciona (borrar) -->
+			<!--<effect_group name="Base Effects">
+				<passive_effect name="HealthMax" operation="base_set" value="1"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>
+			</effect_group>-->
+
 		</buff>
 
 		
@@ -61,6 +94,19 @@
 					<requirement name="EntityTagCompare" target="other"	tags="zombieTM"/>
 				</triggered_effect>
 			</effect_group>
+
+			<!--<effect_group>
+				<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" target="selfAOE" range="30" buff="buffHardZombieHealthHardTM">
+					<requirement name="!EntityTagCompare" target="other" tags="npc,vehicle,player,turret,drone"/>
+					<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>
+					<requirement name="HasBuff" buff="buffHardModeTM" />
+					 --><!--requisito no estar activo--><!-- 
+					<requirement name="HasBuff" buff="buffEasyModeTM" invert="true"/>
+					 --><!--requisito no estar en Modo Dios--><!-- 
+					<requirement name="HasBuff" buff="god" invert="true"/>
+				</triggered_effect>
+			</effect_group>-->
+			
 		</buff>
 
 		<!-- hard mode effect 1 "zombie gain HP" (modo dificil efecto 1 "aumento HP zombi") -->
@@ -68,13 +114,28 @@
 		<buff name="buffHardZombieTM" hidden="true">
 			<stack_type value="ignore"/>
 			<duration value="2"/>
+			<!--<update_rate value="1"/>-->
 
 			<effect_group name="Hard Mode">
 			</effect_group>
 
+			<!--<effect_group name="Extra Effects">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1"/>
+			</effect_group>-->
+
 		</buff>
 
-		
+		<!-- hard mode effect 2 "zombie increase damage" (modo dificil efecto 2 "aumento de daño zombi") -->
+		<!-- revisar no funciona bien -->
+		<!--<buff name="buffHardDamageTM" hidden="true">
+			<stack_type value="ignore"/>
+			<duration value="0.1"/>
+
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyStats" stat="Health" operation="subtract" value="1000"/>
+			</effect_group>
+		</buff>-->
+
 		
 
 	</append>
@@ -172,6 +233,7 @@
 				<triggered_effect trigger="onSelfCloseLootContainer" action="SetOverrideLoot" items=""/>
 				<triggered_effect trigger="onSelfBuffRemove" action="SetOverrideLoot" items=""/>
 
+				<!--<triggered_effect trigger="onSelfBuffFinish" action="PlaySound" sound="twitch_bad_buff_ended" play_in_head="true"/>-->
 			</effect_group>
 		</buff>
 
@@ -187,6 +249,7 @@
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,3" tags="buffShieldEnemiesTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffShieldEnemiesTM"/>
 
+				<!--<triggered_effect trigger="onSelfBuffFinish" action="PlaySound" sound="twitch_bad_buff_ended" play_in_head="true"/>-->
 
 			</effect_group>
 
@@ -206,6 +269,7 @@
 				<!-- Blinks the display -->
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,3" tags="buffNewbieTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffNewbieTM"/>
+				<!--<triggered_effect trigger="onSelfBuffFinish" action="PlaySound" sound="twitch_bad_buff_ended" play_in_head="true"/>-->
 			</effect_group>
 
 			<effect_group>
@@ -224,6 +288,7 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,5" tags="buffDegradeWeaponsTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffDegradeWeaponsTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_degrade"/>
 			</effect_group>
 		</buff>
@@ -245,17 +310,25 @@
 		<buff name="buffFogVultureTM" name_key="buffFogVultureTM" description_key="buffFogVultureTMDesc" icon="ui_game_symbol_twitch_newbie" icon_color="255,175,175" remove_on_death="false" hidden="true">
 			<stack_type value="replace"/>
 			<duration value="180"/>
+			<!--<display_value value="duration"/>-->
 			<tags value="buffFogVultureTM"/>
 
 			<effect_group>
 				<!-- Blinks the display -->
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,3" tags="buffFogVultureTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffFogVultureTM"/>
+				<!--<triggered_effect trigger="onSelfBuffFinish" action="PlaySound" sound="twitch_bad_buff_ended" play_in_head="true"/>-->
 
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_weather_fog"/>
 				<triggered_effect trigger="onSelfBuffFinish" action="CallGameEvent" event="action_weather_clear"/>
 			</effect_group>
 
+			<!--<effect_group>
+				<passive_effect name="AttributeLevel" operation="base_set" value="1"/>
+				<passive_effect name="PerkLevel" operation="base_set" value="0"/>
+				<passive_effect name="HealthMax" operation="base_set" value="100"/>
+				<passive_effect name="StaminaMax" operation="base_set" value="100"/>
+			</effect_group>-->
 		</buff>
 
 		<!-- spawn cacti (call event) -->
@@ -266,6 +339,7 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,5" tags="buffCactiTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffCactiTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_cacti"/>
 			</effect_group>
 		</buff>
@@ -278,6 +352,7 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,5" tags="buffSpikeTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpikeTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_block_spikes"/>
 			</effect_group>
 		</buff>
@@ -290,6 +365,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffSpawnArleneTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpawnArleneTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_arlene_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffSpawnArleneTM"/>
 			</effect_group>
@@ -303,6 +380,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffSpawnArleneMiniTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpawnArleneMiniTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_arlene_mini_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffSpawnArleneMiniTM"/>
 			</effect_group>
@@ -316,6 +395,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffSpawnScreamerTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpawnScreamerTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_screamer_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffSpawnScreamerTM"/>
 			</effect_group>
@@ -329,6 +410,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffHardSpikeGrapheneTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffHardSpikeGrapheneTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_block_spikes_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffHardSpikeGrapheneTM"/>
 			</effect_group>
@@ -342,6 +425,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffHardBurnC4TM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffHardBurnC4TM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_bombblitz2"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffHardBurnC4TM"/>
 			</effect_group>
@@ -355,6 +440,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffSpawnMiniwolf1TM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpawnMiniwolf1TM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_miniwolf1_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffSpawnMiniwolf1TM"/>
 			</effect_group>
@@ -368,6 +455,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffSpawnMiniwolf3TM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpawnMiniwolf3TM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_miniwolf3_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffSpawnMiniwolf3TM"/>
 			</effect_group>
@@ -381,6 +470,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffSpawnSpiderTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpawnSpiderTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_spider_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffSpawnSpiderTM"/>
 			</effect_group>
@@ -394,6 +485,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffSpawnMinesTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffSpawnMinesTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_land_mines_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffSpawnMinesTM"/>
 			</effect_group>
@@ -407,6 +500,8 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffBucketHeadsTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffBucketHeadsTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_bucket_heads_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffBucketHeadsTM"/>
 			</effect_group>
@@ -420,8 +515,11 @@
 			<effect_group>
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffScoutScreamerTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffScoutScreamerTM"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>-->
+				<!--<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="spawn_standard"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_screamer_scout_TM"/>
 				<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="zombiefemalescoutalert"/>
+				<!--<triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="buffScoutScreamerTM"/>-->
 				<triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffScoutScreamerTM"/>
 			</effect_group>
 		</buff>
@@ -437,6 +535,8 @@
 				<!-- Blinks the display -->
 				<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,3" tags="buffHeadshotOnlyTM"/>
 				<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffHeadshotOnlyTM"/>
+
+				<!--<triggered_effect trigger="onSelfBuffFinish" action="PlaySound" sound="twitch_bad_buff_ended" play_in_head="true"/>-->
 			</effect_group>
 
 			<effect_group>
@@ -451,6 +551,96 @@
 
 	</append>
 
+
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<!--<buff name="buffChangeMode" name_key="buffHardModeTMName" description_key="buffHardModeTMDesc" icon="ui_game_symbol_demonTM" icon_color="255,0,0" remove_on_death="false">
+		<stack_type value="ignore"/>
+
+		--><!--<effect_group>
+			--><!-- added effect activate buff only on the specified zombies within range. --><!--
+			--><!-- se añade activa el bufo solo en los zombis indicados dentro del rango --><!--
+			<triggered_effect trigger="onSelfBuffStart" action="AddBuff" target="self" buff="buffHardZombieHealthNormalTM">
+				--><!--<requirement name="EntityTagCompare" target="self" tags="zombieTM"/>--><!--
+				--><!-- requisito no estar activo --><!--
+				<requirement name="HasBuff" buff="buffHardModeTM" invert="true"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffStart" action="AddBuff" target="self" buff="buffHardZombieHealthHardTM">
+				--><!--<requirement name="EntityTagCompare" target="self" tags="zombieTM"/>--><!--
+				<requirement name="HasBuff" buff="buffHardModeTM" />
+			</triggered_effect>
+		</effect_group>--><!--
+
+		<effect_group>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" target="selfAOE" range="30" buff="buffHardZombieHealthHardTM">
+				<requirement name="!EntityTagCompare" target="other" tags="npc,vehicle,player,turret,drone"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>
+				<requirement name="HasBuff" buff="buffHardModeTM" />
+				--><!-- requisito no estar activo --><!--
+				--><!--<requirement name="HasBuff" buff="buffEasyModeTM" invert="true"/>--><!--
+				--><!-- requisito no estar en Modo Dios --><!--
+				--><!--<requirement name="HasBuff" buff="god" invert="true"/>--><!--
+			</triggered_effect>
+		</effect_group>
+
+	</buff>-->
+	
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+	<!-- esta parte no funciona (borrar) -->
+	<!--<effect_group name="Base Effects">
+				<passive_effect name="HealthMax" operation="base_set" value="1"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>
+			</effect_group>-->
+	<!--<append xpath="/buffs">
+
+		<buff name="buffHardZombieHealthNormalTM" name_key="buffHardModeTMName" description_key="buffHardModeTMDesc" icon="ui_game_symbol_demonTM" icon_color="255,255,0" >
+			<stack_type value="ignore"/>
+
+			<effect_group name="Base Effects">
+				<passive_effect name="HealthMax" operation="base_set" value="100"/>
+				--><!--<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>--><!--
+			</effect_group>
+
+		</buff>
+
+		<buff name="buffHardZombieHealthHardTM" name_key="buffHardModeTMName" description_key="buffHardModeTMDesc" icon="ui_game_symbol_demonTM" icon_color="0,255,255" >
+			<stack_type value="ignore"/>
+
+			<effect_group name="Base Effects">
+				<passive_effect name="HealthMax" operation="base_set" value="1000"/>
+				--><!--<requirement name="EntityTagCompare" target="other" tags="zombieTM"/>--><!--
+			</effect_group>
+
+		</buff>
+		
+	</append>-->
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<!--<buff name="buffExtraRewardTM" name_key="buffExtraRewardTMName" description_key="buffExtraRewardTMDesc" icon="ui_game_symbol_loot_sack" icon_color="255,255,0" remove_on_death="false">
+		<stack_type value="replace"/>
+		<duration value="3"/>
+
+		<effect_group>
+			<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,1" tags="buffPerkTheDentist"/>
+			<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffPerkTheDentist"/>
+			<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>
+			<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_give_yellow_bag"/>
+		</effect_group>
+	</buff>-->
+
+	
+
+	<!--<buff name="buffPerkYellowBag" name_key="buffPerkTheYellowBagName" description_key="buffPerkTheYellowBagDesc" icon="ui_game_symbol_loot_sack" icon_color="255,255,0" remove_on_death="false">
+		<stack_type value="replace"/>
+		<duration value="3"/>
+
+		<effect_group>
+			<passive_effect name="BuffBlink" operation="base_set" value="2" duration="0,5" tags="buffPerkTheDentist"/>
+			<triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffPerkTheDentist"/>
+			<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="buff_dentist" play_in_head="true"/>
+			<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="action_give_yellow_bag"/>
+		</effect_group>
+	</buff>-->
 
 	
 	

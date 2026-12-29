@@ -156,17 +156,16 @@ zombieLumberjackIrradiationElite,,,,,Lumberjack [8FCE00]Irradiation [000000]Elit
 zombieLumberjackElectricElite,,,,,Lumberjack [16537E]Electric [000000]Elite,[000000]Elite Leñador [16537E]Electrico,,
 zombieLumberjackFireElite,,,,,Lumberjack [F1713C]Fire [000000]Elite,[000000]Elite Leñador [F1713C]Fuego,,
 animalZombieVultureElite,,,,,[8FCE00]Vulture [000000]Elite,[000000]Elite Buitre [8FCE00],,
+animalZombieVultureEliteW,,,,,[8FCE00]Vulture [000000]Elite,[000000]Elite Buitre [8FCE00],,
 animalChickenHostileIrradiationElite,,,,,Chicken [8FCE00]Irradiation [8E7CC3]Elite,[8E7CC3]Elite Gallina [8FCE00]Irradiada,,
 animalChickenHostileElectricElite,,,,,Chicken [16537E]Electric [8E7CC3]Elite,[8E7CC3]Elite Gallina [16537E]Electrica,,
 animalChickenHostileFireElite,,,,,Chicken [FF0000]Fire [8E7CC3]Elite,[8E7CC3]Elite Gallina [FF0000]Fuego,,
 animalDireWolfIrradiationElite,,,,,Dire Wolf [8FCE00]Irradiation [8E7CC3]Elite,[8E7CC3]Elite Lobo gigante [8FCE00]Irradiado,,
 animalDireWolfElectricElite,,,,,Dire Wolf [16537E]Electric [8E7CC3]Elite,[8E7CC3]Elite Lobo gigante [16537E]Electrico,,
 animalDireWolfFireElite,,,,,Dire Wolf [FF0000]Fire [8E7CC3]Elite,[8E7CC3]Elite Lobo gigante [FF0000]Fuego,,
-
 animalMiniWolfIrradiationElite,,,,,Mini Wolf [8FCE00]Irradiation [8E7CC3]Elite,[8E7CC3]Elite Mini Lobo [8FCE00]Irradiado,,
 animalMiniWolfElectricElite,,,,,Mini Wolf [16537E]Electric [8E7CC3]Elite,[8E7CC3]Elite Mini Lobo [16537E]Electrico,,
 animalMiniWolfFireElite,,,,,Mini Wolf [FF0000]Fire [8E7CC3]Elite,[8E7CC3]Elite Mini Lobo [FF0000]Fuego,,
-
 zombieDemolitionIrradiationGeneral,,,,,Demolition [8FCE00]Irradiation [8E7CC3]General,[8E7CC3]General Demoledor [8FCE00]Irradiado,,
 zombieDemolitionElectricGeneral,,,,,Demolition [16537E]Electric [8E7CC3]General,[8E7CC3]General Demoledor [16537E]Electrico,,
 zombieDemolitionFireGeneral,,,,,Demolition [FF0000]Fire [8E7CC3]General,[8E7CC3]General Demoledor [FF0000]Fuego,,
@@ -209,7 +208,7 @@ zombieSpiderInfernalFire,,,,,"Mini Spider Infernal [FF0000]Fire","Mini Spider In
 perkTurretsRank5LongDesc,,,,,"You are now a top expert in robotics. Reload robotic weapons 20% faster and reload an extra 50 rounds. Robot active range is 18 meters.\nTree deployed robots can be active at once.","Ahora eres especialista en robótica. Recarga las armas robóticas un 20 % más rápido y recarga 50 balas adicionales. El alcance activo de los robots es de 18 metros.\nTres robots desplegados pueden estar activos al mismo tiempo.",,
 AreaName,,,,,"\nCrafted in","\nSe fabrica en",,
 RepairWithName,,,,,"\nRepair with","\nSe repara con",,
-LootRespawnDays,,,,,"[06d406]Loot restoration on day {0} at {1}:00","[06d406]Restauración del loot el día {0} a las {1}:00",,
+LootRespawnDays,,,,,"[06d406]Loot restoration in {0}d {1}h {2}m","[06d406]Restauración del loot en {0}d {1}h {2}m",,
 TMbarbedWireSpindle1m,,,,,"TM - short concertina trap","TM - Trampa de concertina corta",,
 TMbarbedWireSpindle,,,,,"TM - long concertina trap","TM - Trampa de concertina larga",,
 TMbarbedWireSpindleDesc,,,,,"Concertina trap, doesn't do much damage","Trampa de concertina, no hace mucho daño",,
@@ -241,47 +240,35 @@ TwitchAction_SpawnTmPlagueDesc,,,,,Spawns a single Rancher zombie.,Aparece una z
 TwitchAction_SpawnTmFrost,,,,,TM Chuck,TM Chuck,,
 TwitchAction_SpawnTmFrostCommand,,,,,#spawn_tm_chuck,#aparición_tm_chuck,,
 TwitchAction_SpawnTmFrostDesc,,,,,Spawns a single Chuck zombie.,Aparece una zombi Chuck.,,
-
 EntityLootContainerTongo,,,,,Dropped Loot,Botín abandonado,,
-
 quest_suicide,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_desc,,,,,"A letter with a special request \n\nOpen the letter to get a challenge proposed by a survivor, a special request.","Una carta con una petición especial. \n\nAbre la carta para obtener un reto propuesto por algún superviviente, una petición especial.",,
-
 questsuicidearlene,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_arlene,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_arlene_desc,,,,,"Kill 5 Arlenes Comand with a bone knife and collect rewards.","Mata a 5 arlenes comando con un cuchillo de huesos y llévate recompensas.",,
-
 questsuicideburntelite,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_burnt_elite,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_burnt_elite_desc,,,,,"Kill 5 Elite Burnt [FF0000]with a steel spear [-]and collect rewards. [FF0000]In the burnt forest biome","Mata a 5 Elite quemados [FF0000]con una lanza de acero [-]y llévate recompensas. [FF0000]En el Bioma bosque quemado",,
-
 questsuiciderancherelite,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_rancher_elite,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_rancher_elite_desc,,,,,"Kill 5 Elite Rancher [FF0000]with a steel spear [-]and collect rewards. [FF0000]In the desert biome","Mata a 5 Elite rancher [FF0000]con una lanza de acero [-]y llévate recompensas. [FF0000]En el Bioma del desierto",,
-
 questsuicidechuckelite,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_chuck_elite,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_chuck_elite_desc,,,,,"Kill 5 Elite chuck [FF0000]with a steel spear [-]and collect rewards. [FF0000]In the snow biome","Mata a 5 Elite chuck [FF0000]con una lanza de acero [-]y llévate recompensas. [FF0000]En el Bioma de la nieve",,
-
 questsuicidesuperbiker,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_super_biker,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_super_biker_desc,,,,,"Kill 5 Super Biker [FF0000]with a steel spear [-]and collect rewards. [FF0000]In the wasteland biome","Mata a 5 Super Motociclista [FF0000]con una lanza de acero [-]y llévate recompensas. [FF0000]En el Bioma de la Wasteland",,
-
 questsuicidesupercop,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_super_cop,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_super_cop_desc,,,,,"Kill 5 Super Cop [FF0000]with a Steel Club [-]and collect rewards. [FF0000]In the wasteland biome","Mata a 5 Super Policias [FF0000]con un Palo de acero [-]y llévate recompensas. [FF0000]En el Bioma de la Wasteland",,
-
 questsuicidetom6k,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_tom_6k,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_tom_6k_desc,,,,,"Kill 5 Tom 6k [FF0000]with a Steel Knuckles [-]and collect rewards. [FF0000]In the burnt forest biome","Mata a 5 Tom 6k [FF0000]con Nudillos de acero [-]y llévate recompensas. [FF0000]En el Bioma bosque quemado",,
-
 questsuicidegeneral,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_general,,,,,"Suicidal requests","Peticiones suicidas",,
 quest_suicide_general_desc,,,,,"Kill 5 Demolition General [FF0000]with a Rocket Launcher [-]and collect rewards. [FF0000]In the wasteland biome","Mata a 5 Demoledores Generales [FF0000]con un lanzacohetes [-]y llévate recompensas. [FF0000]En el Bioma de la Wasteland",,
-
 cntWoodWritableCrate,,,,,"Wood Storage Crate","almacenamiento de madera",,
 cntIronWritableCrate,,,,,"Iron Storage Crate","almacenamiento de hierro",,
 cntSteelWritableCrate,,,,,"Steel Storage Crate","almacenamiento de acero",,
-
 tooltipLocked,,,,,{0} Use {1} ([FF0000]Locked[-]),{0} Usa {1} ([FF0000]Bloqueado[-]),,
 tooltipUnlocked,,,,,{0} Use {1} ([DECEA3]Unlocked[-]),{0} Usa {1} ([008F39]Desbloqueado[-]),,

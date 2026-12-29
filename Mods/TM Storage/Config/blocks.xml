@@ -26,5 +26,18 @@
 	<append xpath="/blocks/block[@name='solarbank']">
 		<property name="Group" value="Building"/>
 	</append>
+	
+	<append xpath="/blocks/block[@name='cntWoodWritableCrate']">
+		<property name="RemoteCrafting" value="true" />
+	</append>
+	
+	<append xpath="/blocks/block[@name='cntIronWritableCrate']">
+		<property name="RemoteCrafting" value="true" />
+	</append>
+	
+	<append xpath="/blocks/block[@name='cntSteelWritableCrate']">
+		<property name="RemoteCrafting" value="true" />
+	</append>
+	
 
 </configs>

@@ -28,6 +28,7 @@
 	<remove xpath="/traders/trader_item_groups/trader_item_group[@name='skillMagazines']/item[@name='trapsSkillMagazine']"/>
 	<remove xpath="/traders/trader_item_groups/trader_item_group[@name='skillMagazines']/item[@name='workstationSkillMagazine']"/>
 	<remove xpath="/traders/trader_item_groups/trader_item_group[@name='skillMagazines']/item[@name='vehiclesSkillMagazine']"/>
+	<remove xpath="/traders/trader_item_groups/trader_item_group[@name='skillMagazines']/item[@name='backpackSkillMagazine']"/>
 
 	<!-- REMOVE VANILLA YUCCA JUICE FROM TRADERS -->
 	<remove xpath="/traders/trader_item_groups/trader_item_group[@name='groupDrinks']/item[@name='drinkJarYuccaJuice']"/>

@@ -2,6 +2,22 @@
 <raiz>
 
 
+	<!-- change backpacks from vanilla 3.3 & change for tongo suite -->
+	<remove xpath="/lootcontainers/lootgroup[@name='groupPlayerBackpacks']/item[@name='backpackSmall']"/>
+	<remove xpath="/lootcontainers/lootgroup[@name='groupPlayerBackpacks']/item[@name='backpackMedium']"/>
+	<remove xpath="/lootcontainers/lootgroup[@name='groupPlayerBackpacks']/item[@name='backpackLarge']"/>
+
+	<set xpath="/lootcontainers/lootgroup[@name='groupPlayerBackpacks']">
+		<item name="apparelCowboyHat"/>
+		<item name="apparelTankTop"/>
+		<item name="armorMilitaryGloves"/>
+		<item name="apparelRunningShoesRegular"/>
+		<item name="apparelSkullCap"/>
+		<item name="apparelCoatPufferCoat"/>
+		<item name="armorLeatherGloves"/>
+		<item name="armorClothBoots"/>
+	</set>
+	
 	<!-- destroy secret stash on close -->
 	<!--<append xpath="/lootcontainers">
 		<lootcontainer name="hiddenStash" destroy_on_close="true"> </lootcontainer>
@@ -112,6 +128,12 @@
 		</lootcontainer>
 	</append>
 
+	<remove xpath="/lootcontainers/lootcontainer[@name='garage']"/>
+	<append xpath="/lootcontainers">
+		<lootcontainer name="garage" count="1" size="6,3" sound_open="UseActions/open_cardboard" sound_close="UseActions/close_cardboard" destroy_on_close="empty" loot_quality_template="qualBaseTemplate">
+			<item group="groupGarage"/>
+		</lootcontainer>
+	</append>
 	
 
 	<!-- cntLootCrateHero, Hero / Hidden Stash Cardboard Loot-->
@@ -898,7 +920,7 @@
 		<item name="workingOvenSchematic" count="1" loot_prob_template="med"/>
 		<item name="workingOchemiSchematic" count="1" loot_prob_template="veryLow"/>
 		<item name="workingAutominerT0Schematic" count="1" loot_prob_template="med"/>
-		<item name="workingAutominerADVSchematic" count="1" loot_prob_template="veryLowDelayed"/>
+		<!--<item name="workingAutominerADVSchematic" count="1" loot_prob_template="veryLowDelayed"/>-->
 
 		<item name="drinkJarYuccaClassicTMSchematic" count="1" loot_prob_template="med"/>
 		<item name="drinkRomulanBeerTMSchematic" count="1" loot_prob_template="low"/>
@@ -1365,7 +1387,7 @@
 		<item name="workingOvenSchematic" count="1" loot_prob_template="med"/>
 		<item name="workingOchemiSchematic" count="1" loot_prob_template="medLow"/>
 		<item name="workingAutominerT0Schematic" count="1" loot_prob_template="med"/>
-		<item name="workingAutominerADVSchematic" count="1" loot_prob_template="veryLowDelayed"/>
+		<!--<item name="workingAutominerADVSchematic" count="1" loot_prob_template="veryLowDelayed"/>-->
 		
 		<item name="foodTunaBreadTMSchematic" count="1" loot_prob_template="med"/>
 		<item name="drinkJarYuccaClassicTMSchematic" count="1" loot_prob_template="med"/>
@@ -2437,6 +2459,13 @@
 			<item group="schematicsModsAndGeneralT2" loot_prob_template="high"/>
 			<item group="groupMilitaryBooks" loot_prob_template="high"/>
 
+			<item name="resourceBluePaper" count="50" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="50" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="50" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="100" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="100" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="300" loot_prob_template="medHigh"/>
+
 		</lootgroup>
 
 		<lootgroup name="groupBookSchemTMB" count="all">
@@ -2468,6 +2497,13 @@
 
 			<item group="schematicsModsAndGeneralT2" loot_prob_template="medHigh"/>
 			<item group="groupMilitaryBooks" loot_prob_template="medHigh"/>
+
+			<item name="resourceBluePaper" count="100" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="100" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="100" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="300" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="300" loot_prob_template="medHigh"/>
+			<item name="resourceBluePaper" count="1000" loot_prob_template="medHigh"/>
 
 		</lootgroup>
 
@@ -2777,6 +2813,62 @@
 
 		<lootcontainer name="palletBagFertilizerBaseFull" count="1" size="2,1" sound_open="UseActions/open_cardboard" sound_close="UseActions/close_cardboard" loot_quality_template="qualPlus1Template" destroy_on_close="empty">
 			<item group="groupPalletBagFertilizerBaseFull"/>
+		</lootcontainer>
+	
+
+		<lootgroup name="groupTankPropane" count="3">
+			<item name="medicalAlcoholTM" count="1,3"/>
+			<item name="medicalAlcoholTM" count="1,3"/>
+			<item name="medicalAlcoholTM" count="1,3"/>
+			<item name="medicalAlcoholTM" count="1,3"/>
+			<item name="medicalAlcoholTM" count="1,3"/>
+			<item name="medicalAlcoholTM" count="4,6"/>
+			<item name="medicalAlcoholTM" count="4,6"/>
+			<item name="medicalAlcoholTM" count="4,6"/>
+			<item name="medicalAlcoholTM" count="4,6"/>
+			<item name="medicalAlcoholTM" count="4,6"/>
+			<item name="resourceGraphite" count="50,100"/>
+			<item name="resourceGraphite" count="50,100"/>
+			<item name="resourceGraphite" count="50,100"/>
+			<item name="resourceGraphite" count="50,100"/>
+			<item name="resourceGraphite" count="50,100"/>
+			<item name="resourceGraphite" count="100,200"/>
+			<item name="resourceGraphite" count="100,200"/>
+			<item name="resourceGraphite" count="100,200"/>
+			<item name="resourceGraphite" count="100,200"/>
+			<item name="resourceGraphite" count="100,200"/>
+			<item name="resourceGraphite" count="300,500"/>
+			<item name="resourceGraphite" count="300,500"/>
+			<item name="resourceGraphite" count="300,500"/>
+			<item name="resourceGraphite" count="300,500"/>
+			<item name="resourceGraphite" count="300,500"/>
+			<item name="resourceBiomassTM" count="1,2"/>
+			<item name="resourceBiomassTM" count="1,2"/>
+			<item name="resourceBiomassTM" count="1,2"/>
+			<item name="resourceAcid" count="1,2"/>
+			<item name="resourceAcid" count="1,2"/>
+			<item name="resourceAcid" count="1,2"/>
+			<item name="toolBeaker" count="1,3"/>
+			<item name="toolBeaker" count="1,3"/>
+			<item name="toolBeaker" count="1,3"/>
+			<item name="resourceBioFuelTM" count="1,2"/>
+		</lootgroup>
+
+		<lootgroup name="groupTankPropane2" count="1">
+			<item name="resourceBiomassTM" count="1,4" loot_prob_template="low"/>
+			<item name="resourceBioFuelTM" count="1,2" loot_prob_template="medLow"/>
+		</lootgroup>
+
+		<lootgroup name="groupTankPropane3" count="2">
+			<item name="resourceBiomassTM" count="1,4" loot_prob_template="low"/>
+			<item name="resourceBioFuelTM" count="1,2" loot_prob_template="veryLow"/>
+		</lootgroup>
+
+
+		<lootcontainer name="tankPropane" count="1" size="3,1" sound_open="UseActions/open_drawer" sound_close="UseActions/close_drawer" loot_quality_template="qualBaseTemplate">
+			<!--<item group="groupTankPropane"/>-->
+			<!--<item group="groupTankPropane2"/>-->
+			<item group="groupTankPropane3"/>
 		</lootcontainer>
 
 			

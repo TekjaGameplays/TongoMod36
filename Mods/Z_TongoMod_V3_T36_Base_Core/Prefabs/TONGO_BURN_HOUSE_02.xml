@@ -12,6 +12,7 @@
   <property name="PrefabSize" value="9, 6, 9" />
   <property name="RotationToFaceNorth" value="2" />
   <property name="Zoning" value="none" />
+  <property name="AllowDecorations" value="True" />
   <property class="IndexedBlockOffsets">
     <property class="TraderOnOff">
       <property name="0" value="4, 2, 0" />
@@ -22,6 +23,7 @@
     </property>
   </property>
   <property class="Stats">
+    <property name="LightsVolume" value="4289.321" />
     <property name="TotalVertices" value="198152" />
     <property name="TotalTriangles" value="108614" />
     <property class="BlockEntities">

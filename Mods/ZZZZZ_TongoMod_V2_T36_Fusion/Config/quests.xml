@@ -2,7 +2,7 @@
 <raiz>
 
 	
-	<!-- new quest types -->
+	<!-- NOT USED THIS TIME -->
 
 	
 	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
@@ -26,7 +26,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieArleneIrradiationComand,zombieArleneElectricComand,zombieArleneFireComand" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieArleneIrradiationComand,zombieArleneElectricComand,zombieArleneFireComand" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieArleneTM"/>
+				<property name="objective_name_key" value="zombie_ArleneTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -76,7 +84,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieScreamerIrradiation,zombieScreamerElectric,zombieScreamerFire" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieScreamerIrradiation,zombieScreamerElectric,zombieScreamerFire" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieScreamerTM"/>
+				<property name="objective_name_key" value="zombie_ScreamerTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -126,7 +142,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieMiniArleneIrradiationComand,zombieMiniArleneElectricComand,zombieMiniArleneFireComand" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieMiniArleneIrradiationComand,zombieMiniArleneElectricComand,zombieMiniArleneFireComand" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieArleneMiniTM"/>
+				<property name="objective_name_key" value="zombie_ArleneHordeTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -176,7 +200,14 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieDemolitionIrradiationGeneralO,zombieDemolitionElectricGeneralO,zombieDemolitionFireGeneralO" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieDemolitionIrradiationGeneralO,zombieDemolitionElectricGeneralO,zombieDemolitionFireGeneralO" value="10" phase="1" />-->
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieDemolitionTM"/>
+				<property name="objective_name_key" value="zombie_DemolitionTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -224,7 +255,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieBurntIrradiationElite,zombieBurntElectricElite,zombieBurntFireElite" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieBurntIrradiationElite,zombieBurntElectricElite,zombieBurntFireElite" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieBurntTM"/>
+				<property name="objective_name_key" value="zombie_BurntTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -271,7 +310,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieTomClar6kIrradiation,zombieTomClar6kElectric,zombieTomClar6kFire" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieTomClar6kIrradiation,zombieTomClar6kElectric,zombieTomClar6kFire" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieTomClar6kTM"/>
+				<property name="objective_name_key" value="zombie_TomClar6kTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -318,7 +365,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="animalDireWolfIrradiationElite,animalDireWolfElectricElite,animalDireWolfFireElite" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="animalDireWolfIrradiationElite,animalDireWolfElectricElite,animalDireWolfFireElite" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="animalDireWolfTM"/>
+				<property name="objective_name_key" value="zombie_DireWolfTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -365,7 +420,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="animalZombieVultureElite" value="5" phase="1" />
+			<!--<objective type="EntityKill" id="animalZombieVultureElite" value="5" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="animalZombieVultureTM"/>
+				<property name="objective_name_key" value="zombie_VultureTM_quest_TM" />
+				<property name="needed_count" value="5" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -412,7 +475,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieRancherIrradiation,zombieRancherElectric,zombieRancherFire" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieRancherIrradiation,zombieRancherElectric,zombieRancherFire" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieRancherTM"/>
+				<property name="objective_name_key" value="zombie_RancherTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -459,7 +530,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieLumberjackIrradiationElite,zombieLumberjackElectricElite,zombieLumberjackFireElite" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieLumberjackIrradiationElite,zombieLumberjackElectricElite,zombieLumberjackFireElite" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieLumberjackTM"/>
+				<property name="objective_name_key" value="zombie_LumberjackTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -506,7 +585,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieChuckIrradiation,zombieChuckElectric,zombieChuckFire" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieChuckIrradiation,zombieChuckElectric,zombieChuckFire" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieChuckTM"/>
+				<property name="objective_name_key" value="zombie_ChuckTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -553,7 +640,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieMutatedIrradiationElite,zombieMutatedElectricElite,zombieMutatedFireElite" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieMutatedIrradiationElite,zombieMutatedElectricElite,zombieMutatedFireElite" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieMutatedTM"/>
+				<property name="objective_name_key" value="zombie_MutatedTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -600,7 +695,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieWightIrradiationElite,zombieWightElectricElite,zombieWightFireElite" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieWightIrradiationElite,zombieWightElectricElite,zombieWightFireElite" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieWightTM"/>
+				<property name="objective_name_key" value="zombie_zombieWightTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -648,7 +751,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieSuperCopIrradiation,zombieSuperCopElectric,zombieSuperCopFire" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieSuperCopIrradiation,zombieSuperCopElectric,zombieSuperCopFire" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieSuperCopTM"/>
+				<property name="objective_name_key" value="zombie_SuperCopTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>
@@ -695,7 +806,15 @@
 			<property name="completiontype" value="TurnIn"/>
 			<property name="completion_key" value="quest_radialx_complete"/>
 
-			<objective type="EntityKill" id="zombieSuperBikerIrradiation,zombieSuperBikerElectric,zombieSuperBikerFire" value="10" phase="1" />
+			<!--<objective type="EntityKill" id="zombieSuperBikerIrradiation,zombieSuperBikerElectric,zombieSuperBikerFire" value="10" phase="1" />-->
+
+			<objective type="EntityKill">
+				<property name="target_tags" value="zombieSuperBikerTM"/>
+				<property name="objective_name_key" value="zombie_SuperBikerTM_quest_TM" />
+				<property name="needed_count" value="10" />
+				<property name="entity_names" value="zombie,zombie"/>
+				<property name="phase" value="1"/>
+			</objective>
 
 			<objective type="ReturnToNPC">
 				<property name="phase" value="2"/>

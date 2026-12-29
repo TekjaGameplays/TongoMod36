@@ -6,7 +6,7 @@
 
 	<append xpath="/gameevents">
 
-		<!-- remove al zombies TM -->
+		<!-- evento para eliminar a los zombis TM -->
 		<action_sequence name="removeZombieTM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="action_type" value="Game" />
@@ -16,8 +16,10 @@
 		
 	</append>
 
-	<!-- add objects (test) -->
+
 	<append xpath="/gameevents">
+
+		<!-- evento para añadir objetos -->
 		<action_sequence name="HardRewardTM">
 			<action class="AddItems">
 				<requirement class="RandomRoll">
@@ -28,13 +30,117 @@
 				<property name="added_items" value="resourceBeeswax"/>
 				<property name="added_item_counts" value="1"/>
 			</action>
+			
 		</action_sequence>
+
 	</append>
 
-	
 	<append xpath="/gameevents">
 
-		<!-- spawn test -->
+		<!--<action_sequence name="chicken_murder_chicken">
+			<property name="action_type" value="Game"/>
+			<property name="allow_while_dead" value="false"/>
+
+			<action class="AddBuff">
+				<property name="buff_name" value="buffChickenFullStress_MurderChickens"/>
+			</action>
+
+			<action class="SpawnEntity">
+				<property name="entity_names" value="animalChickenHostile" />
+				<property name="spawn_count" value="3-5" />
+				<property name="safe_spawn" value="true"/>
+				<property name="air_spawn" value="false" />
+			</action>
+
+			<action class="PlaySound">
+				<property name="sound" value="Animals/Chicken/chickenpain" />
+				<property name="phase" value="1" />
+			</action>
+
+		</action_sequence>-->
+
+		<!--<action_sequence name="spawn_triple">
+			<property name="allow_user_trigger" value="false" />
+			<property name="category" value="twitch_actions" />
+
+			<action class="SpawnEntity">
+				<property name="entity_names" value="animalCoyote" param1="zombiename" />
+				<property name="spawn_count" value="1" param1="spawncount" />
+				<property name="air_spawn" value="false" param1="airspawn" />
+			</action>
+
+			<action class="SpawnEntity">
+				<property name="entity_names" value="animalCoyote" param1="zombiename" />
+				<property name="spawn_count" value="1" param1="spawncount1" />
+
+				<requirement class="Gamestage">
+					<property name="operation" value="GT" />
+					<property name="game_stage" value="50" param1="gamestage1" />
+				</requirement>
+			</action>
+
+			<action class="SpawnEntity">
+				<property name="entity_names" value="animalCoyote" param1="zombiename" />
+				<property name="spawn_count" value="1" param1="spawncount2" />
+
+				<requirement class="Gamestage">
+					<property name="operation" value="GTE" />
+					<property name="game_stage" value="150" param1="gamestage2" />
+				</requirement>
+			</action>
+
+			<action class="PlaySound">
+				<property name="sound" value="twitch_bad_spawn" />
+				<property name="phase" value="1" />
+			</action>
+
+			<action class="PlaySound">
+				<property name="sound" value="wolfalert" param1="alertsound" />
+				<property name="phase" value="1" />
+			</action>
+		</action_sequence>-->
+
+		
+		<!--<action_sequence name="spawn_test_TM">
+			<property name="allow_user_trigger" value="false" />
+			<property name="category" value="twitch_actions" />
+
+			<action class="SpawnEntity">
+				<property name="entity_names" value="animalMiniWolfIrradiationElite,animalMiniWolfElectricElite,animalMiniWolfFireElite" param1="zombiename" />
+				<property name="add_to_group" value="zombie" />
+			</action>
+
+			<action class="PlaySound">
+				<property name="sound" value="twitch_bad_spawn" />
+				<property name="phase" value="1" />
+			</action>
+
+			<action class="PlaySound">
+				<property name="sound" value="wolfalert" param1="alertsound" />
+				<property name="phase" value="1" />
+			</action>
+
+			<action class="Delay">
+				<property name="time" value="3-6" />
+				<property name="phase" value="2" />
+
+				<requirement class="Gamestage">
+					<property name="operation" value="GTE" />
+					<property name="game_stage" value="120" param1="gamestage" />
+				</requirement>
+			</action>
+
+			<action class="PrimeEntity">
+				<property name="phase" value="3" />
+				<property name="target_group" value="zombie" />
+
+				<requirement class="Gamestage">
+					<property name="operation" value="GTE" />
+					<property name="game_stage" value="120" param1="gamestage" />
+				</requirement>
+			</action>
+		</action_sequence>-->
+
 		<action_sequence name="spawn_test_TM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="category" value="twitch_actions" />
@@ -58,16 +164,35 @@
 			</action>
 		</action_sequence>
 
-		<!-- party test -->
 		<action_sequence name="event_test_buff">
+			<!--<property name="allow_user_trigger" value="false" />-->
+			<!--<property name="category" value="twitch_actions" />-->
+
+			<!--<action class="AddBuff">
+				<property name="buff_name" value="buffIsOnFire"/>
+			</action>-->
+
 			<action class="AddBuff">
 				<property name="phase" value="1" />
 				<property name="buff_name" value="buffIsOnFiret" param1="addbuff" />
+				<!--<property name="removes_buff" value="" param1="removebuff" />-->
 				<property name="target_group" value="party" />
 			</action>
+
+			<!--<action class="SpawnEntity">
+				<property name="entity_names" value="animalChickenHostile" />
+				<property name="spawn_count" value="3-5" />
+				<property name="safe_spawn" value="true"/>
+				<property name="air_spawn" value="false" />
+			</action>-->
+
+			<!--<action class="PlaySound">
+				<property name="sound" value="Animals/Chicken/chickenpain" />
+				<property name="phase" value="1" />
+			</action>-->
+
 		</action_sequence>
 
-		<!-- spawn arlene -->
 		<action_sequence name="spawn_arlene_TM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="category" value="twitch_actions" />
@@ -84,9 +209,13 @@
 				<property name="sound" value="twitch_bad_spawn" />
 				<property name="phase" value="1" />
 			</action>
+
+			<!--<action class="PlaySound">
+				<property name="sound" value="wolfalert" param1="alertsound" />
+				<property name="phase" value="1" />
+			</action>-->
 		</action_sequence>
 
-		<!-- spawn arlene mini -->
 		<action_sequence name="spawn_arlene_mini_TM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="category" value="twitch_actions" />
@@ -104,9 +233,12 @@
 				<property name="phase" value="1" />
 			</action>
 
+			<!--<action class="PlaySound">
+				<property name="sound" value="wolfalert" param1="alertsound" />
+				<property name="phase" value="1" />
+			</action>-->
 		</action_sequence>
 
-		<!-- spawn screamer -->
 		<action_sequence name="spawn_screamer_TM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="category" value="twitch_actions" />
@@ -123,9 +255,14 @@
 				<property name="sound" value="twitch_bad_spawn" />
 				<property name="phase" value="1" />
 			</action>
+
+			<!--<action class="PlaySound">
+				<property name="sound" value="wolfalert" param1="alertsound" />
+				<property name="phase" value="1" />
+			</action>-->
 		</action_sequence>
 
-		<!-- spawn graphene spikes -->
+		
 		<action_sequence name="action_block_spikes_TM">
 			<requirement class="InVehicle">
 				<property name="invert" value="true" />
@@ -150,7 +287,6 @@
 			</action>
 		</action_sequence>
 
-		<!-- spawn miniwolf x1 -->
 		<action_sequence name="spawn_miniwolf1_TM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="category" value="twitch_actions" />
@@ -174,7 +310,6 @@
 			</action>
 		</action_sequence>
 
-		<!-- spawn miniwolf x3 -->
 		<action_sequence name="spawn_miniwolf3_TM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="category" value="twitch_actions" />
@@ -198,7 +333,6 @@
 			</action>
 		</action_sequence>
 
-		<!-- spawn spider -->
 		<action_sequence name="spawn_spider_TM">
 			<property name="allow_user_trigger" value="false" />
 			<property name="category" value="twitch_actions" />
@@ -222,7 +356,7 @@
 			</action>
 		</action_sequence>
 
-		<!-- spawn land mines TM -->
+		<!-- *** ACTION_LAND_MINES_TM -->
 		<action_sequence name="action_land_mines_TM">
 			<requirement class="InVehicle">
 				<property name="invert" value="true" />
@@ -248,7 +382,7 @@
 			</action>
 		</action_sequence>
 
-		<!-- action bucket head TM -->
+		<!-- *** ACTION_BUCKET_HEADS_TM -->
 		<action_sequence name="action_bucket_heads_TM">
 			<property name="category" value="twitch_actions" />
 
@@ -280,7 +414,7 @@
 			</action>
 		</action_sequence>
 
-		<!-- even dogs TM -->
+		<!-- *** EVENT_DOGS TM -->
 		<action_sequence name="event_dogs_TM" template="spawn_group_event">
 			<variable name="zombiename" value="animalZombieDog" />
 			<variable name="spawncount" value="3" />
@@ -298,6 +432,7 @@
 
 			<action class="SpawnEntity">
 				<property name="entity_names" value="zombieArleneFireComand,zombieArleneElectricComand,zombieArleneIrradiationComand,zombieMiniArleneIrradiationComand,zombieMiniArleneElectricComand,zombieMiniArleneFireComand,zombieSpiderInfernalFire,zombieSpiderInfernalElectric,zombieSpiderInfernalIrradiation,zombieTomClar6kIrradiation,zombieTomClar6kElectric,zombieTomClar6kFire,zombieDemolitionIrradiationGeneral,zombieDemolitionElectricGeneral,zombieDemolitionFireGeneral" param1="zombiename" />
+				<!--<property name="entity_names" value="zombieSpiderInfernalIrradiation,zombieSpiderInfernalElectric,zombieSpiderInfernalFire, zombieArleneFireComand, zombieArleneElectricComand, zombieArleneIrradiationComand" param1="zombiename" />-->
 				<property name="spawn_count" value="3" param1="spawncount" />
 				<property name="party_addition" value="2" param1="partyaddition" />
 				<property name="air_spawn" value="false" param1="airspawn" />
@@ -308,10 +443,33 @@
 				<property name="max_distance" value="20"/>
 				<property name="spawn_type" value="WanderingHorde"/>
 			</action>
+
+			<!--<action class="PlaySound">
+				<property name="sound" value="twitch_bad_spawn" />
+				<property name="phase" value="1" />
+			</action>-->
+
+			<!--<action class="PlaySound">
+				<property name="sound" value="wolfalert" param1="alertsound" />
+				<property name="phase" value="1" />
+			</action>-->
 		</action_sequence>
 
 
 	</append>
 	
+
+	<!--AddItems - Adds items to your player.
+	added_items - Comma delimited list for items to be added. Must have matching entry in the added_item_counts.
+	added_item_counts - Comma delimited list for item counts to be added. Must have matching entry in the added_items.-->
+	<!--action class="AddItems">
+			<property name="added_items" value="gunMGT1AK47,ammo762mmBulletBall" />
+			<property name="added_item_counts" value="3-5,100" />
+		</action-->
+	<!--añadir una caja (o varios tipos de caja segun zombi) para que al abrirla nos de el loot aleatorio que queremos-->
+
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+		
+
 	
 </raiz>

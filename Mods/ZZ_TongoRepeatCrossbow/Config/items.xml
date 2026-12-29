@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <set xpath="/items/item[@name='gunBowRepeatCrossbowTM']/property[@name='Meshfile']/@value">#@modfolder:Resources/ballestaautomatica?BallestaAutomatica_Alineada.prefab</set>
+  <set xpath="/items/item[@name='gunBowRepeatCrossbowTM']/property[@name='Tags']/@value">weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,barrelAttachments,sideAttachments,smallTopAttachments,magazine,drumMagazine,firingMode,bottomAttachments,attAgility,perkRangedWeapons,canHaveCosmetic,handgunSkill,crossbow,perkPRArcheryRanged</set>
+  <set xpath="/items/item[@name='gunBowRepeatCrossbowTM']/property[@class='Action0']/property[@name='ScopeOffset']/@value">-.00062,.116,-.033</set>
+  <set xpath="/items/item[@name='gunBowRepeatCrossbowTM']/property[@class='Action0']/property[@name='SideOffset']/@value">0,-0.03,0.42</set>
+  <set xpath="/items/item[@name='gunBowRepeatCrossbowTM']/property[@class='Action1']/property[@name='ScopeCameraOffset']/@value">0.001,-0.075,0</set>
+  <set xpath="/items/item[@name='gunBowRepeatCrossbowTM']/property[@class='Action1']/property[@name='SightsCameraOffset']/@value" optional="true">0,-0.08,0</set>
+  <append xpath="/items/item[@name='gunBowRepeatCrossbowTM']/property[@class='Action1' and not(property[@name='SightsCameraOffset'])]" optional="true">
+    <property name="SightsCameraOffset" value="0,-0.08,0" />
+  </append>
+</configs>

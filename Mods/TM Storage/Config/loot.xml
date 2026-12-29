@@ -152,7 +152,7 @@
 			<item group="groupZpackBoss02" count="2"/>
 			<item group="groupZpackBoss03" count="1"/>
 			<item group="groupZpackBoss04" loot_prob_template="med" force_prob="true"/>
-			<!--<item name="resourceBluePaper" count="30,50" loot_prob_template="med"/>-->
+			<item name="resourceBluePaper" count="30,50" loot_prob_template="med"/>
 			
 			<item group="groupModTongo" count="0,1" loot_prob_template="veryLow" force_prob="true"/>
 			<item group="groupModTongoSchematic" count="0,1" loot_prob_template="veryLow" force_prob="true"/>
@@ -171,11 +171,11 @@
 			<item group="grouppalletCardboard"/>
 		</lootcontainer>
 		
-		<lootcontainer name="TMStorageXL" count="0" size="10,10" sound_open="UseActions/crate_steel_open" sound_close="UseActions/crate_steel_close" loot_quality_template="qualBaseTemplate">
+		<lootcontainer name="TMStorageXL" count="0" size="12,10" sound_open="UseActions/crate_steel_open" sound_close="UseActions/crate_steel_close" loot_quality_template="qualBaseTemplate">
 			<item name="cobweb" count="0"/>
 		</lootcontainer>
 		
-		<lootcontainer name="TMStorageDBXL" count="0" size="10,10" sound_open="UseActions/crate_steel_open" sound_close="UseActions/crate_steel_close" loot_quality_template="qualBaseTemplate">
+		<lootcontainer name="TMStorageDBXL" count="0" size="12,10" sound_open="UseActions/crate_steel_open" sound_close="UseActions/crate_steel_close" loot_quality_template="qualBaseTemplate">
 			<item name="cobweb" count="0"/>
 		</lootcontainer>
 		
@@ -187,7 +187,7 @@
 			<item group="groupAmmoPileLarge"/>
 		</lootcontainer>
 		
-		<lootcontainer name="PolymerBarrel" count="1" size="6,3" sound_open="UseActions/open_cooler" sound_close="UseActions/close_cooler" loot_quality_template="qualBaseTemplate">>
+		<lootcontainer name="PolymerBarrel" count="1" size="6,3" sound_open="UseActions/open_cooler" sound_close="UseActions/close_cooler" loot_quality_template="qualBaseTemplate" destroy_on_close="true">
 			<item name="drinkJarRiverWater" count="1,5"/>
 		</lootcontainer>
 		
@@ -204,7 +204,7 @@
 		</lootcontainer>
 		
 		<lootcontainer name="iceMachine" count="1,3" size="4,1" destroy_on_close="false" sound_open="UseActions/open_fridge" sound_close="UseActions/close_fridge" loot_quality_template="qualPlus1Template">
-			<item name="resourceSnowBall" count="10,50"/>
+			<item name="resourceSnowBall" count="100,500"/>
 			<item name="drinkJarRiverWater" count="1,5"/>
 		</lootcontainer>
 		
@@ -226,7 +226,7 @@
 			<item name="resourceMetalPipe" count="1,2" loot_prob_template="low"/>
 		</lootcontainer>
 		
-		<lootcontainer name="TMwineBarrel" count="1" size="6,1" sound_open="UseActions/open_cooler" sound_close="UseActions/close_cooler" loot_quality_template="qualBaseTemplate">
+		<lootcontainer name="TMwineBarrel" count="1" size="6,1" sound_open="UseActions/open_cooler" sound_close="UseActions/close_cooler" loot_quality_template="qualBaseTemplate" destroy_on_close="true">
 			<!--<item group="groupTMwineBarrel"/>-->
 			<item name="drinkJarBeer" count="1,2"/>
 			<item name="resourceCropHopsFlower" count="1,5"/>
@@ -244,12 +244,12 @@
 			<item  name="solarCell" count="1" loot_prob_template="verylow"/>
 		</lootcontainer>
 		
-		<lootcontainer name="gasBarrelAcid" count="1,2" size="2,2" sound_open="UseActions/open_trashcan" sound_close="UseActions/close_trashcan" loot_quality_template="qualBaseTemplate">
+		<lootcontainer name="gasBarrelAcid" count="1,2" size="2,2" sound_open="UseActions/open_trashcan" sound_close="UseActions/close_trashcan" loot_quality_template="qualBaseTemplate"  destroy_on_close="true">
 			<item name="ammoGasCan" count="10,50"/>
 			<item name="resourceAcid" count="1" loot_prob_template="verylow"/>
 		</lootcontainer>
 		
-		<lootcontainer name="gasBarrelAcidLarge" count="1,2" size="2,2" sound_open="UseActions/open_trashcan" sound_close="UseActions/close_trashcan" loot_quality_template="qualBaseTemplate">
+		<lootcontainer name="gasBarrelAcidLarge" count="1,2" size="2,2" sound_open="UseActions/open_trashcan" sound_close="UseActions/close_trashcan" loot_quality_template="qualBaseTemplate"  destroy_on_close="true">
 			<item name="ammoGasCan" count="50,100"/>
 			<item name="resourceAcid" count="2,4" loot_prob_template="verylow"/>
 		</lootcontainer>
@@ -291,7 +291,7 @@
 			<item name="questsuicideburntelite"/>
 			<item name="questsuiciderancherelite"/>
 			<item name="questsuicidechuckelite"/>
-			<item name="questsuicidesuperkiker"/>
+			<item name="questsuicidesuperbiker"/>
 			<item name="questsuicidesupercop"/>
 			<item name="questsuicidetom6k"/>
 			<item name="questsuicidegeneral"/>

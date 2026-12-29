@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<raiz>
+
+	<!-- ADD MORE ANIMALS TO SPAWN FOR TONGOMOD -->
+
+	<append xpath="/entitygroups">
+
+		<!-- *** ENEMY_ANIMAL_DESERT -->
+		<entitygroup name="EnemyAnimalsDesert">
+			<!--animalCoyote, 30
+			animalZombieVulture, 10
+			animalSnake, 25
+			animalBoar, 7-->
+			
+			<!-- TM ANIMALS -->
+			animalZombieVultureElite, 3
+			animalDireWolfIrradiationElite, 3
+			animalDireWolfElectricElite, 3
+			animalDireWolfFireElite, 3
+		</entitygroup>
+
+		<!-- *** ENEMY_ANIMAL_DESERT_NIGHT-->
+		<entitygroup name="EnemyAnimalsDesertNight">
+			<!--animalCoyote, 30
+			animalZombieVulture, 10
+			animalSnake, 25
+			animalBoar, 7-->
+
+			<!-- TM ANIMALS -->
+			animalZombieVultureElite, 4
+			animalDireWolfIrradiationElite, 4
+			animalDireWolfElectricElite, 4
+			animalDireWolfFireElite, 4
+		</entitygroup>
+
+		<!-- *** TEST -->
+		<entitygroup name="EnemyTestTM">
+
+			<e n="zombieArleneFireComand" />
+			<e n="zombieArleneElectricComand" />
+			<e n="zombieArleneIrradiationComand" />
+			<!--<e n="zombieFatHawaiianFeral" p="0.5" />
+			<e n="zombieSteveFeral" p="0.5" />
+			<e n="zombieWightFeral" p="0.5" />
+			<e n="zombieTomClarkFeral" p="0.5" />
+			<e n="zombieJanitorFeral" p="0.5" />-->
+			
+			<!--zombieArleneFireComand, 4
+			zombieArleneElectricComand, 4
+			zombieArleneIrradiationComand, 4
+
+			zombieMiniArleneIrradiationComand, 4
+			zombieMiniArleneElectricComand, 4
+			zombieMiniArleneFireComand, 4
+
+			zombieSpiderInfernalFire, 4
+			zombieSpiderInfernalElectric, 4
+			zombieSpiderInfernalIrradiation, 4
+
+			zombieTomClar6kIrradiation, 4
+			zombieTomClar6kElectric, 4
+			zombieTomClar6kFire, 4
+
+			zombieDemolitionIrradiationGeneral, 4
+			zombieDemolitionElectricGeneral, 4
+			zombieDemolitionFireGeneral, 4-->
+
+			<!--zombieArleneFireComand, zombieArleneElectricComand, zombieArleneIrradiationComand, zombieMiniArleneIrradiationComand, zombieMiniArleneElectricComand, zombieMiniArleneFireComand, zombieSpiderInfernalFire, zombieSpiderInfernalElectric, zombieSpiderInfernalIrradiation, zombieTomClar6kIrradiation, zombieTomClar6kElectric, zombieTomClar6kFire, zombieDemolitionIrradiationGeneral, zombieDemolitionElectricGeneral, zombieDemolitionFireGeneral-->
+
+		</entitygroup>
+
+
+		<!--<append xpath="/entitygroups/entitygroup[@name='ZombiesWasteland']" >
+			<e n="zombieArleneIrradiationComand" />
+			<e n="zombieArleneElectricComand" />
+			<e n="zombieArleneFireComand" />
+			<e n="zombieMutatedIrradiationElite" p="0.05" />
+			<e n="zombieMutatedElectricElite" p="0.05" />
+			<e n="zombieMutatedFireElite" p="0.05" />
+			<e n="zombieWightIrradiationElite" p="0.05" />
+			<e n="zombieWightElectricElite" p="0.05" />
+			<e n="zombieWightFireElite" p="0.05" />
+			<e n="zombieDemolitionIrradiationGeneral" p="0.05" />
+			<e n="zombieDemolitionElectricGeneral" p="0.05" />
+			<e n="zombieDemolitionFireGeneral" p="0.05" />
+			<e n="zombieSuperCopIrradiation" p="0.05" />
+			<e n="zombieSuperCopElectric" p="0.05" />
+			<e n="zombieSuperCopFire" p="0.05" />
+			<e n="zombieSuperBikerIrradiation" p="0.05" />
+			<e n="zombieSuperBikerElectric" p="0.05" />
+			<e n="zombieSuperBikerFire" p="0.05" />
+		</append>-->
+
+
+		<entitygroup name="ZombiesAllWasteland">
+			<e n="zombieArleneIrradiationComand" p="50" />
+			<e n="zombieArleneElectricComand" p="50" />
+			<e n="zombieArleneFireComand" p="50" />
+			<e n="zombieMutatedIrradiationElite" p="50" />
+			<e n="zombieMutatedElectricElite" p="50" />
+			<e n="zombieMutatedFireElite" p="50" />
+			<e n="zombieWightIrradiationElite" p="50" />
+			<e n="zombieWightElectricElite" p="50" />
+			<e n="zombieWightFireElite" p="50" />
+			<e n="zombieDemolitionIrradiationGeneral" p="30" />
+			<e n="zombieDemolitionElectricGeneral" p="30" />
+			<e n="zombieDemolitionFireGeneral" p="30" />
+			<e n="zombieSuperCopIrradiation" p="30" />
+			<e n="zombieSuperCopElectric" p="30" />
+			<e n="zombieSuperCopFire" p="30" />
+			<e n="zombieSuperBikerIrradiation" p="30" />
+			<e n="zombieSuperBikerElectric" p="30" />
+			<e n="zombieSuperBikerFire" p="30" />
+		</entitygroup>
+
+		
+
+	</append>
+
+
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesWasteland']" >
+		<e n="zombieArleneIrradiationComand" p="50" />
+		<e n="zombieArleneElectricComand" p="50" />
+		<e n="zombieArleneFireComand" p="50" />
+		<e n="zombieMutatedIrradiationElite" p="50" />
+		<e n="zombieMutatedElectricElite" p="50" />
+		<e n="zombieMutatedFireElite" p="50" />
+		<e n="zombieWightIrradiationElite" p="50" />
+		<e n="zombieWightElectricElite" p="50" />
+		<e n="zombieWightFireElite" p="50" />
+		<e n="zombieDemolitionIrradiationGeneral" p="30" />
+		<e n="zombieDemolitionElectricGeneral" p="30" />
+		<e n="zombieDemolitionFireGeneral" p="30" />
+		<e n="zombieSuperCopIrradiation" p="30" />
+		<e n="zombieSuperCopElectric" p="30" />
+		<e n="zombieSuperCopFire" p="30" />
+		<e n="zombieSuperBikerIrradiation" p="30" />
+		<e n="zombieSuperBikerElectric" p="30" />
+		<e n="zombieSuperBikerFire" p="30" />
+	</append>
+	
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+	
+</raiz>

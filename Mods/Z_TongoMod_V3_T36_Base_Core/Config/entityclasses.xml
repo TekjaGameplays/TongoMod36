@@ -23,6 +23,15 @@
 
 	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
 
+
+	<!-- no funciona, borrar de momento -->
+	<append xpath="/entity_classes/entity_class[@name='playerMale']/effect_group">
+		<!--<triggered_effect trigger="onSelfFirstSpawn" action="AddBuff" buff="buffTerrainSpeedManager"/>-->
+		<!--<triggered_effect trigger="onSelfRespawn" action="AddBuff" buff="buffWetnessMonitor"/>-->
+	</append>
+	
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
 	<append xpath="/entity_classes/entity_class[@name='playerMale']/effect_group">
 		<!-- Le ponemos el monitor invisible al jugador al spawnear -->
 		<triggered_effect trigger="onSelfFirstSpawn" action="AddBuff" buff="buffWetnessMonitor"/>
@@ -54,7 +63,744 @@
 
 	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
 
+	<!-- include name tag in all vanilla zombie -->
 
+	<append xpath="/entity_classes/entity_class[@name='zombieArlene']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieArlene"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieArleneFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieArlene,zombieArleneFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieArleneRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieArlene,zombieArleneRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieArleneCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieArlene,zombieArleneCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieArleneInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieArleneInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMarlene']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieMarlene"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMarleneFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieMarlene,zombieMarleneFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMarleneRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieMarlene,zombieMarleneRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMarleneCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieMarlene,zombieMarleneCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieMarleneInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieMarleneInfernal"/>
+	</append>-->
+	
+	
+	<append xpath="/entity_classes/entity_class[@name='zombiePartyGirl']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombiePartyGirl"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombiePartyGirlFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombiePartyGirl,zombiePartyGirlFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombiePartyGirlRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombiePartyGirl,zombiePartyGirlRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombiePartyGirlCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombiePartyGirl,zombiePartyGirlCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombiePartyGirlInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombiePartyGirlInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieNurse']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieNurse"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieNurseFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieNurse,zombieNurseFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieNurseRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieNurse,zombieNurseRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieNurseCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieNurse,zombieNurseCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieNurseInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieNurseInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJoe']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieJoe"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJoeFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieJoe,zombieJoeFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJoeRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieJoe,zombieJoeRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJoeCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieJoe,zombieJoeCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieJoeInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieJoeInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSteve']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieSteve"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSteveFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieSteve,zombieSteveFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSteveRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieSteve,zombieSteveRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSteveCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieSteve,zombieSteveCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieSteveInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieSteveInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieTomClark']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieTomClark"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieTomClarkFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieTomClark,zombieTomClarkFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieTomClarkRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieTomClark,zombieTomClarkRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieTomClarkCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieTomClark,zombieTomClarkCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieTomClarkInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieTomClarkInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBusinessMan']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieBusinessMan"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBusinessManFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieBusinessMan,zombieBusinessManFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBusinessManRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieBusinessMan,zombieBusinessManRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBusinessManCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieBusinessMan,zombieBusinessManCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBusinessManInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieBusinessMan,zombieBusinessManInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBurnt']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieBurnt"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBurntFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieBurnt,zombieBurntFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBurntRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieBurnt,zombieBurntRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBurntCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieBurnt,zombieBurntCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBurntInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieBurnt,zombieBurntInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieRancher']">
+		<property name="Tags" value="entity,zombie,walker,desert,special,coverWorthy,zombieRancher"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieRancherFeral']">
+		<property name="Tags" value="entity,zombie,walker,desert,feral,zombieRancher,zombieRancherFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieRancherRadiated']">
+		<property name="Tags" value="entity,zombie,walker,desert,feral,radiated,zombieRancher,zombieRancherRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieRancherCharged']">
+		<property name="Tags" value="entity,zombie,walker,desert,feral,charged,zombieRancher,zombieRancherCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieRancherInfernal']">
+		<property name="Tags" value="entity,zombie,walker,desert,feral,infernal,zombieRancher,zombieRancherInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieChuck']">
+		<property name="Tags" value="entity,zombie,walker,snow,special,coverWorthy,zombieChuck"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieChuckFeral']">
+		<property name="Tags" value="entity,zombie,walker,snow,feral,zombieChuck,zombieChuckFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieChuckRadiated']">
+		<property name="Tags" value="entity,zombie,walker,snow,feral,radiated,zombieChuck,zombieChuckRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieChuckCharged']">
+		<property name="Tags" value="entity,zombie,walker,snow,feral,charged,zombieChuck,zombieChuckCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieChuckInfernal']">
+		<property name="Tags" value="entity,zombie,walker,snow,feral,infernal,zombieChuck,zombieChuckInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSpider']">
+		<property name="Tags" value="entity,zombie,spider,allbiome,zombieSpider"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSpiderFeral']">
+		<property name="Tags" value="entity,zombie,spider,allbiome,feral,zombieSpider,zombieSpiderFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSpiderRadiated']">
+		<property name="Tags" value="entity,zombie,spider,allbiome,feral,radiated,zombieSpider,zombieSpiderRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSpiderCharged']">
+		<property name="Tags" value="entity,zombie,spider,allbiome,feral,charged,zombieSpider,zombieSpiderCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSpiderInfernal']">
+		<property name="Tags" value="entity,zombie,spider,allbiome,feral,infernal,zombieSpider,zombieSpiderInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBoe']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieBoe"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBoeFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieBoe,zombieBoeFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBoeRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieBoe,zombieBoeRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBoeCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieBoe,zombieBoeCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBoeInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieBoe,zombieBoeInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMaleHazmat']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieMaleHazmat"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMaleHazmatFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieMaleHazmat,zombieMaleHazmatFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMaleHazmatRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieMaleHazmat,zombieMaleHazmatRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMaleHazmatCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieMaleHazmat,zombieMaleHazmatCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMaleHazmatInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieMaleHazmat,zombieMaleHazmatInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJanitor']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieJanitor"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJanitorFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieJanitor,zombieJanitorFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJanitorRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieJanitor,zombieJanitorRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJanitorCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieJanitor,zombieJanitorCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieJanitorInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieJanitor,zombieJanitorInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieInmate']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieInmate"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieInmateFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieInmate,zombieInmateFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieInmateRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieInmate,zombieInmateRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieInmateCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieInmate,zombieInmateCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieInmateInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieInmate,zombieInmateInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMoe']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieMoe"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMoeFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieMoe,zombieMoeFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMoeRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieMoe,zombieMoeRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieMoeCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieMoeCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMoeInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieMoe,zombieMoeInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLab']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieLab"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLabFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieLab,zombieLabFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLabRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieLab,zombieLabRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLabCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieLab,zombieLabCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieLabInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieLabInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieDarlene']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieDarlene"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieDarleneFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieDarlene,zombieDarleneFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieDarleneRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieDarlene,zombieDarleneRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieDarleneCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieDarlene,zombieDarleneCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieDarleneInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieDarlene,zombieDarleneInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieYo']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieYo"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieYoFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieYo,zombieYoFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieYoRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieYo,zombieYoRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieYoCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieYo,zombieYoCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieYoInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieYo,zombieYoInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieUtilityWorker']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieUtilityWorker"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieUtilityWorkerFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieUtilityWorker,zombieUtilityWorkerFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieUtilityWorkerRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieUtilityWorker,zombieUtilityWorkerRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieUtilityWorkerCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieUtilityWorker,zombieUtilityWorkerCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieUtilityWorkerInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieUtilityWorker,zombieUtilityWorkerInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBiker']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,strong,zombieBiker"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBikerFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieBiker,zombieBikerFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBikerRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieBiker,zombieBikerRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieBikerCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieBikerCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBikerInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieBiker,zombieBikerInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLumberjack']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,strong,zombieLumberjack"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLumberjackFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieLumberjack,zombieLumberjackFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLumberjackRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieLumberjack,zombieLumberjackRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieLumberjackCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieLumberjackCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieLumberjackInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieLumberjack,zombieLumberjackInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFemaleFat']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,strong,zombieFemaleFat"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFemaleFatFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieFemaleFat,zombieFemaleFatFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFemaleFatRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieFemaleFat,zombieFemaleFatRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieFemaleFatCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieFemaleFatCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFemaleFatInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieFemaleFat,zombieFemaleFatInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatHawaiian']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,strong,zombieFatHawaiian"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatHawaiianFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieFatHawaiian,zombieFatHawaiianFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatHawaiianRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieFatHawaiian,zombieFatHawaiianRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieFatHawaiianCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieFatHawaiianCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatHawaiianInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieFatHawaiian,zombieFatHawaiianInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBowler']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,strong,zombieBowler"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBowlerFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieBowler,zombieBowlerFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBowlerRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieBowler,zombieBowlerRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieBowlerCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieBowlerCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieBowlerInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieBowler,zombieBowlerInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatCop']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieCop,special,coverWorthy,zombieFatCop"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatCopFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieCop,zombieFatCop,zombieFatCopFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatCopRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieCop,zombieFatCop,zombieFatCopRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieFatCopCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieFatCopCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieFatCopInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieCop,zombieFatCop,zombieFatCopInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSkateboarder']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieSkateboarder"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSkateboarderFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieSkateboarder,zombieSkateboarderFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSkateboarderRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieSkateboarder,zombieSkateboarderRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSkateboarderCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieSkateboarder,zombieSkateboarderCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSkateboarderInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieSkateboarder,zombieSkateboarderInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSoldier']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieSoldier"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSoldierFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieSoldier,zombieSoldierFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSoldierRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieSoldier,zombieSoldierRadiated"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieSoldierCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieSoldierCharged"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSoldierInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieSoldier,zombieSoldierInfernal"/>
+	</append>
+
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieWight']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieWight"/>
+	</append>-->
+
+	<append xpath="/entity_classes/entity_class[@name='zombieWightFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieWightFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieWightRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieWightFeral,zombieWightRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieWightCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieWightFeral,zombieWightCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieWightInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieWightFeral,zombieWightInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieScreamer']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieScreamer"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieScreamerFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieScreamer,zombieScreamerFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieScreamerRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieScreamer,zombieScreamerRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieScreamerCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieScreamer,zombieScreamerCharged"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieScreamerInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieScreamerInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMutated']">
+		<property name="Tags" value="entity,zombie,walker,wasteland,special,coverWorthy,zombieMutated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMutatedFeral']">
+		<property name="Tags" value="entity,zombie,walker,wasteland,feral,coverWorthy,zombieMutated,zombieMutatedFeral"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMutatedRadiated']">
+		<property name="Tags" value="entity,zombie,walker,wasteland,feral,radiated,zombieMutated,zombieMutatedRadiated"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMutatedCharged']">
+		<property name="Tags" value="entity,zombie,walker,wasteland,feral,charged,zombieMutated,zombieMutatedCharged"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieMutatedInfernal']">
+		<property name="Tags" value="entity,zombie,walker,wasteland,feral,infernal,zombieMutated,zombieMutatedInfernal"/>
+	</append>
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieDemolition']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,boss,special,coverWorthy,zombieDemolition"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieDemolitionFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieDemolitionFeral"/>
+	</append>-->
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieDemolitionRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieDemolitionRadiated"/>
+	</append>-->
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieDemolitionCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieDemolitionCharged"/>
+	</append>-->
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieDemolitionInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieDemolitionInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSteveCrawler']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,zombieSteveCrawler"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='zombieSteveCrawlerFeral']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,zombieSteveCrawler,zombieSteveCrawlerFeral"/>
+	</append>
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieSteveCrawlerRadiated']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,radiated,zombieSteveCrawlerRadiated"/>
+	</append>-->
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieSteveCrawlerCharged']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,charged,zombieSteveCrawlerCharged"/>
+	</append>-->
+
+	<!--<append xpath="/entity_classes/entity_class[@name='zombieSteveCrawlerInfernal']">
+		<property name="Tags" value="entity,zombie,walker,allbiome,feral,infernal,zombieSteveCrawlerInfernal"/>
+	</append>-->
+
+
+	<append xpath="/entity_classes/entity_class[@name='animalZombieBear']">
+		<property name="Tags" value="entity,animal,zombie,zombieAnimal,hostile,bear,perkAT05,animalFeral,animalZombieBear"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='animalDireWolf']">
+		<property name="Tags" value="entity,animal,zombie,zombieAnimal,hostile,wolf,perkAT05,animalFeral,animalDireWolf"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='animalZombieDog']">
+		<property name="Tags" value="entity,animal,zombie,zombieAnimal,hostile,dog,perkAT03,perkAT04,perkAT05,special,animalZombieDog"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='animalZombieBoar']">
+		<property name="Tags" value="entity,animal,zombie,zombieAnimal,hostile,boar,boss,special,animalZombieBoar"/>
+	</append>
+
+	<append xpath="/entity_classes/entity_class[@name='animalBossGrace']">
+		<property name="Tags" value="entity,animal,zombie,zombieAnimal,hostile,boar,boss,special,animalBossGrace"/>
+	</append>
+	
+	
+	<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
 
 	<!-- CHANGED LOOT PROB. AND TYPE FOR ANY ZOMBIE -->
 	<!--<append xpath="/entity_classes/entity_class[@name='zombieArleneRadiated']">
