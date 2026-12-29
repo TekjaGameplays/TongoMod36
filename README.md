@@ -6,4 +6,4 @@ Many small fixes, adjustments, and balancing for better performance\
 \
 If you have any questions or bugs, please contact us on the Discord channel, we will help in any way we can.\
 \
-We hope you enjoy TongoMod, and we’ll see you in the next update.
+We hope you enjoy TongoMod, and we’ll see you in the next update.\
